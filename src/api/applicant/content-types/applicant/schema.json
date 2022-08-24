@@ -1,0 +1,56 @@
+{
+  "kind": "collectionType",
+  "collectionName": "applicants",
+  "info": {
+    "singularName": "applicant",
+    "pluralName": "applicants",
+    "displayName": "applicant"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "mother_maiden": {
+      "type": "string"
+    },
+    "gender": {
+      "type": "string"
+    },
+    "dob": {
+      "type": "date"
+    },
+    "email": {
+      "type": "email"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "country_origin": {
+      "type": "string"
+    },
+    "country_residence": {
+      "type": "string"
+    },
+    "residency_status": {
+      "type": "string"
+    },
+    "senior_submission": {
+      "type": "boolean"
+    },
+    "senior_submission_description": {
+      "type": "text"
+    },
+    "sef_id": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    }
+  }
+}
