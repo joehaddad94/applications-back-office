@@ -4,7 +4,8 @@
   "info": {
     "singularName": "applicant",
     "pluralName": "applicants",
-    "displayName": "applicant"
+    "displayName": "applicant",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -51,6 +52,45 @@
       "type": "string",
       "required": true,
       "unique": true
+    },
+    "empolyment_situation": {
+      "type": "string"
+    },
+    "highest_salary": {
+      "type": "string"
+    },
+    "portfolio_link": {
+      "type": "string"
+    },
+    "github_link": {
+      "type": "string"
+    },
+    "linkedin_link": {
+      "type": "string"
+    },
+    "technical_comments": {
+      "type": "text"
+    },
+    "plan_after_graduate": {
+      "type": "string"
+    },
+    "reference_source": {
+      "type": "string"
+    },
+    "program_outcome": {
+      "type": "text"
+    },
+    "looking_to_get_from_program": {
+      "type": "string"
+    },
+    "availability": {
+      "type": "boolean"
+    },
+    "stand_out": {
+      "type": "text"
+    },
+    "terms_conditions": {
+      "type": "boolean"
     }
   }
 }
