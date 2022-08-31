@@ -59,6 +59,9 @@
     },
     "accepted": {
       "type": "boolean"
+    },
+    "sef_id": {
+      "type": "string"
     }
   }
 }
