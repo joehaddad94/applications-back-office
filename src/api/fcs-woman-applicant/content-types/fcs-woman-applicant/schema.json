@@ -1,0 +1,64 @@
+{
+  "kind": "collectionType",
+  "collectionName": "fcs_woman_applicants",
+  "info": {
+    "singularName": "fcs-woman-applicant",
+    "pluralName": "fcs-woman-applicants",
+    "displayName": "FCS Woman Applicant",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "mother_maiden": {
+      "type": "string"
+    },
+    "gender": {
+      "type": "string"
+    },
+    "dob": {
+      "type": "date"
+    },
+    "email": {
+      "type": "email"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "country_origin": {
+      "type": "string"
+    },
+    "country_residence": {
+      "type": "string"
+    },
+    "residency_status": {
+      "type": "string"
+    },
+    "reffered": {
+      "type": "boolean"
+    },
+    "previously_apply": {
+      "type": "boolean"
+    },
+    "application_date": {
+      "type": "date"
+    },
+    "previous_experience": {
+      "type": "boolean"
+    },
+    "how_did_you_hear": {
+      "type": "text"
+    },
+    "accepted": {
+      "type": "boolean"
+    }
+  }
+}
