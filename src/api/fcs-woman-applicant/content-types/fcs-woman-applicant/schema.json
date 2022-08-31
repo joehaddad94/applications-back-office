@@ -61,7 +61,9 @@
       "type": "boolean"
     },
     "sef_id": {
-      "type": "string"
+      "type": "string",
+      "required": true,
+      "unique": true
     }
   }
 }
