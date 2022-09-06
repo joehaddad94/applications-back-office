@@ -1,0 +1,78 @@
+{
+  "kind": "collectionType",
+  "collectionName": "fcs_applicants",
+  "info": {
+    "singularName": "fcs-applicant",
+    "pluralName": "fcs-applicants",
+    "displayName": "FCS Applicant"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "timing_perference": {
+      "type": "string"
+    },
+    "course_month": {
+      "type": "string"
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "mother_maiden": {
+      "type": "string"
+    },
+    "gender": {
+      "type": "string"
+    },
+    "dob": {
+      "type": "date"
+    },
+    "email": {
+      "type": "string"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "country_origin": {
+      "type": "string"
+    },
+    "country_residence": {
+      "type": "string"
+    },
+    "residency_status": {
+      "type": "string"
+    },
+    "reffered": {
+      "type": "boolean"
+    },
+    "previously_apply": {
+      "type": "boolean"
+    },
+    "application_date": {
+      "type": "date"
+    },
+    "how_did_you_hear": {
+      "type": "string"
+    },
+    "person_referral": {
+      "type": "string"
+    },
+    "which_social": {
+      "type": "string"
+    },
+    "org_referral": {
+      "type": "string"
+    },
+    "accepted": {
+      "type": "boolean"
+    },
+    "sef_id": {
+      "type": "string"
+    }
+  }
+}
