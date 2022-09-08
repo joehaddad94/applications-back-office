@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_outcomes_looking_to_get_from_programs",
+  "info": {
+    "displayName": "looking_to_get_from_program"
+  },
+  "options": {},
+  "attributes": {
+    "outcome_name": {
+      "type": "string"
+    }
+  }
+}

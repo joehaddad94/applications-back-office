@@ -4,7 +4,7 @@
   "info": {
     "singularName": "applicant",
     "pluralName": "applicants",
-    "displayName": "applicant",
+    "displayName": "FSW applicant",
     "description": ""
   },
   "options": {
@@ -80,9 +80,6 @@
     "program_outcome": {
       "type": "text"
     },
-    "looking_to_get_from_program": {
-      "type": "string"
-    },
     "availability": {
       "type": "boolean"
     },
@@ -91,6 +88,36 @@
     },
     "terms_conditions": {
       "type": "boolean"
+    },
+    "education": {
+      "type": "component",
+      "repeatable": true,
+      "component": "education.education"
+    },
+    "hobbies": {
+      "type": "component",
+      "repeatable": true,
+      "component": "hobby.hobby"
+    },
+    "residence": {
+      "type": "component",
+      "repeatable": false,
+      "component": "address.residence"
+    },
+    "which_social": {
+      "type": "string"
+    },
+    "org_referral": {
+      "type": "string"
+    },
+    "person_referral": {
+      "type": "string"
+    },
+    "looking_to_get_from_program": {
+      "displayName": "looking_to_get_from_program",
+      "type": "component",
+      "repeatable": true,
+      "component": "outcomes.looking-to-get-from-program"
     }
   }
 }

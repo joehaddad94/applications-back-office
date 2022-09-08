@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_education_educations",
+  "info": {
+    "displayName": "education",
+    "icon": "window-maximize"
+  },
+  "options": {},
+  "attributes": {
+    "degree_type": {
+      "type": "string"
+    },
+    "semesters_left": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "field_of_study": {
+      "type": "string"
+    },
+    "major_title": {
+      "type": "string"
+    }
+  }
+}

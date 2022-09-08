@@ -1,0 +1,13 @@
+{
+  "collectionName": "components_hobby_hobbies",
+  "info": {
+    "displayName": "hobby",
+    "icon": "baseball-ball"
+  },
+  "options": {},
+  "attributes": {
+    "hobby_name": {
+      "type": "string"
+    }
+  }
+}

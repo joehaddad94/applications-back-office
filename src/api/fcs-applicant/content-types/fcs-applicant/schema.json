@@ -4,7 +4,8 @@
   "info": {
     "singularName": "fcs-applicant",
     "pluralName": "fcs-applicants",
-    "displayName": "FCS Applicant"
+    "displayName": "FCS Applicant",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
