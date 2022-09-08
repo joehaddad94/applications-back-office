@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_timing_preference_timing_preferences",
+  "info": {
+    "displayName": "timing_preference"
+  },
+  "options": {},
+  "attributes": {
+    "timing": {
+      "type": "string"
+    }
+  }
+}

@@ -4,7 +4,7 @@
   "info": {
     "singularName": "applicant",
     "pluralName": "applicants",
-    "displayName": "FSW applicant",
+    "displayName": "applicant",
     "description": ""
   },
   "options": {
@@ -53,7 +53,7 @@
       "required": true,
       "unique": true
     },
-    "empolyment_situation": {
+    "employment_situation": {
       "type": "string"
     },
     "highest_salary": {
@@ -123,6 +123,18 @@
       "type": "component",
       "repeatable": true,
       "component": "skill.skill"
+    },
+    "form_type": {
+      "type": "string"
+    },
+    "course_month": {
+      "type": "string"
+    },
+    "timing_preference": {
+      "displayName": "timing_preference",
+      "type": "component",
+      "repeatable": true,
+      "component": "timing-preference.timing-preference"
     }
   }
 }
