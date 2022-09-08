@@ -118,6 +118,11 @@
       "type": "component",
       "repeatable": true,
       "component": "outcomes.looking-to-get-from-program"
+    },
+    "skills": {
+      "type": "component",
+      "repeatable": true,
+      "component": "skill.skill"
     }
   }
 }

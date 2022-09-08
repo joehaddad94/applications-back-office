@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_skill_skills",
+  "info": {
+    "displayName": "skill",
+    "icon": "book-open"
+  },
+  "options": {},
+  "attributes": {
+    "skill_name": {
+      "type": "string"
+    },
+    "proficiency": {
+      "type": "string"
+    }
+  }
+}
