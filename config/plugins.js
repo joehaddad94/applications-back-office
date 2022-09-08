@@ -1,4 +1,7 @@
 module.exports = ({ env }) => ({
+  "import-export-entries": {
+    enabled: true,
+  },
   upload: {
     config: {
       provider: "aws-s3",
