@@ -135,6 +135,18 @@
       "type": "component",
       "repeatable": true,
       "component": "timing-preference.timing-preference"
+    },
+    "reffered": {
+      "type": "boolean"
+    },
+    "application_date": {
+      "type": "date"
+    },
+    "previous_experience": {
+      "type": "boolean"
+    },
+    "previously_apply": {
+      "type": "boolean"
     }
   }
 }
