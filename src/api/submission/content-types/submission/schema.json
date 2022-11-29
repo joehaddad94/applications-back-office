@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "submissions",
+  "info": {
+    "singularName": "submission",
+    "pluralName": "submissions",
+    "displayName": "submission"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "assignedGrade": {
+      "type": "decimal"
+    },
+    "courseId": {
+      "type": "string"
+    },
+    "courseWorkId": {
+      "type": "string"
+    },
+    "userId": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "late": {
+      "type": "boolean"
+    }
+  }
+}
