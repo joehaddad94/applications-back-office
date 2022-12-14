@@ -170,21 +170,25 @@
       "type": "boolean"
     },
     "children": {
-      "type": "component",
-      "repeatable": true,
-      "component": "children.children"
+      "type": "boolean"
+    },
+    "number_of_children": {
+      "type": "integer"
     },
     "disability": {
-      "displayName": "disability",
-      "type": "component",
-      "repeatable": false,
-      "component": "disability.disability"
+      "type": "boolean"
     },
-    "coding_language": {
-      "displayName": "coding_language",
-      "type": "component",
-      "repeatable": false,
-      "component": "coding-language.coding-language"
+    "type_of_disability": {
+      "type": "string"
+    },
+    "type_of_physical_disability": {
+      "type": "string"
+    },
+    "do_you_know_any": {
+      "type": "boolean"
+    },
+    "known_languages": {
+      "type": "string"
     }
   }
 }
