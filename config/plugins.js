@@ -25,3 +25,12 @@ module.exports = ({ env }) => ({
     },
   },
 });
+
+module.exports = {
+  // ...
+  'invite-button': {
+    enabled: true,
+    resolve: './src/plugins/invite-button'
+  },
+  // ...
+}

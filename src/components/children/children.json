@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_children_children",
+  "info": {
+    "displayName": "children",
+    "icon": "baby"
+  },
+  "options": {},
+  "attributes": {
+    "If_child": {
+      "type": "boolean"
+    },
+    "num_of_children": {
+      "type": "integer"
+    }
+  }
+}

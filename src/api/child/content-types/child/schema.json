@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "children",
+  "info": {
+    "singularName": "child",
+    "pluralName": "children",
+    "displayName": "children"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "is_children": {
+      "type": "boolean",
+      "required": true
+    },
+    "number_of_children": {
+      "type": "string"
+    }
+  }
+}

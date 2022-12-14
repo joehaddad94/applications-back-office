@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_coding_language_coding_languages",
+  "info": {
+    "displayName": "coding_language"
+  },
+  "options": {},
+  "attributes": {
+    "do_you_know_any": {
+      "type": "boolean"
+    },
+    "the_known_languages": {
+      "type": "text"
+    }
+  }
+}

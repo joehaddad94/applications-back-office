@@ -2,17 +2,27 @@
   "collectionName": "components_address_residences",
   "info": {
     "displayName": "residence",
-    "icon": "archway"
+    "icon": "archway",
+    "description": ""
   },
   "options": {},
   "attributes": {
-    "governorate": {
+    "area": {
+      "type": "string"
+    },
+    "street": {
+      "type": "string"
+    },
+    "building": {
+      "type": "string"
+    },
+    "governate": {
       "type": "string"
     },
     "casa": {
       "type": "string"
     },
-    "area": {
+    "district": {
       "type": "string"
     }
   }

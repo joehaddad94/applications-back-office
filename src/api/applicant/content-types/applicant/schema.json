@@ -147,6 +147,44 @@
     },
     "previously_apply": {
       "type": "boolean"
+    },
+    "marital_status": {
+      "type": "string"
+    },
+    "people_in_household": {
+      "type": "integer"
+    },
+    "householder": {
+      "type": "string"
+    },
+    "personal_income": {
+      "type": "biginteger"
+    },
+    "household_income": {
+      "type": "biginteger"
+    },
+    "family_disability": {
+      "type": "boolean"
+    },
+    "work_experience_in_SE": {
+      "type": "boolean"
+    },
+    "children": {
+      "type": "component",
+      "repeatable": true,
+      "component": "children.children"
+    },
+    "disability": {
+      "displayName": "disability",
+      "type": "component",
+      "repeatable": false,
+      "component": "disability.disability"
+    },
+    "coding_language": {
+      "displayName": "coding_language",
+      "type": "component",
+      "repeatable": false,
+      "component": "coding-language.coding-language"
     }
   }
 }

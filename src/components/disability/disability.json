@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_disability_disabilities",
+  "info": {
+    "displayName": "disability"
+  },
+  "options": {},
+  "attributes": {
+    "is_disability": {
+      "type": "boolean"
+    },
+    "type_of_disability": {
+      "type": "string"
+    },
+    "type_of_physical_disability": {
+      "type": "string"
+    }
+  }
+}

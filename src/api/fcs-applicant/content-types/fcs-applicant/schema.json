@@ -74,6 +74,16 @@
     },
     "sef_id": {
       "type": "string"
+    },
+    "residence": {
+      "type": "component",
+      "repeatable": true,
+      "component": "address.residence"
+    },
+    "education": {
+      "type": "component",
+      "repeatable": true,
+      "component": "education.education"
     }
   }
 }
