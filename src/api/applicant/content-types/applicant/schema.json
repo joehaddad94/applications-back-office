@@ -189,6 +189,12 @@
     },
     "known_languages": {
       "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "casa": {
+      "type": "string"
     }
   }
 }
