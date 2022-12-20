@@ -192,6 +192,18 @@
     },
     "timing_preference": {
       "type": "string"
+    },
+    "physical_disability": {
+      "displayName": "physical_disability",
+      "type": "component",
+      "repeatable": true,
+      "component": "physical-disability.physical-disability"
+    },
+    "what_disability": {
+      "displayName": "what_disability",
+      "type": "component",
+      "repeatable": true,
+      "component": "what-disability.what-disability"
     }
   }
 }
