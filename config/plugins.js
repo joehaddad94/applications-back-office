@@ -2,6 +2,10 @@ module.exports = ({ env }) => ({
   "import-export-entries": {
     enabled: true,
   },
+  'invite-button': {
+    enabled: true,
+    resolve: './src/plugins/invite-button'
+  },
   upload: {
     config: {
       provider: "aws-s3",
