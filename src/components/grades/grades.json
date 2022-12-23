@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_grades_grades",
+  "info": {
+    "displayName": "grades",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "courseWorkId": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "assignedGrade": {
+      "type": "string"
+    },
+    "submissionId": {
+      "type": "string"
+    }
+  }
+}

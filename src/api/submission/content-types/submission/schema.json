@@ -4,30 +4,28 @@
   "info": {
     "singularName": "submission",
     "pluralName": "submissions",
-    "displayName": "submission"
+    "displayName": "submission",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
   },
   "pluginOptions": {},
   "attributes": {
-    "assignedGrade": {
-      "type": "decimal"
-    },
     "courseId": {
-      "type": "string"
-    },
-    "courseWorkId": {
       "type": "string"
     },
     "userId": {
       "type": "string"
     },
-    "state": {
-      "type": "string"
-    },
     "late": {
       "type": "boolean"
+    },
+    "grades": {
+      "displayName": "grades",
+      "type": "component",
+      "repeatable": true,
+      "component": "grades.grades"
     }
   }
 }

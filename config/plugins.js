@@ -6,6 +6,10 @@ module.exports = ({ env }) => ({
     enabled: true,
     resolve: './src/plugins/invite-button'
   },
+  'google-classroom': {
+    enabled: true,
+    resolve: './src/plugins/google-classroom'
+  },
   upload: {
     config: {
       provider: "aws-s3",
