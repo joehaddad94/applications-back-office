@@ -18,11 +18,14 @@ export const refreshToken = async () => {
 }
 
 export const isTokenValid = async () => {
+    let valid = false;
     const token = localStorage.getItem("se_google_token");
-    if (!token) return false;
+    if (!token) return valid;
 
-    const response = await axios.get("https://www.googleapis.com/oauth2/v1/tokeninfo?access_token=" + token);
-    if (response.status === 200 && response.data?.expires_in > 0) return true;
-    else return false;
+    axios.get("https://www.googleapis.com/oauth2/v1/tokeninfo?access_token=" + token).then(response => {
+        if (response.status === 200 && response.data?.expires_in > 0) valid = true;
+        else valid = false;
+    });
+    return valid;
 
 }

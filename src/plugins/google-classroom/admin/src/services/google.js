@@ -38,6 +38,7 @@ export const getCourseStudents = async (courseId) => {
 }
 
 export const getCourses = async (courseId) => {
+    console.log("TOKEN VALID:", await isTokenValid())
     if (!(await isTokenValid())) {
         await refreshToken()
     }
