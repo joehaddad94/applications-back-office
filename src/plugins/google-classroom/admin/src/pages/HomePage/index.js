@@ -37,7 +37,7 @@ const HomePage = () => {
   }
 
   const compareGrades = async () => {
-    axios.get("http://localhost:1337/api/submissions?populate=*", {
+    axios.get("/api/submissions?populate=*", {
       headers: {
         Authorization: `Bearer 901e1b956c233434b5941b9dc992115a3367f57a7041981092cf6094b5c25310d75545ae513eee574ab451199ffc887a9d7741e90f7362cac56d973de637d1970484253e248f0384f778ada6e85bf2323cf937081e325f165545c523a52885d6b5ba540512e19926964f69eeb1f2826c46575b07febebc7dbc74867812d70cf4`
       }
@@ -45,7 +45,7 @@ const HomePage = () => {
       grades[0].map((grade) => {
         const userGrade = response.data.data.find((submission) => submission.attributes.userId === grade.email && submission.attributes.courseId === grade.courseId)
         if (!userGrade && (grade.state === "TURNED_IN" || grade.state === "RETURNED")) {
-          axios.post("http://localhost:1337/api/submissions", {
+          axios.post("/api/submissions", {
             data: {
               userId: grade.email,
               courseId: grade.courseId,
@@ -63,7 +63,7 @@ const HomePage = () => {
             }
           })
         } else if (userGrade && (grade.state === "TURNED_IN" || grade.state === "RETURNED")) {
-          axios.put(`http://localhost:1337/api/submissions/${userGrade.id}`, {
+          axios.put(`/api/submissions/${userGrade.id}`, {
             data: {
               grades: [
                 ...userGrade.attributes.grades.filter((oldGrade) => oldGrade.courseWorkId !== grade.courseWorkId),
