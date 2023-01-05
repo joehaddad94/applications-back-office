@@ -28,10 +28,12 @@
       "type": "date"
     },
     "email": {
-      "type": "email"
+      "type": "email",
+      "unique": true
     },
     "mobile": {
-      "type": "string"
+      "type": "string",
+      "unique": true
     },
     "country_origin": {
       "type": "string"
