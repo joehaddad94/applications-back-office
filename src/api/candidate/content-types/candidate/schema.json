@@ -4,7 +4,8 @@
   "info": {
     "singularName": "candidate",
     "pluralName": "candidates",
-    "displayName": "Candidate"
+    "displayName": "Candidate",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -19,6 +20,11 @@
     },
     "password": {
       "type": "string"
+    },
+    "sef_id": {
+      "type": "string",
+      "required": true,
+      "unique": true
     }
   }
 }
