@@ -18,13 +18,19 @@
     "verified_email": {
       "type": "email"
     },
-    "password": {
-      "type": "string"
-    },
     "sef_id": {
       "type": "string",
       "required": true,
       "unique": true
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "password": {
+      "type": "password"
     }
   }
 }
