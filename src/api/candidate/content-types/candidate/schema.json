@@ -30,7 +30,8 @@
       "type": "string"
     },
     "password": {
-      "type": "password"
+      "type": "password",
+      "private": true
     }
   }
 }
