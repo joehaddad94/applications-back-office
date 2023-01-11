@@ -10,6 +10,24 @@ module.exports = ({ env }) => ({
     enabled: true,
     resolve: './src/plugins/google-classroom'
   },
+  'sef-id': {
+    enabled: true,
+    resolve: './src/plugins/sef-id'
+  },
+  'users-permissions': {
+    enabled: true,
+    routes: {
+      users: {
+        before: [
+          {
+            method: (request) => {
+              request.body.id = generateID();
+            }
+          },
+        ],
+      },
+    },
+  },
   upload: {
     config: {
       provider: "aws-s3",
