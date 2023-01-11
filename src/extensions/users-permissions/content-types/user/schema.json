@@ -71,6 +71,11 @@
     },
     "last_name": {
       "type": "string"
+    },
+    "sef_id": {
+      "type": "string",
+      "unique": true,
+      "required": true
     }
   }
 }
