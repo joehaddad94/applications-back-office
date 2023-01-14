@@ -10,25 +10,10 @@ module.exports = ({ env }) => ({
     enabled: true,
     resolve: './src/plugins/google-classroom'
   },
-  'sef-id': {
-    enabled: true,
-    resolve: './src/plugins/sef-id'
-  },
   'users-permissions': {
     enabled: true,
     config: {
       jwtSecret: env('JWT_SECRET') || crypto.randomBytes(16).toString('base64'),
-    },
-    routes: {
-      users: {
-        before: [
-          {
-            method: (request) => {
-              request.body.id = generateID();
-            }
-          },
-        ],
-      },
     },
   },
   upload: {
