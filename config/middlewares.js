@@ -1,7 +1,14 @@
 module.exports = [
   'strapi::errors',
   'strapi::security',
-  'strapi::cors',
+  {
+    name: 'strapi::cors',
+    config: {
+      enabled: true,
+      headers: '*',
+      origin: ['http://localhost:1337', 'https://orca-app-5od9j.ondigitalocean.app']
+    }
+  },
   'strapi::poweredBy',
   'strapi::logger',
   'strapi::query',
