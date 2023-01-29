@@ -6,7 +6,7 @@ module.exports = [
     config: {
       enabled: true,
       headers: '*',
-      origin: ['http://localhost:1337', 'https://orca-app-5od9j.ondigitalocean.app']
+      origin: ['http://localhost:1337', 'https://nours-stunning-site-f27ba1.webflow.io']
     }
   },
   'strapi::poweredBy',
