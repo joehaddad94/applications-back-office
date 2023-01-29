@@ -7,7 +7,7 @@ module.exports = [
     config: {
       enabled: true,
       headers: '*',
-      origin: ['http://localhost:1337', 'https://nours-stunning-site-f27ba1.webflow.io']
+      origin: ['https://orca-app-5od9j.ondigitalocean.app/', 'https://nours-stunning-site-f27ba1.webflow.io']
     }
   },
   'strapi::logger',
