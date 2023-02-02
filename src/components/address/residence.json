@@ -15,15 +15,6 @@
     },
     "building": {
       "type": "string"
-    },
-    "governate": {
-      "type": "string"
-    },
-    "casa": {
-      "type": "string"
-    },
-    "district": {
-      "type": "string"
     }
   }
 }

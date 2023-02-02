@@ -29,11 +29,11 @@
     },
     "email": {
       "type": "email",
-      "unique": true
+      "unique": false
     },
     "mobile": {
       "type": "string",
-      "unique": true
+      "unique": false
     },
     "country_origin": {
       "type": "string"
@@ -44,12 +44,6 @@
     "residency_status": {
       "type": "string"
     },
-    "senior_submission": {
-      "type": "boolean"
-    },
-    "senior_submission_description": {
-      "type": "text"
-    },
     "sef_id": {
       "type": "string",
       "required": true,
@@ -58,35 +52,11 @@
     "employment_situation": {
       "type": "string"
     },
-    "highest_salary": {
-      "type": "string"
-    },
-    "portfolio_link": {
-      "type": "string"
-    },
-    "github_link": {
-      "type": "string"
-    },
-    "linkedin_link": {
-      "type": "string"
-    },
-    "technical_comments": {
-      "type": "text"
-    },
-    "plan_after_graduate": {
-      "type": "string"
-    },
     "reference_source": {
       "type": "string"
     },
-    "program_outcome": {
-      "type": "text"
-    },
     "availability": {
       "type": "boolean"
-    },
-    "stand_out": {
-      "type": "text"
     },
     "terms_conditions": {
       "type": "boolean"
@@ -95,16 +65,6 @@
       "type": "component",
       "repeatable": true,
       "component": "education.education"
-    },
-    "hobbies": {
-      "type": "component",
-      "repeatable": true,
-      "component": "hobby.hobby"
-    },
-    "residence": {
-      "type": "component",
-      "repeatable": false,
-      "component": "address.residence"
     },
     "which_social": {
       "type": "string"
@@ -115,21 +75,7 @@
     "person_referral": {
       "type": "string"
     },
-    "looking_to_get_from_program": {
-      "displayName": "looking_to_get_from_program",
-      "type": "component",
-      "repeatable": true,
-      "component": "outcomes.looking-to-get-from-program"
-    },
-    "skills": {
-      "type": "component",
-      "repeatable": true,
-      "component": "skill.skill"
-    },
     "form_type": {
-      "type": "string"
-    },
-    "course_month": {
       "type": "string"
     },
     "reffered": {
@@ -195,17 +141,13 @@
     "timing_preference": {
       "type": "string"
     },
-    "physical_disability": {
-      "displayName": "physical_disability",
-      "type": "component",
-      "repeatable": true,
-      "component": "physical-disability.physical-disability"
+    "course_month": {
+      "type": "string"
     },
-    "what_disability": {
-      "displayName": "what_disability",
+    "residence": {
       "type": "component",
       "repeatable": true,
-      "component": "what-disability.what-disability"
+      "component": "address.residence"
     }
   }
 }
