@@ -47,7 +47,7 @@
     "sef_id": {
       "type": "string",
       "required": true,
-      "unique": true
+      "unique": false
     },
     "employment_situation": {
       "type": "string"
