@@ -10,6 +10,9 @@ module.exports = ({ env }) => ({
     enabled: true,
     resolve: './src/plugins/google-classroom'
   },
+  'import-export-entries': {
+    enabled: true,
+  },
   'users-permissions': {
     enabled: true,
     config: {

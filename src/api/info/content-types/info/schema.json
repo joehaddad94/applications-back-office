@@ -1,0 +1,131 @@
+{
+  "kind": "collectionType",
+  "collectionName": "information",
+  "info": {
+    "singularName": "info",
+    "pluralName": "information",
+    "displayName": "information",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "form_type": {
+      "type": "string"
+    },
+    "sef_id": {
+      "type": "string"
+    },
+    "first_name": {
+      "type": "string"
+    },
+    "middle_name": {
+      "type": "string"
+    },
+    "last_name": {
+      "type": "string"
+    },
+    "mother_maiden": {
+      "type": "string"
+    },
+    "gender": {
+      "type": "string"
+    },
+    "dob": {
+      "type": "date"
+    },
+    "email": {
+      "type": "email"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "country_origin": {
+      "type": "string"
+    },
+    "country_residence": {
+      "type": "string"
+    },
+    "residency_status": {
+      "type": "string"
+    },
+    "marital_status": {
+      "type": "string"
+    },
+    "people_in_household": {
+      "type": "integer"
+    },
+    "householder": {
+      "type": "string"
+    },
+    "children": {
+      "type": "boolean"
+    },
+    "number_of_children": {
+      "type": "integer"
+    },
+    "disability": {
+      "type": "boolean"
+    },
+    "type_of_disability": {
+      "type": "string"
+    },
+    "type_of_physical_disability": {
+      "type": "string"
+    },
+    "family_disability": {
+      "type": "boolean"
+    },
+    "employment_situation": {
+      "type": "string"
+    },
+    "personal_income": {
+      "type": "biginteger"
+    },
+    "household_income": {
+      "type": "biginteger"
+    },
+    "district": {
+      "type": "string"
+    },
+    "casa": {
+      "type": "string"
+    },
+    "residence": {
+      "type": "component",
+      "repeatable": true,
+      "component": "address.residence"
+    },
+    "education": {
+      "type": "component",
+      "repeatable": true,
+      "component": "education.education"
+    },
+    "reference_source": {
+      "type": "string"
+    },
+    "which_social": {
+      "type": "string"
+    },
+    "org_referral": {
+      "type": "string"
+    },
+    "person_referral": {
+      "type": "string"
+    },
+    "work_experience_in_SE": {
+      "type": "boolean"
+    },
+    "do_you_know_any": {
+      "type": "boolean"
+    },
+    "known_languages": {
+      "type": "string"
+    },
+    "terms_conditions": {
+      "type": "boolean"
+    }
+  }
+}
