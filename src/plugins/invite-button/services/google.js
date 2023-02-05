@@ -1,13 +1,13 @@
 import axios from 'axios';
 import { isTokenValid, refreshToken } from '/src/services/google.js';
 
-export const invite = async (userId) => {
+export const invite = async (userId, courseId) => {
     if (!(await isTokenValid())) {
         await refreshToken()
     }
 
     return await axios.post(`https://classroom.googleapis.com/v1/invitations`, {
-        "courseId": "560166784092",
+        "courseId": courseId,
         "userId": userId,
         "role": "STUDENT",
         "id": "tech@sefactory.io"
