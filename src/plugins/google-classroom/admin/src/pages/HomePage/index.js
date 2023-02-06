@@ -39,7 +39,7 @@ const HomePage = () => {
   const compareGrades = async () => {
     axios.get("/api/submissions?populate=*", {
       headers: {
-        Authorization: `Bearer 901e1b956c233434b5941b9dc992115a3367f57a7041981092cf6094b5c25310d75545ae513eee574ab451199ffc887a9d7741e90f7362cac56d973de637d1970484253e248f0384f778ada6e85bf2323cf937081e325f165545c523a52885d6b5ba540512e19926964f69eeb1f2826c46575b07febebc7dbc74867812d70cf4`
+        Authorization: `Bearer 228fe938289d20537082eb4cba26fdd43022b5e4c3927a91de5a2e57d807da131533152300d96eb34edbb0b66db95ef42ce1be23ccb5298907bb387164d347adf1ac6c36282e77fe6f2933e890b4dfac9b3bd87686818d50dd3fb6b7e743193348e7e7b12db76fd94267d7e69b17368ab76e13ff92db2e495a2a7f4d61de45d9`
       }
     }).then((response) => {
       grades[0].map((grade) => {
@@ -59,7 +59,7 @@ const HomePage = () => {
             }
           }, {
             headers: {
-              Authorization: `Bearer 901e1b956c233434b5941b9dc992115a3367f57a7041981092cf6094b5c25310d75545ae513eee574ab451199ffc887a9d7741e90f7362cac56d973de637d1970484253e248f0384f778ada6e85bf2323cf937081e325f165545c523a52885d6b5ba540512e19926964f69eeb1f2826c46575b07febebc7dbc74867812d70cf4`
+              Authorization: `Bearer 228fe938289d20537082eb4cba26fdd43022b5e4c3927a91de5a2e57d807da131533152300d96eb34edbb0b66db95ef42ce1be23ccb5298907bb387164d347adf1ac6c36282e77fe6f2933e890b4dfac9b3bd87686818d50dd3fb6b7e743193348e7e7b12db76fd94267d7e69b17368ab76e13ff92db2e495a2a7f4d61de45d9`
             }
           })
         } else if (userGrade && (grade.state === "TURNED_IN" || grade.state === "RETURNED")) {
@@ -76,7 +76,7 @@ const HomePage = () => {
             }
           }, {
             headers: {
-              Authorization: `Bearer 901e1b956c233434b5941b9dc992115a3367f57a7041981092cf6094b5c25310d75545ae513eee574ab451199ffc887a9d7741e90f7362cac56d973de637d1970484253e248f0384f778ada6e85bf2323cf937081e325f165545c523a52885d6b5ba540512e19926964f69eeb1f2826c46575b07febebc7dbc74867812d70cf4`
+              Authorization: `Bearer 228fe938289d20537082eb4cba26fdd43022b5e4c3927a91de5a2e57d807da131533152300d96eb34edbb0b66db95ef42ce1be23ccb5298907bb387164d347adf1ac6c36282e77fe6f2933e890b4dfac9b3bd87686818d50dd3fb6b7e743193348e7e7b12db76fd94267d7e69b17368ab76e13ff92db2e495a2a7f4d61de45d9`
             }
           });
         }
