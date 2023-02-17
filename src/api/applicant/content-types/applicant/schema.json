@@ -148,6 +148,27 @@
       "type": "component",
       "repeatable": true,
       "component": "address.residence"
+    },
+    "mother_maiden_first": {
+      "type": "string"
+    },
+    "mother_maiden_last": {
+      "type": "string"
+    },
+    "degree_type": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "field_of_study": {
+      "type": "string"
+    },
+    "major_title": {
+      "type": "string"
     }
   }
 }
