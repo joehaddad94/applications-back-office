@@ -63,9 +63,6 @@
       "inversedBy": "users",
       "configurable": false
     },
-    "verified_email": {
-      "type": "email"
-    },
     "first_name": {
       "type": "string"
     },

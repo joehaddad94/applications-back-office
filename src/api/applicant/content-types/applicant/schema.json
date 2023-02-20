@@ -4,7 +4,7 @@
   "info": {
     "singularName": "applicant",
     "pluralName": "applicants",
-    "displayName": "applicant",
+    "displayName": "application",
     "description": ""
   },
   "options": {
@@ -12,163 +12,31 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "first_name": {
-      "type": "string"
-    },
-    "last_name": {
-      "type": "string"
-    },
-    "mother_maiden": {
-      "type": "string"
-    },
-    "gender": {
-      "type": "string"
-    },
-    "dob": {
-      "type": "date"
-    },
-    "email": {
-      "type": "email",
-      "unique": false
-    },
-    "mobile": {
-      "type": "string",
-      "unique": false
-    },
-    "country_origin": {
-      "type": "string"
-    },
-    "country_residence": {
-      "type": "string"
-    },
-    "residency_status": {
-      "type": "string"
-    },
     "sef_id": {
       "type": "string",
       "required": true,
       "unique": false
     },
-    "employment_situation": {
-      "type": "string"
-    },
-    "reference_source": {
-      "type": "string"
-    },
-    "availability": {
-      "type": "boolean"
-    },
     "terms_conditions": {
       "type": "boolean"
     },
-    "education": {
-      "type": "component",
-      "repeatable": true,
-      "component": "education.education"
-    },
-    "which_social": {
-      "type": "string"
-    },
-    "org_referral": {
-      "type": "string"
-    },
-    "person_referral": {
-      "type": "string"
-    },
     "form_type": {
-      "type": "string"
-    },
-    "reffered": {
-      "type": "boolean"
-    },
-    "application_date": {
-      "type": "date"
-    },
-    "previous_experience": {
-      "type": "boolean"
-    },
-    "previously_apply": {
-      "type": "boolean"
-    },
-    "marital_status": {
-      "type": "string"
-    },
-    "people_in_household": {
-      "type": "integer"
-    },
-    "householder": {
-      "type": "string"
-    },
-    "personal_income": {
-      "type": "biginteger"
-    },
-    "household_income": {
-      "type": "biginteger"
-    },
-    "family_disability": {
-      "type": "boolean"
-    },
-    "work_experience_in_SE": {
-      "type": "boolean"
-    },
-    "children": {
-      "type": "boolean"
-    },
-    "number_of_children": {
-      "type": "integer"
-    },
-    "disability": {
-      "type": "boolean"
-    },
-    "type_of_disability": {
-      "type": "string"
-    },
-    "type_of_physical_disability": {
-      "type": "string"
-    },
-    "do_you_know_any": {
-      "type": "boolean"
-    },
-    "known_languages": {
-      "type": "string"
-    },
-    "district": {
-      "type": "string"
-    },
-    "casa": {
       "type": "string"
     },
     "timing_preference": {
       "type": "string"
     },
-    "course_month": {
+    "willing_to_join_FSW": {
+      "type": "boolean"
+    },
+    "reason_not_to_join": {
       "type": "string"
     },
-    "residence": {
-      "type": "component",
-      "repeatable": true,
-      "component": "address.residence"
+    "willing_to_commit": {
+      "type": "boolean"
     },
-    "mother_maiden_first": {
-      "type": "string"
-    },
-    "mother_maiden_last": {
-      "type": "string"
-    },
-    "degree_type": {
-      "type": "string"
-    },
-    "status": {
-      "type": "string"
-    },
-    "institution": {
-      "type": "string"
-    },
-    "field_of_study": {
-      "type": "string"
-    },
-    "major_title": {
-      "type": "string"
+    "previously_apply": {
+      "type": "boolean"
     }
   }
 }

@@ -12,9 +12,6 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "form_type": {
-      "type": "string"
-    },
     "sef_id": {
       "type": "string"
     },
@@ -25,9 +22,6 @@
       "type": "string"
     },
     "last_name": {
-      "type": "string"
-    },
-    "mother_maiden": {
       "type": "string"
     },
     "gender": {
@@ -98,7 +92,7 @@
       "repeatable": true,
       "component": "address.residence"
     },
-    "education": {
+    "additional_education": {
       "type": "component",
       "repeatable": true,
       "component": "education.education"
@@ -126,6 +120,27 @@
     },
     "terms_conditions": {
       "type": "boolean"
+    },
+    "mother_maiden_first": {
+      "type": "string"
+    },
+    "mother_maiden_last": {
+      "type": "string"
+    },
+    "degree_type": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "institution": {
+      "type": "string"
+    },
+    "field_of_study": {
+      "type": "string"
+    },
+    "major_title": {
+      "type": "string"
     }
   }
 }
