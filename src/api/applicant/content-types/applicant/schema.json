@@ -12,11 +12,6 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "sef_id": {
-      "type": "string",
-      "required": true,
-      "unique": false
-    },
     "terms_conditions": {
       "type": "boolean"
     },
@@ -37,6 +32,12 @@
     },
     "previously_apply": {
       "type": "boolean"
+    },
+    "sef_id": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::info.info",
+      "inversedBy": "sef_id"
     }
   }
 }

@@ -12,9 +12,6 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "sef_id": {
-      "type": "string"
-    },
     "first_name": {
       "type": "string"
     },
@@ -141,6 +138,12 @@
     },
     "major_title": {
       "type": "string"
+    },
+    "sef_id": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::applicant.applicant",
+      "mappedBy": "sef_id"
     }
   }
 }
