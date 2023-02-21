@@ -139,14 +139,14 @@
     "major_title": {
       "type": "string"
     },
-    "sef_id": {
-      "type": "string"
-    },
     "applications": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::applicant.applicant",
       "mappedBy": "information"
+    },
+    "sef_id": {
+      "type": "string"
     }
   }
 }
