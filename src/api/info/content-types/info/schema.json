@@ -140,10 +140,13 @@
       "type": "string"
     },
     "sef_id": {
+      "type": "string"
+    },
+    "applications": {
       "type": "relation",
       "relation": "oneToMany",
       "target": "api::applicant.applicant",
-      "mappedBy": "sef_id"
+      "mappedBy": "information"
     }
   }
 }

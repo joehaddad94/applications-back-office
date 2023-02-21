@@ -34,10 +34,13 @@
       "type": "boolean"
     },
     "sef_id": {
+      "type": "string"
+    },
+    "information": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::info.info",
-      "inversedBy": "sef_id"
+      "inversedBy": "applications"
     }
   }
 }
