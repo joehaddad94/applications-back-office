@@ -41,6 +41,12 @@
       "relation": "manyToOne",
       "target": "api::info.info",
       "inversedBy": "applications"
+    },
+    "application_accepted": {
+      "type": "boolean"
+    },
+    "invited_to_GC": {
+      "type": "boolean"
     }
   }
 }
