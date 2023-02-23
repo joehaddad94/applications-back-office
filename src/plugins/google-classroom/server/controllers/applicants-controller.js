@@ -1,0 +1,24 @@
+'use strict';
+
+module.exports = ({ strapi }) => ({
+  index(ctx) {
+    ctx.body = strapi
+      .plugin('google-classroom')
+      .service('applicantServices')
+      .getWelcomeMessage();
+  },
+
+  nonInvitedApplicants(ctx) {
+    return strapi
+      .plugin('google-classroom')
+      .service('applicantsServices')
+      .getNonInvitedApplicants(ctx);
+  },
+
+  updateInvitedApplicantStatus(ctx) {
+    return strapi
+      .plugin('google-classroom')
+      .service('applicantsServices')
+      .updateInvitedApplicantStatus(ctx.params.sefId);
+  }
+});

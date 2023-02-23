@@ -7,4 +7,20 @@ module.exports = [
       policies: [],
     },
   },
+  {
+    method: 'GET',
+    path: '/nonInvitedApplicants',
+    handler: 'applicantsController.nonInvitedApplicants',
+    config: {
+      policies: [],
+    },
+  },
+  {
+    method: 'PUT',
+    path: '/updateInvitedApplicantStatus/:sefId',
+    handler: 'applicantsController.updateInvitedApplicantStatus',
+    config: {
+      policies: [],
+    },
+  },
 ];
