@@ -15,7 +15,6 @@ module.exports = ({ strapi }) => ({
   },
 
   updateInvitedApplicantStatus: async (sefId, newCourses) => {
-    console.log("from service", sefId, newCourses);
     const applicant = await strapi.db.query("api::applicant.applicant").update({
       where: { sef_id: sefId },
       data: { invited_courses: newCourses }

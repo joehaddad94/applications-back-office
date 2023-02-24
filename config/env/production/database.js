@@ -1,5 +1,4 @@
 module.exports = ({ env }) => {
-  console.log("CERTIFICATE: ", env("DATABASE_CA"))
   return {
     connection: {
       client: "postgres",

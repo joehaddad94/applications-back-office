@@ -16,7 +16,6 @@ module.exports = ({ strapi }) => ({
   },
 
   updateInvitedApplicantStatus(ctx) {
-    console.log("from controller", ctx.params, ctx.request.body);
     return strapi
       .plugin('google-classroom')
       .service('applicantsServices')
