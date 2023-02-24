@@ -9,7 +9,7 @@ module.exports = [
   },
   {
     method: 'GET',
-    path: '/nonInvitedApplicants',
+    path: '/nonInvitedApplicants/:courseId',
     handler: 'applicantsController.nonInvitedApplicants',
     config: {
       policies: [],

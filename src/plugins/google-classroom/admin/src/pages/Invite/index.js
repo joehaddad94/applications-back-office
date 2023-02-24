@@ -57,23 +57,26 @@ const InvitePage = () => {
 
     for (const applicant of selectedApplicants) {
       const response = await invite(applicant.email, courseId);
+      console.log("from handleInviteApplicants", applicant)
 
 
       if (response.status == 200) {
         setInvitedApplicantsNumber(invitedApplicantsNumber + 1);
-        applicantsRequests.updateInvitedApplicantStatus(applicant.sef_id);
+        const newCourses = applicant.invited_courses ? applicant.invited_courses + `${courseId}, ` : `${courseId}, `;
+        console.log("from handleInviteApplicants", applicant.sef_id, newCourses)
+        await applicantsRequests.updateInvitedApplicantStatus(applicant.sef_id, newCourses);
       }
 
     }
     setShowModal(false);
-    fetchNonInvitedApplicants();
+    fetchNonInvitedApplicants(courseId);
     setSelectedApplicants([]);
     setLoading(false)
   }
 
-  const fetchNonInvitedApplicants = async () => {
+  const fetchNonInvitedApplicants = async (courseId) => {
     setLoading(true)
-    const applicants = await applicantsRequests.getNonInvitedApplicants();
+    const applicants = await applicantsRequests.getNonInvitedApplicants(courseId);
     setApplicants(applicants)
     setLoading(false)
   }
@@ -82,8 +85,12 @@ const InvitePage = () => {
     getCourses().then(response => {
       setCourses(response.courses)
     });
-    fetchNonInvitedApplicants();
   }, []);
+
+  useEffect(() => {
+    if (courseId)
+      fetchNonInvitedApplicants(courseId);
+  }, [courseId])
 
   if (loading) return <div>Loading...</div>
   return (

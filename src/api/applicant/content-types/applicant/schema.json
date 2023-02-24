@@ -45,8 +45,16 @@
     "application_accepted": {
       "type": "boolean"
     },
-    "invited_to_GC": {
-      "type": "boolean"
+    "invited_courses": {
+      "type": "text"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "graduated",
+        "terminated",
+        "withdrawn"
+      ]
     }
   }
 }
