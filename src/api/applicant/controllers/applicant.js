@@ -14,7 +14,7 @@ module.exports = createCoreController('api::applicant.applicant', ({ strapi }) =
             // find the user with same sef_id from info api and add the application id to the applications field
             const { sef_id } = response.data.attributes;
             const applicantInformation = await strapi.db.query("api::info.info").findOne({ where: { sef_id } })
-=            await strapi.db.query("api::applicant.applicant").update({
+            await strapi.db.query("api::applicant.applicant").update({
                 where: { sef_id }, data: {
                     information: applicantInformation.id
                 }
