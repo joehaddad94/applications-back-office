@@ -51,23 +51,14 @@
     "householder": {
       "type": "string"
     },
-    "children": {
-      "type": "boolean"
-    },
     "number_of_children": {
       "type": "integer"
-    },
-    "disability": {
-      "type": "boolean"
     },
     "type_of_disability": {
       "type": "string"
     },
     "type_of_physical_disability": {
       "type": "string"
-    },
-    "family_disability": {
-      "type": "boolean"
     },
     "employment_situation": {
       "type": "string"
@@ -106,12 +97,6 @@
     "person_referral": {
       "type": "string"
     },
-    "work_experience_in_SE": {
-      "type": "boolean"
-    },
-    "do_you_know_any": {
-      "type": "boolean"
-    },
     "known_languages": {
       "type": "string"
     },
@@ -146,6 +131,21 @@
       "mappedBy": "information"
     },
     "sef_id": {
+      "type": "string"
+    },
+    "children": {
+      "type": "string"
+    },
+    "disability": {
+      "type": "string"
+    },
+    "family_disability": {
+      "type": "string"
+    },
+    "work_experience_in_SE": {
+      "type": "string"
+    },
+    "do_you_know_any": {
       "type": "string"
     }
   }
