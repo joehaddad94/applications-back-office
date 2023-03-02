@@ -51,9 +51,6 @@
     "householder": {
       "type": "string"
     },
-    "number_of_children": {
-      "type": "integer"
-    },
     "type_of_disability": {
       "type": "string"
     },
@@ -146,6 +143,9 @@
       "type": "string"
     },
     "do_you_know_any": {
+      "type": "string"
+    },
+    "number_of_children": {
       "type": "string"
     }
   }
