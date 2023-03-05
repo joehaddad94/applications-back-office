@@ -147,6 +147,9 @@
     },
     "number_of_children": {
       "type": "string"
+    },
+    "other_institution": {
+      "type": "string"
     }
   }
 }
