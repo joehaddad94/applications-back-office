@@ -5,7 +5,7 @@
  */
 
 const { createCoreController } = require('@strapi/strapi').factories;
-const { encrypt } = require("../../encryption");
+const { encrypt, decrypt } = require("../../encryption");
 
 module.exports = createCoreController('api::info.info', ({ strapi }) => ({
     findSelf: async (ctx) => {
@@ -29,4 +29,14 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
         // perform any other custom action
         return { data: dataWithHashedIds, meta }
     },
+    async create(ctx) {
+        try {
+            ctx.request.body.data.sef_id = decrypt(ctx.request.body.data.sef_id);
+            const response = await super.create(ctx);
+
+            return response;
+        } catch (err) {
+            console.log(err);
+        }
+    }
 }));
