@@ -1,4 +1,6 @@
 'use strict';
+const { encrypt, decrypt } = require("../../encryption");
+
 
 /**
  *  applicant controller
@@ -11,7 +13,6 @@ module.exports = createCoreController('api::applicant.applicant', ({ strapi }) =
         try {
             const response = await super.create(ctx);
 
-            // find the user with same sef_id from info api and add the application id to the applications field
             const { sef_id } = response.data.attributes;
             const applicantInformation = await strapi.db.query("api::info.info").findOne({ where: { sef_id } })
             await strapi.db.query("api::applicant.applicant").update({
@@ -31,6 +32,10 @@ module.exports = createCoreController('api::applicant.applicant', ({ strapi }) =
             where: { sef_id: user.sef_id },
             populate: { information: true }
         });
-        ctx.send(applicant);
+        ctx.send({
+            ...applicant,
+            sef_id: encrypt(applicant.sef_id),
+            information: { ...applicant.information, sef_id: encrypt(applicant.information.sef_id) }
+        });
     }
 }));
