@@ -11,6 +11,7 @@ const { createCoreController } = require('@strapi/strapi').factories;
 module.exports = createCoreController('api::applicant.applicant', ({ strapi }) => ({
     async create(ctx) {
         try {
+            ctx.request.body.data.sef_id = decrypt(ctx.request.body.data.sef_id);
             const response = await super.create(ctx);
 
             const { sef_id } = response.data.attributes;
