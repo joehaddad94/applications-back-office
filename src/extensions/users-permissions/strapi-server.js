@@ -8,7 +8,7 @@ const { ApplicationError, ValidationError } = utils.errors;
 
 const {
     validateRegisterBody,
-} = require("@strapi/plugin-users-permissions/server/controllers/validation/auth")
+} = require("@strapi/plugin-users-permissions/server/controllers/validation/auth");
 
 const updateCounter = async () => {
     let counterObj = await strapi.db.query("api::setting.setting").findOne();
@@ -119,6 +119,16 @@ module.exports = (plugin) => {
         };
 
         const user = await getService('user').add(newUser);
+
+        await strapi.db.query("api::info.info").create({
+            data: {
+                email: user.email,
+                sef_id: user.sef_id,
+                first_name: user.first_name,
+                last_name: user.last_name,
+                publishedAt: new Date(),
+            }
+        })
 
         await updateCounter();
 
