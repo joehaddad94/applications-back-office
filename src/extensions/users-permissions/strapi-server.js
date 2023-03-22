@@ -3,12 +3,14 @@ const { getService } = require("@strapi/plugin-users-permissions/server/utils")
 const utils = require('@strapi/utils');
 const { sanitize } = utils;
 const { ApplicationError, ValidationError } = utils.errors;
+const { encrypt } = require("../../api/encryption")
+const { validateCallbackBody } = require("@strapi/plugin-users-permissions/server/controllers/validation/auth")
 
 
 
 const {
     validateRegisterBody,
-} = require("@strapi/plugin-users-permissions/server/controllers/validation/auth")
+} = require("@strapi/plugin-users-permissions/server/controllers/validation/auth");
 
 const updateCounter = async () => {
     let counterObj = await strapi.db.query("api::setting.setting").findOne();
@@ -109,13 +111,16 @@ module.exports = (plugin) => {
             }
         }
 
+        const sef_id = await generateId();
+
         let newUser = {
             ...params,
             role: role.id,
             email: email.toLowerCase(),
             username,
             confirmed: !settings.email_confirmation,
-            sef_id: await generateId(),
+            sef_id: sef_id,
+            hashed_sef_id: encrypt(sef_id),
         };
 
         const user = await getService('user').add(newUser);
@@ -140,6 +145,84 @@ module.exports = (plugin) => {
             jwt,
             user: sanitizedUser,
         });
+    };
+
+    plugin.controllers.auth.callback = async (ctx) => {
+        const provider = ctx.params.provider || 'local';
+        const params = ctx.request.body;
+
+        const store = strapi.store({ type: 'plugin', name: 'users-permissions' });
+        const grantSettings = await store.get({ key: 'grant' });
+
+        const grantProvider = provider === 'local' ? 'email' : provider;
+
+        if (!_.get(grantSettings, [grantProvider, 'enabled'])) {
+            throw new ApplicationError('This provider is disabled');
+        }
+
+        if (provider === 'local') {
+            await validateCallbackBody(params);
+
+            const { identifier } = params;
+
+            // Check if the user exists.
+            const user = await strapi.query('plugin::users-permissions.user').findOne({
+                where: {
+                    provider,
+                    $or: [{ email: identifier.toLowerCase() }, { username: identifier }],
+                },
+            });
+
+            if (!user) {
+                throw new ValidationError('Invalid identifier or password');
+            }
+
+            if (!user.password) {
+                throw new ValidationError('Invalid identifier or password');
+            }
+
+            const validPassword = await getService('user').validatePassword(
+                params.password,
+                user.password
+            );
+
+            if (!validPassword) {
+                throw new ValidationError('Invalid identifier or password');
+            }
+
+            const advancedSettings = await store.get({ key: 'advanced' });
+            const requiresConfirmation = _.get(advancedSettings, 'email_confirmation');
+
+            if (requiresConfirmation && user.confirmed !== true) {
+                throw new ApplicationError('Your account email is not confirmed');
+            }
+
+            if (user.blocked === true) {
+                throw new ApplicationError('Your account has been blocked by an administrator');
+            }
+
+            const userWithHashedId = {
+                ...user,
+                hashed_sef_id: encrypt(user.sef_id),
+            }
+
+            return ctx.send({
+                jwt: getService('jwt').issue({ id: userWithHashedId.id }),
+                user: await sanitizeUser(userWithHashedId, ctx),
+            });
+        }
+
+        // Connect the user with the third-party provider.
+        try {
+            const user = await getService('providers').connect(provider, ctx.query);
+
+            return ctx.send({
+                jwt: getService('jwt').issue({ id: user.id }),
+                user: await sanitizeUser(user, ctx),
+            });
+        } catch (error) {
+            throw new ApplicationError(error.message);
+        }
     };
     return plugin;
 };
