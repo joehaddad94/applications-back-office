@@ -55,6 +55,9 @@
         "terminated",
         "withdrawn"
       ]
+    },
+    "email": {
+      "type": "string"
     }
   }
 }
