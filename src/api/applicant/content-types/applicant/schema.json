@@ -57,7 +57,7 @@
       ]
     },
     "email": {
-      "type": "string"
+      "type": "email"
     }
   }
 }
