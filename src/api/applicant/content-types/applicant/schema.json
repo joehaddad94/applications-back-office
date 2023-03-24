@@ -58,6 +58,9 @@
     },
     "email": {
       "type": "email"
+    },
+    "course_month": {
+      "type": "string"
     }
   }
 }
