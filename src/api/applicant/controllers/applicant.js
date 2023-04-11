@@ -17,7 +17,7 @@ module.exports = createCoreController('api::applicant.applicant', ({ strapi }) =
             const { sef_id } = response.data.attributes;
             const applicantInformation = await strapi.db.query("api::info.info").findOne({ where: { sef_id } })
             await strapi.db.query("api::applicant.applicant").update({
-                where: { sef_id }, data: {
+                where: { sef_id, form_type: ctx.request.body.data.form_type }, data: {
                     information: applicantInformation.id
                 }
             });
