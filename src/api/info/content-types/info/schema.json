@@ -128,7 +128,8 @@
       "mappedBy": "information"
     },
     "sef_id": {
-      "type": "string"
+      "type": "string",
+      "unique": true
     },
     "children": {
       "type": "string"
