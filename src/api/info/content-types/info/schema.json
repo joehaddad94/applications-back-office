@@ -95,7 +95,7 @@
       "type": "string"
     },
     "known_languages": {
-      "type": "string"
+      "type": "text"
     },
     "terms_conditions": {
       "type": "boolean"
