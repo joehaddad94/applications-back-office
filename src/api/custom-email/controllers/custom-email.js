@@ -12,10 +12,20 @@ module.exports = {
 
 
     try {
-      const { to, subject, text, html } = ctx.request.body;
+      const { from, to, subject, text, html } = ctx.request.body;
+      const allowedEmails = [
+        "info@sefactory.io",
+        "hr@sefactory.io",
+        "tech@sefactory.io",
+        "charbeld@sefactory.io"
+      ];
+
+      if (!allowedEmails.includes(to))
+        throw new Error("You are not allowed to send email to this address")
+
       sgMail.setApiKey(process.env.SENDGRID_API_KEY)
       const msg = {
-        from: 'info@sefactory.io',
+        from,
         to,
         subject,
         text,

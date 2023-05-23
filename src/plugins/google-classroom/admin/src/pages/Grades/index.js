@@ -8,6 +8,7 @@ import React, { useState, useEffect } from 'react';
 import { getCourses, getCourseStudents, getCourseWorks, getGrades } from '../../services/google';
 import { Button, TextInput, Select, Option, Loader } from '@strapi/design-system';
 import axios from 'axios';
+import { request } from '@strapi/helper-plugin';
 
 const GradePage = () => {
     const [courseId, setCourseId] = useState(null);
@@ -19,13 +20,14 @@ const GradePage = () => {
     const [loading, setLoading] = useState(false)
 
     const handleSubmit = () => {
+        console.log("courseStudents", courseStudents);
         setLoading(true)
         getGrades(courseId, courseWorkId).then((response) => {
             setGrades([response.studentSubmissions.map((submission) => {
                 return {
                     userId: submission.userId,
                     courseId: submission.courseId,
-                    email: courseStudents.find((student) => student.userId === submission.userId).profile.emailAddress,
+                    email: (courseStudents?.find((student) => student.userId === submission.userId)).profile.emailAddress,
                     state: submission.state,
                     courseWorkId: submission.courseWorkId,
                     assignedGrade: submission.assignedGrade,
@@ -100,6 +102,7 @@ const GradePage = () => {
                 setCourseWorks(response.courseWork)
             })
             getCourseStudents(courseId).then(response => {
+                console.log("response", response);
                 setCourseStudents(response.students)
             })
         }
@@ -107,12 +110,16 @@ const GradePage = () => {
 
     useEffect(() => {
         if (grades.length > 0)
-            compareGrades();
+            console.log({ grades })
+        compareGrades();
     }, [grades])
+
+    useEffect(() => {
+        console.log(courseStudents)
+    }, [courseStudents])
 
     return (
         <div>
-            {/* <TextInput onChange={(e) => setCourseWorkId(e.target.value)} type="text" label="Course Work ID" placeholder="Course Work ID" /> */}
             <Select id="select1" label="Course" placeholder="Select Course" onChange={setCourseId} value={courseId} disabled={loading}>
                 {courses.map((course) => {
                     return (
