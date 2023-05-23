@@ -18,7 +18,8 @@ module.exports = {
         "hr@sefactory.io",
         "tech@sefactory.io",
         "charbeld@sefactory.io",
-        "julien@sefactory.io"
+        "julien@sefactory.io",
+        "hire@sefactory.io"
       ];
 
       if (!allowedEmails.includes(to))
