@@ -33,7 +33,7 @@ module.exports = {
         html,
       }
       await sgMail.send(msg)
-      ctx.body = 'ok';
+      ctx.send({ sucess: true });
     } catch (err) {
       ctx.body = err;
     }
