@@ -224,7 +224,7 @@ module.exports = (plugin) => {
             }
 
             const userWithHashedId = {
-                ..._.omit(user, ['loginAttempts']);,
+                ..._.omit(user, ['loginAttempts']),
                 hashed_sef_id: encrypt(user.sef_id),
             }
 
