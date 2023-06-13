@@ -73,6 +73,10 @@
       "type": "string",
       "unique": true,
       "required": true
+    },
+    "loginAttempts": {
+      "type": "integer",
+      "default": 5
     }
   }
 }
