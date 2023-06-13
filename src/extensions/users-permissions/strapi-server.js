@@ -1,16 +1,11 @@
 const _ = require('lodash');
 const { getService } = require("@strapi/plugin-users-permissions/server/utils")
 const utils = require('@strapi/utils');
-const { sanitize } = utils;
+const { sanitize, yup, validateYupSchema } = utils;
 const { ApplicationError, ValidationError } = utils.errors;
 const { encrypt } = require("../../api/encryption")
-const { validateCallbackBody } = require("@strapi/plugin-users-permissions/server/controllers/validation/auth")
+const { validateCallbackBody, validateRegisterBody } = require("@strapi/plugin-users-permissions/server/controllers/validation/auth")
 
-
-
-const {
-    validateRegisterBody,
-} = require("@strapi/plugin-users-permissions/server/controllers/validation/auth");
 
 const updateCounter = async () => {
     let counterObj = await strapi.db.query("api::setting.setting").findOne();
@@ -47,6 +42,21 @@ const sanitizeUser = (user, ctx) => {
 
     return sanitize.contentAPI.output(user, userSchema, { auth });
 };
+
+const registerSchema = yup.object({
+    first_name: yup.string().min(1, "First name must be at least 1 character").max(50, "First name must not exceed 50 characters").required(),
+    last_name: yup.string().min(1, "Last name must beat least 1 character").max(50, "Last name must not exceed 50 characters").required(),
+    email: yup
+        .string()
+        .email()
+        .min(5, "Email must be at least 5 characters")
+        .max(254, "Email must not exceed 254 characters")
+        .required(),
+    username: yup.string().min(5, "Username characters must be at least 5 characters").max(50, "Username must not exceed 50 characters").required(),
+    password: yup.string().min(6, "Password must be at least 6 characters").max(25, "Password must not exceed 25 characters").required(),
+});
+
+const validateRegisterBody = validateYupSchema(registerSchema);
 
 module.exports = (plugin) => {
     // const register = plugin.controllers.auth.register;
@@ -184,12 +194,21 @@ module.exports = (plugin) => {
                 throw new ValidationError('Invalid identifier or password');
             }
 
+            if (user.loginAttempts <= 0) {
+                throw new ValidationError('You have exceeded the maximum number of login attempts. Please contact support.');
+            }
+
             const validPassword = await getService('user').validatePassword(
                 params.password,
                 user.password
             );
 
             if (!validPassword) {
+                await strapi.query('plugin::users-permissions.user').update({
+                    where: { id: user.id },
+                    data: { loginAttempts: user.loginAttempts - 1 }
+                })
+
                 throw new ValidationError('Invalid identifier or password');
             }
 
@@ -208,6 +227,12 @@ module.exports = (plugin) => {
                 ...user,
                 hashed_sef_id: encrypt(user.sef_id),
             }
+
+            // reset login attempts
+            await strapi.query('plugin::users-permissions.user').update({
+                where: { id: user.id },
+                data: { loginAttempts: 5 }
+            });
 
             return ctx.send({
                 jwt: getService('jwt').issue({ id: userWithHashedId.id }),
