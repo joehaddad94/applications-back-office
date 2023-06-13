@@ -82,7 +82,10 @@ module.exports = (plugin) => {
             throw new ApplicationError('Impossible to find the default role');
         }
 
-        const { email, username, provider } = params;
+        const { email, username, provider, password } = params;
+
+        if (password.length < 6) throw new ApplicationError('Password must be at least 6 characters long');
+        if (password.length > 25) throw new ApplicationError('Password must not exceed 25 characters long');
 
         const identifierFilter = {
             $or: [
