@@ -4,7 +4,7 @@ const utils = require('@strapi/utils');
 const { sanitize, yup, validateYupSchema } = utils;
 const { ApplicationError, ValidationError } = utils.errors;
 const { encrypt } = require("../../api/encryption")
-const { validateCallbackBody, validateRegisterBody } = require("@strapi/plugin-users-permissions/server/controllers/validation/auth")
+const { validateCallbackBody } = require("@strapi/plugin-users-permissions/server/controllers/validation/auth")
 
 
 const updateCounter = async () => {
@@ -224,7 +224,7 @@ module.exports = (plugin) => {
             }
 
             const userWithHashedId = {
-                ...user,
+                ..._.omit(user, ['loginAttempts']);,
                 hashed_sef_id: encrypt(user.sef_id),
             }
 
