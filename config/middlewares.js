@@ -7,7 +7,7 @@ module.exports = [
     config: {
       enabled: true,
       headers: '*',
-      origin: ['https://king-prawn-app-hul34.ondigitalocean.app/', 'https://sefactory.webflow.io', 'http://localhost:1337', 'https://sefactory.io', 'https://www.sefactory.io']
+      origin: ['https://king-prawn-app-hul34.ondigitalocean.app', 'https://sefactory.webflow.io', 'http://localhost:1337', 'https://sefactory.io', 'https://www.sefactory.io']
     }
   },
   'strapi::logger',
