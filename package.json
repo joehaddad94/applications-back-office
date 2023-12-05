@@ -19,7 +19,9 @@
     "@strapi/strapi": "4.3.4",
     "axios": "^1.2.1",
     "better-sqlite3": "7.4.6",
+    "crypto": "^1.0.1",
     "pg": "^8.9.0",
+    "strapi": "^3.6.11",
     "strapi-plugin-import-export-entries": "^1.18.0"
   },
   "author": {
