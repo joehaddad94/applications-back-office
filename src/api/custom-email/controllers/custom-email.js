@@ -18,7 +18,7 @@ module.exports = {
         "hr@sefactory.io",
         "tech@sefactory.io",
         "charbeld@sefactory.io",
-        "julien@sefactory.io",
+        "joe@sefactory.io",
         "hire@sefactory.io"
       ];
 
@@ -35,6 +35,7 @@ module.exports = {
       }
       await sgMail.send(msg)
       ctx.send({ sucess: true });
+      console.log('Email sent successfully');
     } catch (err) {
       ctx.body = err;
     }
