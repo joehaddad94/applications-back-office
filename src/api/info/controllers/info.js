@@ -39,5 +39,20 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
         } catch (err) {
             console.log(err);
         }
+    },
+    async findByHashedId(ctx) {
+        const {hashedId} = ctx.params
+        const sef_id = decrypt(hashedId);
+
+        const data = await strapi.db.query("api::info.info").findOne({
+            where: { sef_id }
+        })
+
+        const dataWithHashedId = {
+            ...data,
+            sef_id: hashedId,
+        }
+
+        return dataWithHashedId;
     }
 }));
