@@ -1,7 +1,11 @@
 module.exports = ({ env }) => ({
-  host: env('HOST', 'localhost'),
-  port: env.int('PORT', 1337),
+  host: env("HOST", "localhost"),
+  port: env.int("PORT", 1337),
   app: {
-    keys: env.array('APP_KEYS'),
+    keys: env.array("APP_KEYS"),
+  },
+  webhooks: {
+    // Add this to not receive populated relations in webhooks
+    populateRelations: false,
   },
 });
