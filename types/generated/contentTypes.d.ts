@@ -362,6 +362,188 @@ export interface AdminTransferTokenPermission extends Schema.CollectionType {
   };
 }
 
+export interface ApiApplicantApplicant extends Schema.CollectionType {
+  collectionName: 'applicants';
+  info: {
+    singularName: 'applicant';
+    pluralName: 'applicants';
+    displayName: 'application';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    terms_conditions: Attribute.Boolean;
+    form_type: Attribute.String;
+    timing_preference: Attribute.String;
+    willing_to_join_FSW: Attribute.Boolean;
+    reason_not_to_join: Attribute.String;
+    willing_to_commit: Attribute.Boolean;
+    previously_apply: Attribute.Boolean;
+    sef_id: Attribute.String;
+    information: Attribute.Relation<
+      'api::applicant.applicant',
+      'manyToOne',
+      'api::info.info'
+    >;
+    application_accepted: Attribute.Boolean;
+    invited_courses: Attribute.Text;
+    status: Attribute.Enumeration<['graduated', 'terminated', 'withdrawn']>;
+    email: Attribute.Email;
+    course_month: Attribute.String;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::applicant.applicant',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::applicant.applicant',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiInfoInfo extends Schema.CollectionType {
+  collectionName: 'information';
+  info: {
+    singularName: 'info';
+    pluralName: 'information';
+    displayName: 'information';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    first_name: Attribute.String;
+    middle_name: Attribute.String;
+    last_name: Attribute.String;
+    gender: Attribute.String;
+    dob: Attribute.Date;
+    email: Attribute.Email;
+    mobile: Attribute.String;
+    country_origin: Attribute.String;
+    country_residence: Attribute.String;
+    residency_status: Attribute.String;
+    marital_status: Attribute.String;
+    people_in_household: Attribute.Integer;
+    householder: Attribute.String;
+    type_of_disability: Attribute.String;
+    type_of_physical_disability: Attribute.String;
+    employment_situation: Attribute.String;
+    personal_income: Attribute.BigInteger;
+    household_income: Attribute.BigInteger;
+    district: Attribute.String;
+    casa: Attribute.String;
+    residence: Attribute.Component<'address.residence', true>;
+    additional_education: Attribute.Component<'education.education', true>;
+    reference_source: Attribute.String;
+    which_social: Attribute.String;
+    org_referral: Attribute.String;
+    person_referral: Attribute.String;
+    known_languages: Attribute.Text;
+    terms_conditions: Attribute.Boolean;
+    mother_maiden_first: Attribute.String;
+    mother_maiden_last: Attribute.String;
+    degree_type: Attribute.String;
+    status: Attribute.String;
+    institution: Attribute.String;
+    field_of_study: Attribute.String;
+    major_title: Attribute.String;
+    applications: Attribute.Relation<
+      'api::info.info',
+      'oneToMany',
+      'api::applicant.applicant'
+    >;
+    sef_id: Attribute.String & Attribute.Unique;
+    children: Attribute.String;
+    disability: Attribute.String;
+    family_disability: Attribute.String;
+    work_experience_in_SE: Attribute.String;
+    do_you_know_any: Attribute.String;
+    number_of_children: Attribute.String;
+    other_institution: Attribute.String;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<'api::info.info', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<'api::info.info', 'oneToOne', 'admin::user'> &
+      Attribute.Private;
+  };
+}
+
+export interface ApiSettingSetting extends Schema.SingleType {
+  collectionName: 'settings';
+  info: {
+    singularName: 'setting';
+    pluralName: 'settings';
+    displayName: 'Setting';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    counter: Attribute.BigInteger;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::setting.setting',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::setting.setting',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiSubmissionSubmission extends Schema.CollectionType {
+  collectionName: 'submissions';
+  info: {
+    singularName: 'submission';
+    pluralName: 'submissions';
+    displayName: 'submission';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    courseId: Attribute.String;
+    userId: Attribute.String;
+    late: Attribute.Boolean;
+    grades: Attribute.Component<'grades.grades', true>;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::submission.submission',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::submission.submission',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface PluginUploadFile extends Schema.CollectionType {
   collectionName: 'files';
   info: {
@@ -772,188 +954,6 @@ export interface PluginI18NLocale extends Schema.CollectionType {
   };
 }
 
-export interface ApiApplicantApplicant extends Schema.CollectionType {
-  collectionName: 'applicants';
-  info: {
-    singularName: 'applicant';
-    pluralName: 'applicants';
-    displayName: 'application';
-    description: '';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    terms_conditions: Attribute.Boolean;
-    form_type: Attribute.String;
-    timing_preference: Attribute.String;
-    willing_to_join_FSW: Attribute.Boolean;
-    reason_not_to_join: Attribute.String;
-    willing_to_commit: Attribute.Boolean;
-    previously_apply: Attribute.Boolean;
-    sef_id: Attribute.String;
-    information: Attribute.Relation<
-      'api::applicant.applicant',
-      'manyToOne',
-      'api::info.info'
-    >;
-    application_accepted: Attribute.Boolean;
-    invited_courses: Attribute.Text;
-    status: Attribute.Enumeration<['graduated', 'terminated', 'withdrawn']>;
-    email: Attribute.Email;
-    course_month: Attribute.String;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<
-      'api::applicant.applicant',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<
-      'api::applicant.applicant',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-  };
-}
-
-export interface ApiInfoInfo extends Schema.CollectionType {
-  collectionName: 'information';
-  info: {
-    singularName: 'info';
-    pluralName: 'information';
-    displayName: 'information';
-    description: '';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    first_name: Attribute.String;
-    middle_name: Attribute.String;
-    last_name: Attribute.String;
-    gender: Attribute.String;
-    dob: Attribute.Date;
-    email: Attribute.Email;
-    mobile: Attribute.String;
-    country_origin: Attribute.String;
-    country_residence: Attribute.String;
-    residency_status: Attribute.String;
-    marital_status: Attribute.String;
-    people_in_household: Attribute.Integer;
-    householder: Attribute.String;
-    type_of_disability: Attribute.String;
-    type_of_physical_disability: Attribute.String;
-    employment_situation: Attribute.String;
-    personal_income: Attribute.BigInteger;
-    household_income: Attribute.BigInteger;
-    district: Attribute.String;
-    casa: Attribute.String;
-    residence: Attribute.Component<'address.residence', true>;
-    additional_education: Attribute.Component<'education.education', true>;
-    reference_source: Attribute.String;
-    which_social: Attribute.String;
-    org_referral: Attribute.String;
-    person_referral: Attribute.String;
-    known_languages: Attribute.Text;
-    terms_conditions: Attribute.Boolean;
-    mother_maiden_first: Attribute.String;
-    mother_maiden_last: Attribute.String;
-    degree_type: Attribute.String;
-    status: Attribute.String;
-    institution: Attribute.String;
-    field_of_study: Attribute.String;
-    major_title: Attribute.String;
-    applications: Attribute.Relation<
-      'api::info.info',
-      'oneToMany',
-      'api::applicant.applicant'
-    >;
-    sef_id: Attribute.String & Attribute.Unique;
-    children: Attribute.String;
-    disability: Attribute.String;
-    family_disability: Attribute.String;
-    work_experience_in_SE: Attribute.String;
-    do_you_know_any: Attribute.String;
-    number_of_children: Attribute.String;
-    other_institution: Attribute.String;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<'api::info.info', 'oneToOne', 'admin::user'> &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<'api::info.info', 'oneToOne', 'admin::user'> &
-      Attribute.Private;
-  };
-}
-
-export interface ApiSettingSetting extends Schema.SingleType {
-  collectionName: 'settings';
-  info: {
-    singularName: 'setting';
-    pluralName: 'settings';
-    displayName: 'Setting';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    counter: Attribute.BigInteger;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<
-      'api::setting.setting',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<
-      'api::setting.setting',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-  };
-}
-
-export interface ApiSubmissionSubmission extends Schema.CollectionType {
-  collectionName: 'submissions';
-  info: {
-    singularName: 'submission';
-    pluralName: 'submissions';
-    displayName: 'submission';
-    description: '';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    courseId: Attribute.String;
-    userId: Attribute.String;
-    late: Attribute.Boolean;
-    grades: Attribute.Component<'grades.grades', true>;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<
-      'api::submission.submission',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<
-      'api::submission.submission',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-  };
-}
-
 declare module '@strapi/types' {
   export module Shared {
     export interface ContentTypes {
@@ -964,6 +964,10 @@ declare module '@strapi/types' {
       'admin::api-token-permission': AdminApiTokenPermission;
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
+      'api::applicant.applicant': ApiApplicantApplicant;
+      'api::info.info': ApiInfoInfo;
+      'api::setting.setting': ApiSettingSetting;
+      'api::submission.submission': ApiSubmissionSubmission;
       'plugin::upload.file': PluginUploadFile;
       'plugin::upload.folder': PluginUploadFolder;
       'plugin::content-releases.release': PluginContentReleasesRelease;
@@ -972,10 +976,6 @@ declare module '@strapi/types' {
       'plugin::users-permissions.role': PluginUsersPermissionsRole;
       'plugin::users-permissions.user': PluginUsersPermissionsUser;
       'plugin::i18n.locale': PluginI18NLocale;
-      'api::applicant.applicant': ApiApplicantApplicant;
-      'api::info.info': ApiInfoInfo;
-      'api::setting.setting': ApiSettingSetting;
-      'api::submission.submission': ApiSubmissionSubmission;
     }
   }
 }
