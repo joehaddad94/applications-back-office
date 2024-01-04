@@ -337,10 +337,10 @@ module.exports = (plugin) => {
       .findOne({ where: { email: email.toLowerCase() } });
     
     if (!user || user.blocked) {
-      return ctx.send({ 
+      return { 
         status: 'error',
         message: 'User not found or blocked.'
-       });
+       };
     }
 
     // Generate random token.
