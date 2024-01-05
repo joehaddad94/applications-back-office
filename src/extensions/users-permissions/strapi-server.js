@@ -317,10 +317,6 @@ module.exports = (plugin) => {
     
     if (!user || user.blocked) {
       throw new ApplicationError('User not found or blocked.');
-      // return { 
-      //   status: 'error',
-      //   message: 'User not found or blocked.'
-      //  };
     }
 
     // Generate random token.
