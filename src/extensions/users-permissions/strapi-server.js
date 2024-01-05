@@ -303,27 +303,6 @@ module.exports = (plugin) => {
   };
 
   plugin.controllers.auth.forgotPassword = async (ctx) => {
-    // // Find the user by email.
-    // const user = await strapi
-    //   .query('plugin::users-permissions.user')
-    //   .findOne({ where: { email: email.toLowerCase() } });
-
-    //   console.log('user', user);
-    
-    // if (!user || user.blocked) {
-    //   return ctx.send({ 
-    //     status: 'error',
-    //     message: 'User not found or blocked.'
-    //    });
-    // } else {
-    //   try {
-    //     const response = await super.forgotPassword(ctx);
-    //     return response;
-
-    //   } catch (error) {
-    //     console.log(error);
-    //   }
-    // }
     const { email } = await validateForgotPasswordBody(ctx.request.body);
 
     const pluginStore = await strapi.store({ type: 'plugin', name: 'users-permissions' });
@@ -337,10 +316,11 @@ module.exports = (plugin) => {
       .findOne({ where: { email: email.toLowerCase() } });
     
     if (!user || user.blocked) {
-      return { 
-        status: 'error',
-        message: 'User not found or blocked.'
-       };
+      throw new ApplicationError('User not found or blocked.');
+      // return { 
+      //   status: 'error',
+      //   message: 'User not found or blocked.'
+      //  };
     }
 
     // Generate random token.
