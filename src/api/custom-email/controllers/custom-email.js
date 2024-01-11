@@ -10,9 +10,13 @@ const sgMail = require('@sendgrid/mail')
 module.exports = {
   send: async (ctx, next) => {
 
-
     try {
       const { from, to, subject, text, html } = ctx.request.body;
+
+      if (!from || !to || !subject || !text || !html) {
+        throw new Error("All fields (from, to, subject, text, html) are required");
+      }
+      
       const allowedEmails = [
         "info@sefactory.io",
         "hr@sefactory.io",
