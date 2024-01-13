@@ -896,15 +896,31 @@ export interface ApiLeadLead extends Schema.CollectionType {
     singularName: 'lead';
     pluralName: 'leads';
     displayName: 'lead';
+    description: '';
   };
   options: {
     draftAndPublish: true;
   };
   attributes: {
-    first_name: Attribute.String & Attribute.Required;
-    last_name: Attribute.String & Attribute.Required;
+    first_name: Attribute.String &
+      Attribute.Required &
+      Attribute.SetMinMaxLength<{
+        minLength: 2;
+        maxLength: 25;
+      }>;
+    last_name: Attribute.String &
+      Attribute.Required &
+      Attribute.SetMinMaxLength<{
+        minLength: 2;
+        maxLength: 25;
+      }>;
     email: Attribute.Email & Attribute.Required & Attribute.Unique;
-    company_name: Attribute.String & Attribute.Required;
+    company_name: Attribute.String &
+      Attribute.Required &
+      Attribute.SetMinMaxLength<{
+        minLength: 2;
+        maxLength: 25;
+      }>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
