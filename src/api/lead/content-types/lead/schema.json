@@ -4,7 +4,8 @@
   "info": {
     "singularName": "lead",
     "pluralName": "leads",
-    "displayName": "lead"
+    "displayName": "lead",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -13,11 +14,15 @@
   "attributes": {
     "first_name": {
       "type": "string",
-      "required": true
+      "required": true,
+      "maxLength": 25,
+      "minLength": 2
     },
     "last_name": {
       "type": "string",
-      "required": true
+      "required": true,
+      "maxLength": 25,
+      "minLength": 2
     },
     "email": {
       "type": "email",
@@ -26,7 +31,9 @@
     },
     "company_name": {
       "type": "string",
-      "required": true
+      "required": true,
+      "maxLength": 25,
+      "minLength": 2
     }
   }
 }
