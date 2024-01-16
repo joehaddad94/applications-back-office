@@ -14,9 +14,9 @@ module.exports = {
       const { from, to, subject, text, html } = ctx.request.body;
 
       if (!from || !to || !subject || !text || !html) {
-        throw new Error("All fields (from, to, subject, text, html) are required");
+        throw new Error("All fields are required");
       }
-      
+
       const allowedEmails = [
         "info@sefactory.io",
         "hr@sefactory.io",
