@@ -1,100 +1,55 @@
-// const { exec } = require('child_process');
+const { exec } = require('child_process');
+const AWS = require('aws-sdk');
+const fs = require('fs');
+const path = require('path');
 
-// module.exports = {
-//   myJob: {
-//     task: ({ strapi }) => {
-//       const backupCommand = 'npm run strapi export -- --no-encrypt --file system-backup';
-//       const currentDate = new Date().toLocaleString().replace(/:/g, '-');
-//       const commitMessage = `System Backup commit - ${currentDate}`;
-//       const commitCommand = `git add . && git commit -m "${commitMessage}" && git push origin main`;
+AWS.config.update({
+    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+    region: process.env.AWS_REGION
+});
 
-//       exec(backupCommand, (error, stdout, stderr) => {
-//         if (error) {
-//           console.error(`Error executing backup command: ${error}`);
-//           return;
-//         }
+console.log(process.env.AWS_ACCESS_KEY_ID, process.env.AWS_SECRET_ACCESS_KEY, process.env.AWS_REGION);
 
-//         console.log(`Backup command output: ${stdout}`);
-//         console.error(`Backup command errors: ${stderr}`);
 
-//         exec(commitCommand, (commitError, commitStdout, commitStderr) => {
-//           if (commitError) {
-//             console.error(`Error executing commit and push command: ${commitError}`);
-//             return;
-//           }
+const s3 = new AWS.S3();
+const rootDir = path.join(__dirname, '..');
+const backupFilePath = path.join(rootDir, 'system-backup.tar.gz');
 
-//           console.log(`Commit and push command output: ${commitStdout}`);
-//           console.error(`Commit and push command errors: ${commitStderr}`);
-//         });
-//       });
-//     },
-//     options: {
-//         // rule: '0 3 */2 * *',
-//         rule: '*/5 * * * *'
-//     },
-//   },
-// };
+const backupCommand = 'npm run strapi export -- --no-encrypt --file system-backup';
 
-// const { exec } = require('child_process');
-// const fs = require('fs');
-// const path = require('path');
+module.exports = {
+  '0 3 * * *': () => {
+    exec(backupCommand, (error, stdout, stderr) => {
+      if (error) {
+        console.error(`Error executing backup command: ${error}`);
+        return;
+      }
 
-// // Load the GitHub personal access token from the environment variable
-// const githubToken = process.env.GITHUB_TOKEN;
+      console.log(`Backup command output: ${stdout}`);
+      console.error(`Backup command errors: ${stderr}`);
 
-// if (!githubToken) {
-//   console.error('GitHub personal access token not found in the environment variable GITHUB_TOKEN.');
-//   process.exit(1);
-// }
+      if (fs.existsSync(backupFilePath)) {
+        const fileContent = fs.readFileSync(backupFilePath);
 
-// module.exports = {
-//   myJob: {
-//     task: ({ strapi }) => {
-//       const backupCommand = 'npm run strapi export -- --no-encrypt --file system-backup';
-//       const currentDate = new Date().toLocaleString().replace(/:/g, '-');
-//       const commitMessage = `System Backup commit - ${currentDate}`;
-//       const commitCommand = `git add . && git commit -m "${commitMessage}" && git push origin main`;
+        const uploadParams = {
+          Bucket: process.env.AWS_BUCKET_NAME,
+          Key: 'backups/system-backup.tar.gz',
+          Body: fileContent,
+        };
 
-//       exec(backupCommand, (error, stdout, stderr) => {
-//         if (error) {
-//           console.error(`Error executing backup command: ${error}`);
-//           return;
-//         }
+        s3.upload(uploadParams, function(uploadError, data) {
+          if (uploadError) {
+            console.error(`Error uploading file to S3: ${uploadError}`);
+            return;
+          }
+          console.log(`File uploaded successfully at ${data.Location}`);
+        });
+      } else {
+        console.error(`Backup file not found at path: ${backupFilePath}`);
+      }
+    });
+  }
+};
 
-//         console.log(`Backup command output: ${stdout}`);
-//         console.error(`Backup command errors: ${stderr}`);
 
-//         // Set the Git configuration for the repository to use the personal access token
-//         const gitConfigCommand = `git config --global credential.helper 'store --file=${path.resolve(__dirname, '.git-credentials')}'`;
-//         exec(gitConfigCommand, (gitConfigError) => {
-//           if (gitConfigError) {
-//             console.error(`Error configuring Git credentials: ${gitConfigError}`);
-//             return;
-//           }
-
-//           // Save the personal access token to a temporary Git credentials file
-//           const gitCredentialsFile = path.resolve(__dirname, '.git-credentials');
-//           fs.writeFileSync(gitCredentialsFile, `https://username:${githubToken}@github.com`);
-
-//           // Now execute the commit and push command
-//           exec(commitCommand, (commitError, commitStdout, commitStderr) => {
-//             // Remove the temporary Git credentials file
-//             fs.unlinkSync(gitCredentialsFile);
-
-//             if (commitError) {
-//               console.error(`Error executing commit and push command: ${commitError}`);
-//               return;
-//             }
-
-//             console.log(`Commit and push command output: ${commitStdout}`);
-//             console.error(`Commit and push command errors: ${commitStderr}`);
-//           });
-//         });
-//       });
-//     },
-//     options: {
-//       // rule: '0 3 */2 * *',
-//       rule: '*/2 * * * *'
-//     },
-//   },
-// };
