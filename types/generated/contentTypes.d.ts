@@ -826,12 +826,31 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     singularName: 'application-new';
     pluralName: 'application-news';
     displayName: 'application_new';
+    description: '';
   };
   options: {
     draftAndPublish: true;
   };
   attributes: {
     passed_screening: Attribute.Boolean;
+    passed_screening_date: Attribute.Date;
+    passed_exam: Attribute.Boolean;
+    passed_exam_date: Attribute.Date;
+    passed_interview_date: Attribute.Date;
+    passed_interview: Attribute.Boolean;
+    enrolled: Attribute.Boolean;
+    remarks: Attribute.Text;
+    extras: Attribute.JSON;
+    cycle_id: Attribute.Relation<
+      'api::application-new.application-new',
+      'oneToOne',
+      'api::cycle.cycle'
+    >;
+    user_id: Attribute.Relation<
+      'api::application-new.application-new',
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -850,6 +869,44 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
   };
 }
 
+export interface ApiCycleCycle extends Schema.CollectionType {
+  collectionName: 'cycles';
+  info: {
+    singularName: 'cycle';
+    pluralName: 'cycles';
+    displayName: 'cycle';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    cycle_name: Attribute.String;
+    from_date: Attribute.Date;
+    to_date: Attribute.Date;
+    program: Attribute.Relation<
+      'api::cycle.cycle',
+      'oneToOne',
+      'api::program.program'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::cycle.cycle',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::cycle.cycle',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiEnrolledApplicationEnrolledApplication
   extends Schema.CollectionType {
   collectionName: 'enrolled_applications';
@@ -857,12 +914,36 @@ export interface ApiEnrolledApplicationEnrolledApplication
     singularName: 'enrolled-application';
     pluralName: 'enrolled-applications';
     displayName: 'enrolled_application';
+    description: '';
   };
   options: {
     draftAndPublish: true;
   };
   attributes: {
     date_joined: Attribute.Date;
+    joined_orientation: Attribute.Boolean;
+    nb_absences: Attribute.BigInteger & Attribute.DefaultTo<'0'>;
+    has_dropped: Attribute.Boolean;
+    dropped_reason: Attribute.Text;
+    is_trained: Attribute.Boolean;
+    is_terminated: Attribute.Boolean;
+    reason_terminated: Attribute.Text;
+    is_deferred: Attribute.Boolean;
+    reason_deferral: Attribute.Text;
+    secret_number: Attribute.BigInteger;
+    scores: Attribute.JSON;
+    graduated: Attribute.Boolean;
+    certificate_url: Attribute.String;
+    cycle_id: Attribute.Relation<
+      'api::enrolled-application.enrolled-application',
+      'oneToOne',
+      'api::cycle.cycle'
+    >;
+    user_id: Attribute.Relation<
+      'api::enrolled-application.enrolled-application',
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -1015,12 +1096,16 @@ export interface ApiProgramProgram extends Schema.CollectionType {
     singularName: 'program';
     pluralName: 'programs';
     displayName: 'program';
+    description: '';
   };
   options: {
     draftAndPublish: true;
   };
   attributes: {
     program_name: Attribute.String;
+    abbreviation: Attribute.String;
+    description: Attribute.Text;
+    curriculum_url: Attribute.String;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -1062,6 +1147,41 @@ export interface ApiSettingSetting extends Schema.SingleType {
       Attribute.Private;
     updatedBy: Attribute.Relation<
       'api::setting.setting',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiStudentGraduationStudentGraduation
+  extends Schema.CollectionType {
+  collectionName: 'student_graduations';
+  info: {
+    singularName: 'student-graduation';
+    pluralName: 'student-graduations';
+    displayName: 'student_graduation';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    cycle_id: Attribute.Relation<
+      'api::student-graduation.student-graduation',
+      'oneToOne',
+      'api::cycle.cycle'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::student-graduation.student-graduation',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::student-graduation.student-graduation',
       'oneToOne',
       'admin::user'
     > &
@@ -1123,11 +1243,13 @@ declare module '@strapi/types' {
       'plugin::i18n.locale': PluginI18NLocale;
       'api::applicant.applicant': ApiApplicantApplicant;
       'api::application-new.application-new': ApiApplicationNewApplicationNew;
+      'api::cycle.cycle': ApiCycleCycle;
       'api::enrolled-application.enrolled-application': ApiEnrolledApplicationEnrolledApplication;
       'api::info.info': ApiInfoInfo;
       'api::lead.lead': ApiLeadLead;
       'api::program.program': ApiProgramProgram;
       'api::setting.setting': ApiSettingSetting;
+      'api::student-graduation.student-graduation': ApiStudentGraduationStudentGraduation;
       'api::submission.submission': ApiSubmissionSubmission;
     }
   }

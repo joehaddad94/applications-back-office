@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cycles",
+  "info": {
+    "singularName": "cycle",
+    "pluralName": "cycles",
+    "displayName": "cycle",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "cycle_name": {
+      "type": "string"
+    },
+    "from_date": {
+      "type": "date"
+    },
+    "to_date": {
+      "type": "date"
+    },
+    "program": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::program.program"
+    }
+  }
+}

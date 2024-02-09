@@ -4,7 +4,8 @@
   "info": {
     "singularName": "program",
     "pluralName": "programs",
-    "displayName": "program"
+    "displayName": "program",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -14,6 +15,15 @@
     "program_name": {
       "type": "string",
       "required": false
+    },
+    "abbreviation": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "curriculum_url": {
+      "type": "string"
     }
   }
 }

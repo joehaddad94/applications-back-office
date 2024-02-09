@@ -4,7 +4,8 @@
   "info": {
     "singularName": "enrolled-application",
     "pluralName": "enrolled-applications",
-    "displayName": "enrolled_application"
+    "displayName": "enrolled_application",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -13,6 +14,56 @@
   "attributes": {
     "date_joined": {
       "type": "date"
+    },
+    "joined_orientation": {
+      "type": "boolean"
+    },
+    "nb_absences": {
+      "type": "biginteger",
+      "default": "0"
+    },
+    "has_dropped": {
+      "type": "boolean"
+    },
+    "dropped_reason": {
+      "type": "text"
+    },
+    "is_trained": {
+      "type": "boolean"
+    },
+    "is_terminated": {
+      "type": "boolean"
+    },
+    "reason_terminated": {
+      "type": "text"
+    },
+    "is_deferred": {
+      "type": "boolean"
+    },
+    "reason_deferral": {
+      "type": "text"
+    },
+    "secret_number": {
+      "type": "biginteger"
+    },
+    "scores": {
+      "type": "json"
+    },
+    "graduated": {
+      "type": "boolean"
+    },
+    "certificate_url": {
+      "type": "string"
+    },
+    "cycle_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::cycle.cycle"
+    },
+    "user_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
     }
   }
 }

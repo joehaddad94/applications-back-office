@@ -4,7 +4,8 @@
   "info": {
     "singularName": "application-new",
     "pluralName": "application-news",
-    "displayName": "application_new"
+    "displayName": "application_new",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -13,6 +14,40 @@
   "attributes": {
     "passed_screening": {
       "type": "boolean"
+    },
+    "passed_screening_date": {
+      "type": "date"
+    },
+    "passed_exam": {
+      "type": "boolean"
+    },
+    "passed_exam_date": {
+      "type": "date"
+    },
+    "passed_interview_date": {
+      "type": "date"
+    },
+    "passed_interview": {
+      "type": "boolean"
+    },
+    "enrolled": {
+      "type": "boolean"
+    },
+    "remarks": {
+      "type": "text"
+    },
+    "extras": {
+      "type": "json"
+    },
+    "cycle_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::cycle.cycle"
+    },
+    "user_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
     }
   }
 }

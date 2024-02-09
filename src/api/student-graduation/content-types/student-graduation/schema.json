@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "student_graduations",
+  "info": {
+    "singularName": "student-graduation",
+    "pluralName": "student-graduations",
+    "displayName": "student_graduation"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "cycle_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::cycle.cycle"
+    }
+  }
+}
