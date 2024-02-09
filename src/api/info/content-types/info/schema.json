@@ -13,13 +13,19 @@
   "pluginOptions": {},
   "attributes": {
     "first_name": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 25,
+      "minLength": 2
     },
     "middle_name": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 25,
+      "minLength": 2
     },
     "last_name": {
-      "type": "string"
+      "type": "string",
+      "maxLength": 25,
+      "minLength": 2
     },
     "gender": {
       "type": "string"
@@ -28,7 +34,8 @@
       "type": "date"
     },
     "email": {
-      "type": "email"
+      "type": "email",
+      "required": true
     },
     "mobile": {
       "type": "string"
@@ -151,6 +158,11 @@
     },
     "other_institution": {
       "type": "string"
+    },
+    "user_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
     }
   }
 }

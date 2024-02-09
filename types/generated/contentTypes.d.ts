@@ -832,12 +832,24 @@ export interface ApiInfoInfo extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
-    first_name: Attribute.String;
-    middle_name: Attribute.String;
-    last_name: Attribute.String;
+    first_name: Attribute.String &
+      Attribute.SetMinMaxLength<{
+        minLength: 2;
+        maxLength: 25;
+      }>;
+    middle_name: Attribute.String &
+      Attribute.SetMinMaxLength<{
+        minLength: 2;
+        maxLength: 25;
+      }>;
+    last_name: Attribute.String &
+      Attribute.SetMinMaxLength<{
+        minLength: 2;
+        maxLength: 25;
+      }>;
     gender: Attribute.String;
     dob: Attribute.Date;
-    email: Attribute.Email;
+    email: Attribute.Email & Attribute.Required;
     mobile: Attribute.String;
     country_origin: Attribute.String;
     country_residence: Attribute.String;
@@ -880,6 +892,11 @@ export interface ApiInfoInfo extends Schema.CollectionType {
     do_you_know_any: Attribute.String;
     number_of_children: Attribute.String;
     other_institution: Attribute.String;
+    user_id: Attribute.Relation<
+      'api::info.info',
+      'oneToOne',
+      'plugin::users-permissions.user'
+    >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
