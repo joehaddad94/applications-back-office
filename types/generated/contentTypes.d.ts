@@ -820,6 +820,67 @@ export interface ApiApplicantApplicant extends Schema.CollectionType {
   };
 }
 
+export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
+  collectionName: 'application_news';
+  info: {
+    singularName: 'application-new';
+    pluralName: 'application-news';
+    displayName: 'application_new';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    passed_screening: Attribute.Boolean;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::application-new.application-new',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::application-new.application-new',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiEnrolledApplicationEnrolledApplication
+  extends Schema.CollectionType {
+  collectionName: 'enrolled_applications';
+  info: {
+    singularName: 'enrolled-application';
+    pluralName: 'enrolled-applications';
+    displayName: 'enrolled_application';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    date_joined: Attribute.Date;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::enrolled-application.enrolled-application',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::enrolled-application.enrolled-application',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiInfoInfo extends Schema.CollectionType {
   collectionName: 'information';
   info: {
@@ -948,6 +1009,36 @@ export interface ApiLeadLead extends Schema.CollectionType {
   };
 }
 
+export interface ApiProgramProgram extends Schema.CollectionType {
+  collectionName: 'programs';
+  info: {
+    singularName: 'program';
+    pluralName: 'programs';
+    displayName: 'program';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    program_name: Attribute.String;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::program.program',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::program.program',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiSettingSetting extends Schema.SingleType {
   collectionName: 'settings';
   info: {
@@ -1031,8 +1122,11 @@ declare module '@strapi/types' {
       'plugin::users-permissions.user': PluginUsersPermissionsUser;
       'plugin::i18n.locale': PluginI18NLocale;
       'api::applicant.applicant': ApiApplicantApplicant;
+      'api::application-new.application-new': ApiApplicationNewApplicationNew;
+      'api::enrolled-application.enrolled-application': ApiEnrolledApplicationEnrolledApplication;
       'api::info.info': ApiInfoInfo;
       'api::lead.lead': ApiLeadLead;
+      'api::program.program': ApiProgramProgram;
       'api::setting.setting': ApiSettingSetting;
       'api::submission.submission': ApiSubmissionSubmission;
     }

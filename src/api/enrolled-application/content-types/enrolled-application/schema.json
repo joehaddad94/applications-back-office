@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "enrolled_applications",
+  "info": {
+    "singularName": "enrolled-application",
+    "pluralName": "enrolled-applications",
+    "displayName": "enrolled_application"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "date_joined": {
+      "type": "date"
+    }
+  }
+}
