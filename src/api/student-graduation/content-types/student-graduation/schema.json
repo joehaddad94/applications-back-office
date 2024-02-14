@@ -4,7 +4,8 @@
   "info": {
     "singularName": "student-graduation",
     "pluralName": "student-graduations",
-    "displayName": "student_graduation"
+    "displayName": "StudentGraduation",
+    "description": ""
   },
   "options": {
     "draftAndPublish": true
@@ -15,6 +16,36 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::cycle.cycle"
+    },
+    "cloud_platform": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::cloud-platform.cloud-platform",
+      "inversedBy": "student_graduations"
+    },
+    "database_technology": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::database-technology.database-technology",
+      "inversedBy": "student_graduations"
+    },
+    "data_visualization_tool": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::data-visualization-tool.data-visualization-tool",
+      "inversedBy": "student_graduations"
+    },
+    "language": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::language.language",
+      "inversedBy": "student_graduations"
+    },
+    "project_type": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::project-type.project-type",
+      "inversedBy": "student_graduations"
     }
   }
 }

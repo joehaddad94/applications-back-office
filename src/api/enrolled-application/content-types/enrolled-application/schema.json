@@ -4,7 +4,7 @@
   "info": {
     "singularName": "enrolled-application",
     "pluralName": "enrolled-applications",
-    "displayName": "enrolled_application",
+    "displayName": "enrolledApplication",
     "description": ""
   },
   "options": {
