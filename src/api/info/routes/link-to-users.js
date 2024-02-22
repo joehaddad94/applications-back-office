@@ -2,7 +2,7 @@ module.exports = {
     routes: [
         {
             method: "GET",
-            path: "/information/link-to-users",
+            path: "/information/linkToUsers",
             handler: "info.linkToUsers"
         },
     ]
