@@ -272,10 +272,14 @@ module.exports = (plugin) => {
         );
       }
 
-      const userWithHashedId = {
-        ..._.omit(user, ["loginAttempts"]),
-        hashed_sef_id: encrypt(user.sef_id),
-      };
+      // const userWithHashedId = {
+      //   ..._.omit(user, ["loginAttempts"]),
+      //   hashed_sef_id: encrypt(user.sef_id),
+      // };
+
+      const userResponse = {
+        ..._.omit(user, ["loginAttempts", "hashed_sef_id"])
+      }
 
       // reset login attempts
       await strapi.query("plugin::users-permissions.user").update({
@@ -284,8 +288,8 @@ module.exports = (plugin) => {
       });
 
       return ctx.send({
-        jwt: getService("jwt").issue({ id: userWithHashedId.id }),
-        user: await sanitizeUser(userWithHashedId, ctx),
+        jwt: getService("jwt").issue({ id: userResponse.id }),
+        user: await sanitizeUser(userResponse, ctx),
       });
     }
 
