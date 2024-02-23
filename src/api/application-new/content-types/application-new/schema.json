@@ -39,15 +39,16 @@
     "extras": {
       "type": "json"
     },
-    "cycle_id": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::cycle.cycle"
-    },
     "user_id": {
       "type": "relation",
       "relation": "oneToOne",
       "target": "plugin::users-permissions.user"
+    },
+    "information": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::info.info",
+      "inversedBy": "applicationNew_id"
     }
   }
 }

@@ -841,15 +841,15 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     enrolled: Attribute.Boolean;
     remarks: Attribute.Text;
     extras: Attribute.JSON;
-    cycle_id: Attribute.Relation<
-      'api::application-new.application-new',
-      'oneToOne',
-      'api::cycle.cycle'
-    >;
     user_id: Attribute.Relation<
       'api::application-new.application-new',
       'oneToOne',
       'plugin::users-permissions.user'
+    >;
+    information: Attribute.Relation<
+      'api::application-new.application-new',
+      'manyToOne',
+      'api::info.info'
     >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
@@ -1105,22 +1105,22 @@ export interface ApiInfoInfo extends Schema.CollectionType {
     country_residence: Attribute.String;
     residency_status: Attribute.String;
     marital_status: Attribute.String;
-    people_in_household: Attribute.Integer;
-    householder: Attribute.String;
-    type_of_disability: Attribute.String;
-    type_of_physical_disability: Attribute.String;
+    people_in_household: Attribute.Integer & Attribute.DefaultTo<0>;
+    householder: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    type_of_disability: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    type_of_physical_disability: Attribute.String & Attribute.DefaultTo<'N/A'>;
     employment_situation: Attribute.String;
-    personal_income: Attribute.BigInteger;
-    household_income: Attribute.BigInteger;
+    personal_income: Attribute.BigInteger & Attribute.DefaultTo<'0'>;
+    household_income: Attribute.BigInteger & Attribute.DefaultTo<'0'>;
     district: Attribute.String;
     casa: Attribute.String;
     residence: Attribute.Component<'address.residence', true>;
     additional_education: Attribute.Component<'education.education', true>;
     reference_source: Attribute.String;
-    which_social: Attribute.String;
-    org_referral: Attribute.String;
-    person_referral: Attribute.String;
-    known_languages: Attribute.Text;
+    which_social: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    org_referral: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    person_referral: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    known_languages: Attribute.Text & Attribute.DefaultTo<'N/A'>;
     terms_conditions: Attribute.Boolean;
     mother_maiden_first: Attribute.String;
     mother_maiden_last: Attribute.String;
@@ -1135,17 +1135,22 @@ export interface ApiInfoInfo extends Schema.CollectionType {
       'api::applicant.applicant'
     >;
     sef_id: Attribute.String & Attribute.Unique;
-    children: Attribute.String;
-    disability: Attribute.String;
-    family_disability: Attribute.String;
-    work_experience_in_SE: Attribute.String;
-    do_you_know_any: Attribute.String;
-    number_of_children: Attribute.String;
-    other_institution: Attribute.String;
+    children: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    disability: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    family_disability: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    work_experience_in_SE: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    do_you_know_any: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    number_of_children: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    other_institution: Attribute.String & Attribute.DefaultTo<'N/A'>;
     user_id: Attribute.Relation<
       'api::info.info',
       'oneToOne',
       'plugin::users-permissions.user'
+    >;
+    applicationNew_id: Attribute.Relation<
+      'api::info.info',
+      'oneToMany',
+      'api::application-new.application-new'
     >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;

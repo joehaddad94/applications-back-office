@@ -53,25 +53,31 @@
       "type": "string"
     },
     "people_in_household": {
-      "type": "integer"
+      "type": "integer",
+      "default": 0
     },
     "householder": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "type_of_disability": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "type_of_physical_disability": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "employment_situation": {
       "type": "string"
     },
     "personal_income": {
-      "type": "biginteger"
+      "type": "biginteger",
+      "default": "0"
     },
     "household_income": {
-      "type": "biginteger"
+      "type": "biginteger",
+      "default": "0"
     },
     "district": {
       "type": "string"
@@ -93,16 +99,20 @@
       "type": "string"
     },
     "which_social": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "org_referral": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "person_referral": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "known_languages": {
-      "type": "text"
+      "type": "text",
+      "default": "N/A"
     },
     "terms_conditions": {
       "type": "boolean"
@@ -139,30 +149,43 @@
       "unique": true
     },
     "children": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "disability": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "family_disability": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "work_experience_in_SE": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "do_you_know_any": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "number_of_children": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "other_institution": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "user_id": {
       "type": "relation",
       "relation": "oneToOne",
       "target": "plugin::users-permissions.user"
+    },
+    "applicationNew_id": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::application-new.application-new",
+      "mappedBy": "information"
     }
   }
 }

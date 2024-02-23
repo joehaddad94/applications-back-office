@@ -10,9 +10,18 @@ const { encrypt, decrypt } = require("../../encryption");
 module.exports = createCoreController('api::info.info', ({ strapi }) => ({
     findSelf: async (ctx) => {
         const { user } = ctx.state;
-        const applicant = await strapi.db.query("api::info.info").findOne({ where: { sef_id: user.sef_id } });
-        const applicantWithHashedId = applicant?.sef_id ? { ...applicant, sef_id: encrypt(applicant?.sef_id) } : { ...applicant };
-        ctx.send(applicantWithHashedId);
+        const applicant = await strapi.db.query("api::info.info").findOne({ 
+            where: { sef_id: user.sef_id },
+            populate: ['user_id'],
+        });
+
+        let response = applicant;
+            if (applicant.user_id) {
+                response.user_id = { id: applicant.user_id.id };
+            }
+
+        ctx.body = response;
+        //const applicantWithHashedId = applicant?.sef_id ? { ...applicant, sef_id: encrypt(applicant?.sef_id) } : { ...applicant };
     },
     async find(ctx, next) {
         // destructure to get `data` and `meta` which strapi returns by default
@@ -57,7 +66,7 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
     },
     async linkToUsers(ctx) {
         try {
-            const infos = await strapi.db.query('api::info.info').findMany();
+            const infos = await strapi.db.query('api::info.info').find();
             let updatedCounter = 0;
 
             for (const info of infos) {

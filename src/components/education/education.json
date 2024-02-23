@@ -2,24 +2,30 @@
   "collectionName": "components_education_educations",
   "info": {
     "displayName": "education",
-    "icon": "window-maximize"
+    "icon": "window-maximize",
+    "description": ""
   },
   "options": {},
   "attributes": {
     "degree_type": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "semesters_left": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "institution": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "field_of_study": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     },
     "major_title": {
-      "type": "string"
+      "type": "string",
+      "default": "N/A"
     }
   }
 }
