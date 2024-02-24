@@ -17,11 +17,17 @@ module.exports = {
       const countryNames = countries.map(country => country.name.common).sort();
       const sortedGovernates = customData.governate.sort();
       const sortedDistricts = customData.district.sort();
+      const casa = customData.casa;
+      const fieldOfStudy = customData.fieldOfStudy.sort();
+      const institution = customData.institution.sort();
 
       ctx.body = {
         countries: countryNames,
-        governates: sortedGovernates,
-        districts: sortedDistricts,
+        governate: sortedGovernates,
+        district: sortedDistricts,
+        casa: casa,
+        fieldOfStudy: fieldOfStudy,
+        institution: institution,
       };
     } catch (err) {
       console.error(err);

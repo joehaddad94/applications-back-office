@@ -186,6 +186,13 @@
       "relation": "oneToMany",
       "target": "api::application-new.application-new",
       "mappedBy": "information"
+    },
+    "governate": {
+      "type": "string",
+      "required": false,
+      "default": "N/A",
+      "minLength": 2,
+      "maxLength": 50
     }
   }
 }

@@ -1152,6 +1152,12 @@ export interface ApiInfoInfo extends Schema.CollectionType {
       'oneToMany',
       'api::application-new.application-new'
     >;
+    governate: Attribute.String &
+      Attribute.SetMinMaxLength<{
+        minLength: 2;
+        maxLength: 50;
+      }> &
+      Attribute.DefaultTo<'N/A'>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
