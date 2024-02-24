@@ -7,7 +7,7 @@
 const { createCoreController } = require('@strapi/strapi').factories;
 
 module.exports = createCoreController('api::application-new.application-new', ({ strapi }) => ({
-  async findself(ctx) {
+  async findself(ctx, next) {
     // try {
     //   const user = ctx.state.user;
 
@@ -25,6 +25,17 @@ module.exports = createCoreController('api::application-new.application-new', ({
     //   console.error('Error fetching user-specific application-new records:', error);
     //   ctx.badRequest('An error occurred while fetching records.');
     // }
-    ctx.body = "test";
+    try {
+      ctx.body = 'ok';
+    } catch (err) {
+      ctx.body = err;
+    }
   },
+  test: async (ctx, next) => {
+    try {
+      ctx.body = 'ok';
+    } catch (err) {
+      ctx.body = err;
+    }
+  }
 }));
