@@ -22,7 +22,7 @@ module.exports = createCoreController('api::application-new.application-new', ({
 
     //   ctx.body = applicationsNew;
     // } catch (error) {
-    //   console.error('Error fetching user-specific application-new records:', error);
+    //   console.error(error);
     //   ctx.badRequest('An error occurred while fetching records.');
     // }
     try {

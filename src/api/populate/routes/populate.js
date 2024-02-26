@@ -4,10 +4,6 @@ module.exports = {
      method: 'GET',
      path: '/populate',
      handler: 'populate.populate',
-     config: {
-       policies: [],
-       middlewares: [],
-     },
     },
   ],
 };
