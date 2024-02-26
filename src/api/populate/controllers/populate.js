@@ -6,7 +6,7 @@ const customData = require('../customData');
 module.exports = {
   populate: async (ctx, next) => {
     const user = ctx.state.user;
-    console.log('user', user)
+    
     if (user) {
         try {
           const response = await fetch('https://restcountries.com/v3.1/all');

@@ -65,29 +65,34 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
         return dataWithHashedId;
     },
     async linkToUsers(ctx) {
+        // try {
+        //     const infos = await strapi.db.query('api::info.info').find();
+        //     let updatedCounter = 0;
+
+        //     for (const info of infos) {
+        //         const user = await strapi.db.query('plugin::users-permissions.user').findOne({
+        //             where: {sef_id: info.sef_id},
+        //         });
+
+        //         if (user) {
+        //             await strapi.db.query('api::info.info').update({
+        //                 where: { id: info.id },
+        //                 data: { user: user.id },
+        //             })
+        //         }
+        //         updatedCounter++;
+        //         updatedUsers.push(user.email);
+        //     }
+        //     const message = `${updatedCounter} information entries linked to users.` + (updatedUsers.length > 0 ? ` Users updated: ${updatedUsers.join(', ')}.` : '');
+        //     ctx.send({ message });
+        // } catch (error) {
+        //     console.error(error);
+        //     ctx.throw(500, 'Internal server error');
+        // }
         try {
-            const infos = await strapi.db.query('api::info.info').find();
-            let updatedCounter = 0;
-
-            for (const info of infos) {
-                const user = await strapi.db.query('plugin::users-permissions.user').findOne({
-                    where: {sef_id: info.sef_id},
-                });
-
-                if (user) {
-                    await strapi.db.query('api::info.info').update({
-                        where: { id: info.id },
-                        data: { user: user.id },
-                    })
-                }
-                updatedCounter++;
-                updatedUsers.push(user.email);
-            }
-            const message = `${updatedCount} information entries linked to users.` + (updatedUsers.length > 0 ? ` Users updated: ${updatedUsers.join(', ')}.` : '');
-            ctx.send({ message });
-        } catch {
-            console.error(error);
-            ctx.throw(500, 'Internal server error');
-        }
+            return "ok"
+          } catch (err) {
+            ctx.body = err;
+          }
     }
 }));

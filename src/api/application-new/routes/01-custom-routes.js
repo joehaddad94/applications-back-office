@@ -1,0 +1,9 @@
+module.exports = {
+    routes: [
+        {
+            method: 'GET',
+            path: '/application-news/findSelf',
+            handler: 'application-new.findSelf',
+        }
+    ]
+}
