@@ -9,15 +9,8 @@ module.exports = {
     
     if (user) {
         try {
-          const response = await fetch('https://restcountries.com/v3.1/all');
-    
-          if (!response.ok) {
-            throw new Error('Failed to fetch countries');
-          }
-    
-          const countries = await response.json();
-      
-          const countryNames = countries.map(country => country.name.common).sort();
+          
+          const countries = customData.countries;
           const sortedGovernates = customData.governate.sort();
           const sortedDistricts = customData.district.sort();
           const casa = customData.casa;
@@ -25,7 +18,7 @@ module.exports = {
           const institution = customData.institution.sort();
     
           return ctx.body = {
-            countries: countryNames,
+            countries: countries,
             governate: sortedGovernates,
             district: sortedDistricts,
             casa: casa,
