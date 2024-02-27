@@ -181,18 +181,18 @@
       "relation": "oneToOne",
       "target": "plugin::users-permissions.user"
     },
-    "applicationNew_id": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::application-new.application-new",
-      "mappedBy": "information"
-    },
     "governate": {
       "type": "string",
       "required": false,
       "default": "N/A",
       "minLength": 2,
       "maxLength": 50
+    },
+    "applicationNew_id": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::application-new.application-new",
+      "mappedBy": "information_id"
     }
   }
 }

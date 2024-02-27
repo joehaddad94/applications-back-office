@@ -16,7 +16,8 @@ module.exports = createCoreController('api::application-new.application-new', ({
       }
 
       const applicationsNew = await strapi.db.query('api::application-new.application-new').findMany({
-        where: { user_id: user.id }
+        where: { user_id: user.id },
+        populate: ['program_id'],
       });
 
       ctx.body = applicationsNew;

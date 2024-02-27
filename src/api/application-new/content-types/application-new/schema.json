@@ -44,11 +44,16 @@
       "relation": "oneToOne",
       "target": "plugin::users-permissions.user"
     },
-    "information": {
+    "information_id": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::info.info",
       "inversedBy": "applicationNew_id"
+    },
+    "program_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::program.program"
     }
   }
 }

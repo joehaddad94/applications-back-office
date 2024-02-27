@@ -846,10 +846,15 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
       'oneToOne',
       'plugin::users-permissions.user'
     >;
-    information: Attribute.Relation<
+    information_id: Attribute.Relation<
       'api::application-new.application-new',
       'manyToOne',
       'api::info.info'
+    >;
+    program_id: Attribute.Relation<
+      'api::application-new.application-new',
+      'oneToOne',
+      'api::program.program'
     >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
@@ -1147,17 +1152,17 @@ export interface ApiInfoInfo extends Schema.CollectionType {
       'oneToOne',
       'plugin::users-permissions.user'
     >;
-    applicationNew_id: Attribute.Relation<
-      'api::info.info',
-      'oneToMany',
-      'api::application-new.application-new'
-    >;
     governate: Attribute.String &
       Attribute.SetMinMaxLength<{
         minLength: 2;
         maxLength: 50;
       }> &
       Attribute.DefaultTo<'N/A'>;
+    applicationNew_id: Attribute.Relation<
+      'api::info.info',
+      'oneToMany',
+      'api::application-new.application-new'
+    >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
