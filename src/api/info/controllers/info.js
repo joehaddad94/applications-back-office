@@ -10,17 +10,11 @@ const { encrypt, decrypt } = require("../../encryption");
 module.exports = createCoreController('api::info.info', ({ strapi }) => ({
     findSelf: async (ctx) => {
         const { user } = ctx.state;
-        const applicant = await strapi.db.query("api::info.info").findOne({ 
+        const contactInfo = await strapi.db.query("api::info.info").findOne({ 
             where: { sef_id: user.sef_id },
-            populate: ['user_id'],
         });
 
-        let response = applicant;
-            if (applicant.user_id) {
-                response.user_id = { id: applicant.user_id.id };
-            }
-
-        ctx.body = response;
+        ctx.body = contactInfo || {};
         //const applicantWithHashedId = applicant?.sef_id ? { ...applicant, sef_id: encrypt(applicant?.sef_id) } : { ...applicant };
     },
     async find(ctx, next) {
