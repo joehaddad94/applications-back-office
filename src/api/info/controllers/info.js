@@ -14,7 +14,7 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
             where: { sef_id: user.sef_id },
         });
 
-        ctx.body = contactInfo || {};
+        ctx.body = contactInfo;
         //const applicantWithHashedId = applicant?.sef_id ? { ...applicant, sef_id: encrypt(applicant?.sef_id) } : { ...applicant };
     },
     async find(ctx, next) {
