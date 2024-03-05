@@ -35,7 +35,7 @@ module.exports = {
         const msg = {
           to: email,
           from: 'tech@sefactory.io',
-          subject: 'Thank you for applying',
+          subject: 'SE Factory Tech Department',
           text: `We have successfully received your ${programAbbreviation} application.`,
           html: emailContent,
         };
