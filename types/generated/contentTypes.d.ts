@@ -1088,60 +1088,69 @@ export interface ApiInfoInfo extends Schema.CollectionType {
   };
   attributes: {
     first_name: Attribute.String &
+      Attribute.Required &
       Attribute.SetMinMaxLength<{
         minLength: 2;
         maxLength: 25;
       }>;
     middle_name: Attribute.String &
+      Attribute.Required &
       Attribute.SetMinMaxLength<{
         minLength: 2;
         maxLength: 25;
       }>;
     last_name: Attribute.String &
+      Attribute.Required &
       Attribute.SetMinMaxLength<{
         minLength: 2;
         maxLength: 25;
       }>;
-    gender: Attribute.String;
-    dob: Attribute.Date;
+    gender: Attribute.String & Attribute.Required;
+    dob: Attribute.Date & Attribute.Required;
     email: Attribute.Email & Attribute.Required;
-    mobile: Attribute.String;
-    country_origin: Attribute.String;
-    country_residence: Attribute.String;
-    residency_status: Attribute.String;
-    marital_status: Attribute.String;
+    mobile: Attribute.String & Attribute.Required;
+    country_origin: Attribute.String & Attribute.Required;
+    country_residence: Attribute.String & Attribute.Required;
+    residency_status: Attribute.String & Attribute.Required;
+    marital_status: Attribute.String & Attribute.Required;
     people_in_household: Attribute.Integer & Attribute.DefaultTo<0>;
     householder: Attribute.String & Attribute.DefaultTo<'N/A'>;
-    type_of_disability: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    type_of_disability: Attribute.String &
+      Attribute.Required &
+      Attribute.DefaultTo<'N/A'>;
     type_of_physical_disability: Attribute.String & Attribute.DefaultTo<'N/A'>;
-    employment_situation: Attribute.String;
+    employment_situation: Attribute.String & Attribute.Required;
     personal_income: Attribute.BigInteger & Attribute.DefaultTo<'0'>;
     household_income: Attribute.BigInteger & Attribute.DefaultTo<'0'>;
-    district: Attribute.String;
+    district: Attribute.String & Attribute.Required;
     casa: Attribute.String;
     residence: Attribute.Component<'address.residence', true>;
     additional_education: Attribute.Component<'education.education', true>;
     reference_source: Attribute.String;
-    which_social: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    which_social: Attribute.String &
+      Attribute.Required &
+      Attribute.DefaultTo<'N/A'>;
     org_referral: Attribute.String & Attribute.DefaultTo<'N/A'>;
     person_referral: Attribute.String & Attribute.DefaultTo<'N/A'>;
     known_languages: Attribute.Text & Attribute.DefaultTo<'N/A'>;
-    terms_conditions: Attribute.Boolean;
-    mother_maiden_first: Attribute.String;
-    mother_maiden_last: Attribute.String;
-    degree_type: Attribute.String;
-    status: Attribute.String;
-    institution: Attribute.String;
-    field_of_study: Attribute.String;
-    major_title: Attribute.String;
+    terms_conditions: Attribute.Boolean & Attribute.Required;
+    mother_maiden_first: Attribute.String & Attribute.Required;
+    mother_maiden_last: Attribute.String & Attribute.Required;
+    degree_type: Attribute.String & Attribute.Required;
+    status: Attribute.String & Attribute.Required;
+    institution: Attribute.String & Attribute.Required;
+    field_of_study: Attribute.String & Attribute.Required;
+    major_title: Attribute.String & Attribute.Required;
     applications: Attribute.Relation<
       'api::info.info',
       'oneToMany',
       'api::applicant.applicant'
     >;
-    sef_id: Attribute.String & Attribute.Unique;
+    sef_id: Attribute.String & Attribute.Required & Attribute.Unique;
     children: Attribute.String & Attribute.DefaultTo<'N/A'>;
-    disability: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    disability: Attribute.String &
+      Attribute.Required &
+      Attribute.DefaultTo<'N/A'>;
     family_disability: Attribute.String & Attribute.DefaultTo<'N/A'>;
     work_experience_in_SE: Attribute.String & Attribute.DefaultTo<'N/A'>;
     do_you_know_any: Attribute.String & Attribute.DefaultTo<'N/A'>;
@@ -1153,6 +1162,7 @@ export interface ApiInfoInfo extends Schema.CollectionType {
       'plugin::users-permissions.user'
     >;
     governate: Attribute.String &
+      Attribute.Required &
       Attribute.SetMinMaxLength<{
         minLength: 2;
         maxLength: 50;

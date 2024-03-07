@@ -15,42 +15,52 @@
     "first_name": {
       "type": "string",
       "maxLength": 25,
-      "minLength": 2
+      "minLength": 2,
+      "required": true
     },
     "middle_name": {
       "type": "string",
       "maxLength": 25,
-      "minLength": 2
+      "minLength": 2,
+      "required": true
     },
     "last_name": {
       "type": "string",
       "maxLength": 25,
-      "minLength": 2
+      "minLength": 2,
+      "required": true
     },
     "gender": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "dob": {
-      "type": "date"
+      "type": "date",
+      "required": true
     },
     "email": {
       "type": "email",
       "required": true
     },
     "mobile": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "country_origin": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "country_residence": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "residency_status": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "marital_status": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "people_in_household": {
       "type": "integer",
@@ -62,14 +72,16 @@
     },
     "type_of_disability": {
       "type": "string",
-      "default": "N/A"
+      "default": "N/A",
+      "required": true
     },
     "type_of_physical_disability": {
       "type": "string",
       "default": "N/A"
     },
     "employment_situation": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "personal_income": {
       "type": "biginteger",
@@ -80,7 +92,8 @@
       "default": "0"
     },
     "district": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "casa": {
       "type": "string"
@@ -100,7 +113,8 @@
     },
     "which_social": {
       "type": "string",
-      "default": "N/A"
+      "default": "N/A",
+      "required": true
     },
     "org_referral": {
       "type": "string",
@@ -115,28 +129,36 @@
       "default": "N/A"
     },
     "terms_conditions": {
-      "type": "boolean"
+      "type": "boolean",
+      "required": true
     },
     "mother_maiden_first": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "mother_maiden_last": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "degree_type": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "status": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "institution": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "field_of_study": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "major_title": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "applications": {
       "type": "relation",
@@ -146,7 +168,8 @@
     },
     "sef_id": {
       "type": "string",
-      "unique": true
+      "unique": true,
+      "required": true
     },
     "children": {
       "type": "string",
@@ -154,7 +177,8 @@
     },
     "disability": {
       "type": "string",
-      "default": "N/A"
+      "default": "N/A",
+      "required": true
     },
     "family_disability": {
       "type": "string",
@@ -183,7 +207,7 @@
     },
     "governate": {
       "type": "string",
-      "required": false,
+      "required": true,
       "default": "N/A",
       "minLength": 2,
       "maxLength": 50
