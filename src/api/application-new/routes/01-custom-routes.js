@@ -4,6 +4,11 @@ module.exports = {
             method: 'GET',
             path: '/application-news/findSelf',
             handler: 'application-new.findSelf',
+        },
+        {
+            method: 'POST',
+            path: '/application-news/apply',
+            handler: 'application-new.apply',
         }
     ]
 }
