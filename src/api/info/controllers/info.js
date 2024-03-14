@@ -83,5 +83,43 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
             console.error(error);
             ctx.throw(500, 'Internal server error');
         }
-       }
+       },
+       async report(ctx) {
+        try {
+          const { fromDate, toDate } = ctx.request.body;
+      
+          // Fetch all infos with their related applicationNew data
+          let infos = await strapi.db.query('api::info.info').findMany({
+            populate: {
+              user_id: true,
+              applicationNew_id: {
+                populate: {
+                  program_id: true
+                }
+              }
+            }
+          });
+      
+          infos = infos.filter(info => {
+            // Check if there are any related applications
+            if (info.applicationNew_id && info.applicationNew_id.length) {
+              // Return true if any application falls within the date range
+              return info.applicationNew_id.some(application => {
+                const createdAtDate = new Date(application.createdAt);
+                return createdAtDate >= new Date(fromDate) && createdAtDate <= new Date(toDate);
+              });
+            } else {
+              // Include the info record if it has no related applications
+              return true;
+            }
+          });
+      
+          ctx.body = infos;
+        } catch (error) {
+          console.error(error);
+          ctx.throw(500, 'Internal server error');
+        }
+      }
+      
+      
 }));

@@ -15,5 +15,10 @@ module.exports = {
             path: "/information/linkToUsers",
             handler: "info.linkToUsers"
         },
+        {
+            method: "POST",
+            path: "/information/report",
+            handler: "info.report"
+        },
     ]
 }

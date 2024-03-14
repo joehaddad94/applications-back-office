@@ -9,6 +9,11 @@ module.exports = {
             method: 'POST',
             path: '/application-news/apply',
             handler: 'application-new.apply',
-        }
+        },
+        {
+            method: 'POST',
+            path: '/application-news/report',
+            handler: 'application-new.report',
+        },
     ]
 }

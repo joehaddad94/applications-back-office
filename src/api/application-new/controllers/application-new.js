@@ -63,6 +63,65 @@ module.exports = createCoreController('api::application-new.application-new', ({
       ctx.status = 500;
       ctx.body = { message: "An error occurred during the operation.", details: error.message };
     }
-  }
-  
+  },
+  async report(ctx, next) {
+    try {
+        const { fromDate, toDate, programId } = ctx.request.body;
+
+        // Fetch all applications along with related data
+        let applications = await strapi.db.query('api::application-new.application-new').findMany({
+            populate: {
+                user_id: true,
+                information_id: true,
+                program_id: true,
+            }
+        });
+
+      //   if (fromDate || toDate) {
+      //     applications = applications.filter(app => {
+      //         const createdAtDateOnly = app.createdAt.split('T')[0];
+      //         if (fromDate && toDate) {
+      //             return createdAtDateOnly >= fromDate && createdAtDateOnly <= toDate;
+      //         }
+              
+      //         if (fromDate) {
+      //             return createdAtDateOnly >= fromDate;
+      //         }
+              
+      //         if (toDate) {
+      //             return createdAtDateOnly <= toDate;
+      //         }
+      //     });
+      // }
+
+      // Apply filters based on provided criteria
+      applications = applications.filter(app => {
+        // Extracting the date part only from the createdAt timestamp
+        const createdAtDateOnly = app.createdAt ? app.createdAt.split('T')[0] : null; // Gets 'YYYY-MM-DD' or null
+
+        // Date filtering logic
+        let isDateValid = true;
+        if (fromDate && toDate) {
+            isDateValid = createdAtDateOnly >= fromDate && createdAtDateOnly <= toDate;
+        } else if (fromDate) {
+            isDateValid = createdAtDateOnly >= fromDate;
+        } else if (toDate) {
+            isDateValid = createdAtDateOnly <= toDate;
+        }
+
+        // Program ID filtering logic
+        let isProgramIdValid = !programId;  // Assume valid if no programId provided
+        if (programId && app.program_id && app.program_id.id) {
+            isProgramIdValid = String(app.program_id.id) === String(programId);
+        }
+
+        return isDateValid && isProgramIdValid;
+    });
+
+        ctx.body = applications;
+    } catch (error) {
+        console.error(error);
+        ctx.throw(500, 'Internal server error');
+    }
+}
 }));
