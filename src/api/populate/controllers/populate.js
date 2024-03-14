@@ -13,7 +13,6 @@ module.exports = {
           const countries = customData.countries;
           const sortedGovernates = customData.governate.sort();
           const sortedDistricts = customData.district.sort();
-          const casa = customData.casa;
           const fieldOfStudy = customData.fieldOfStudy.sort();
           const institution = customData.institution.sort();
     
