@@ -20,7 +20,6 @@ module.exports = {
             countries: countries,
             governate: sortedGovernates,
             district: sortedDistricts,
-            casa: casa,
             fieldOfStudy: fieldOfStudy,
             institution: institution,
           };
