@@ -68,7 +68,6 @@ module.exports = createCoreController('api::application-new.application-new', ({
     try {
         const { fromDate, toDate, programId } = ctx.request.body;
 
-        // Fetch all applications along with related data
         let applications = await strapi.db.query('api::application-new.application-new').findMany({
             populate: {
                 user_id: true,
@@ -77,29 +76,9 @@ module.exports = createCoreController('api::application-new.application-new', ({
             }
         });
 
-      //   if (fromDate || toDate) {
-      //     applications = applications.filter(app => {
-      //         const createdAtDateOnly = app.createdAt.split('T')[0];
-      //         if (fromDate && toDate) {
-      //             return createdAtDateOnly >= fromDate && createdAtDateOnly <= toDate;
-      //         }
-              
-      //         if (fromDate) {
-      //             return createdAtDateOnly >= fromDate;
-      //         }
-              
-      //         if (toDate) {
-      //             return createdAtDateOnly <= toDate;
-      //         }
-      //     });
-      // }
-
-      // Apply filters based on provided criteria
       applications = applications.filter(app => {
-        // Extracting the date part only from the createdAt timestamp
-        const createdAtDateOnly = app.createdAt ? app.createdAt.split('T')[0] : null; // Gets 'YYYY-MM-DD' or null
+        const createdAtDateOnly = app.createdAt ? app.createdAt.split('T')[0] : null;
 
-        // Date filtering logic
         let isDateValid = true;
         if (fromDate && toDate) {
             isDateValid = createdAtDateOnly >= fromDate && createdAtDateOnly <= toDate;
@@ -109,14 +88,57 @@ module.exports = createCoreController('api::application-new.application-new', ({
             isDateValid = createdAtDateOnly <= toDate;
         }
 
-        // Program ID filtering logic
-        let isProgramIdValid = !programId;  // Assume valid if no programId provided
+        let isProgramIdValid = !programId;
         if (programId && app.program_id && app.program_id.id) {
             isProgramIdValid = String(app.program_id.id) === String(programId);
         }
 
         return isDateValid && isProgramIdValid;
     });
+
+          applications = applications.map(app => ({
+            sef_id: app.user_id.sef_id,
+            username: app.user_id.username,
+            email: app.user_id.email,
+            first_name: app.information_id.first_name,
+            middle_name: app.information_id.middle_name,
+            last_name: app.information_id.last_name,
+            mother_maiden_first: app.information_id.mother_maiden_first,
+            mother_maiden_last: app.information_id.mother_maiden_last,
+            gender: app.information_id.gender,
+            dob: app.information_id.dob,
+            email: app.information_id.email,
+            mobile: app.information_id.mobile,
+            country_origin: app.information_id.country_origin,
+            country_residence: app.information_id.country_residence,
+            residency_status: app.information_id.residency_status,
+            district: app.information_id.district,
+            governate: app.information_id.governate,
+            marital_status: app.information_id.marital_status,
+            type_of_disability: app.information_id.type_of_disability,
+            disability: app.information_id.disability,
+            employment_situation: app.information_id.employment_situation,
+            which_social: app.information_id.which_social,
+            terms_conditions: app.information_id.terms_conditions,
+            degree_type: app.information_id.degree_type,
+            status: app.information_id.status,
+            institution: app.information_id.institution,
+            field_of_study: app.information_id.field_of_study,
+            major_title: app.information_id.major_title,
+            createdAt: app.information_id.createdAt,
+            program_name: app.program_id.program_name,
+            abbreviation: app.program_id.abbreviation,
+            passed_screening: app.passed_screening,
+            createdAt: app.createdAt,
+            passed_screening_date: app.passed_screening_date,
+            passed_exam: app.passed_exam,
+            passed_exam_date: app.passed_exam_date,
+            passed_interview_date: app.passed_interview_date,
+            passed_interview: app.passed_interview,
+            enrolled: app.enrolled,
+            remarks: app.remarks,
+            extras: app.extras,       
+        }));
 
         ctx.body = applications;
     } catch (error) {
