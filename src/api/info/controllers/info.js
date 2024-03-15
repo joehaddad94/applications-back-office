@@ -86,9 +86,8 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
        },
        async report(ctx) {
         try {
-          const { fromDate, toDate } = ctx.request.body;
+          const { fromDate, toDate, programId } = ctx.request.body;
       
-          // Fetch all infos with their related applicationNew data
           let infos = await strapi.db.query('api::info.info').findMany({
             populate: {
               user_id: true,
@@ -101,20 +100,121 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
           });
       
           infos = infos.filter(info => {
-            // Check if there are any related applications
-            if (info.applicationNew_id && info.applicationNew_id.length) {
-              // Return true if any application falls within the date range
-              return info.applicationNew_id.some(application => {
-                const createdAtDate = new Date(application.createdAt);
-                return createdAtDate >= new Date(fromDate) && createdAtDate <= new Date(toDate);
-              });
-            } else {
-              // Include the info record if it has no related applications
-              return true;
+            const createdAtDateOnly = info.createdAt ? info.createdAt.split('T')[0] : null;
+
+            let isDateValid = true;
+
+            if (fromDate && toDate) {
+                isDateValid = createdAtDateOnly >= fromDate && createdAtDateOnly <= toDate;
+            } else if (fromDate) {
+                isDateValid = createdAtDateOnly >= fromDate;
+            } else if (toDate) {
+                isDateValid = createdAtDateOnly <= toDate;
             }
-          });
+
+            let isProgramIdValid = false;
+              // if (programId && info.applicationNew_id && info.applicationNew_id.length > 0 && info.applicationNew_id[0].program_id && info.applicationNew_id[0].program_id.id) {
+                if (info.applicationNew_id && info.applicationNew_id.length > 0) {
+                  if (info.applicationNew_id[0].program_id && String(info.applicationNew_id[0].program_id.id) === String(programId)) {
+                    isProgramIdValid = true;
+                }
+            }
+
+            return isDateValid && isProgramIdValid;
+        });
+
+        infos = infos.flatMap(info => {
+          if (info.applicationNew_id && info.applicationNew_id.length > 0) {
+              return info.applicationNew_id.map(application => ({
+                  sef_id: info.user_id.sef_id,
+                  username: info.user_id.username,
+                  email: info.user_id.email,
+                  first_name: info.first_name,
+                  middle_name: info.middle_name,
+                  last_name: info.last_name,
+                  mother_maiden_first: info.mother_maiden_first,
+                  mother_maiden_last: info.mother_maiden_last,
+                  gender: info.gender,
+                  dob: info.dob,
+                  mobile: info.mobile,
+                  country_origin: info.country_origin,
+                  country_residence: info.country_residence,
+                  residency_status: info.residency_status,
+                  district: info.district,
+                  governate: info.governate,
+                  marital_status: info.marital_status,
+                  type_of_disability: info.type_of_disability,
+                  disability: info.disability,
+                  employment_situation: info.employment_situation,
+                  which_social: info.which_social,
+                  terms_conditions: info.terms_conditions,
+                  degree_type: info.degree_type,
+                  status: info.status,
+                  institution: info.institution,
+                  field_of_study: info.field_of_study,
+                  major_title: info.major_title,
+                  createdAt: info.createdAt,
+                  program_id: application.program_id.id,
+                  program_name: application.program_id.program_name,
+                  abbreviation: application.program_id.abbreviation,
+                  passed_screening: application.passed_screening,
+                  passed_screening_date: application.passed_screening_date,
+                  passed_exam: application.passed_exam,
+                  passed_exam_date: application.passed_exam_date,
+                  passed_interview_date: application.passed_interview_date,
+                  passed_interview: application.passed_interview,
+                  enrolled: application.enrolled,
+                  remarks: application.remarks,
+                  extras: application.extras
+              }));
+          } else {
+              return {
+                  sef_id: info.user_id.sef_id,
+                  username: info.user_id.username,
+                  email: info.user_id.email,
+                  first_name: info.first_name,
+                  middle_name: info.middle_name,
+                  last_name: info.last_name,
+                  mother_maiden_first: info.mother_maiden_first,
+                  mother_maiden_last: info.mother_maiden_last,
+                  gender: info.gender,
+                  dob: info.dob,
+                  mobile: info.mobile,
+                  country_origin: info.country_origin,
+                  country_residence: info.country_residence,
+                  residency_status: info.residency_status,
+                  district: info.district,
+                  governate: info.governate,
+                  marital_status: info.marital_status,
+                  type_of_disability: info.type_of_disability,
+                  disability: info.disability,
+                  employment_situation: info.employment_situation,
+                  which_social: info.which_social,
+                  terms_conditions: info.terms_conditions,
+                  degree_type: info.degree_type,
+                  status: info.status,
+                  institution: info.institution,
+                  field_of_study: info.field_of_study,
+                  major_title: info.major_title,
+                  createdAt: info.createdAt,
+                  program_name: "",
+                  abbreviation: "",
+                  passed_screening: "",
+                  passed_screening_date: "",
+                  passed_exam: "",
+                  passed_exam_date: "",
+                  passed_interview_date: "",
+                  passed_interview: "",
+                  enrolled: "",
+                  remarks: "",
+                  extras: ""
+              };
+          }
+      }); 
       
-          ctx.body = infos;
+      const filteredResults = infos.filter(info => String(info.program_id) === String(programId));
+
+          ctx.body = filteredResults;
         } catch (error) {
           console.error(error);
           ctx.throw(500, 'Internal server error');
