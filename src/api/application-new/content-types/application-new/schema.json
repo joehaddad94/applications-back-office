@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "application_news",
+  "info": {
+    "singularName": "application-new",
+    "pluralName": "application-news",
+    "displayName": "ApplicationNew",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "passed_screening": {
+      "type": "boolean"
+    },
+    "passed_screening_date": {
+      "type": "date"
+    },
+    "passed_exam": {
+      "type": "boolean"
+    },
+    "passed_exam_date": {
+      "type": "date"
+    },
+    "passed_interview_date": {
+      "type": "date"
+    },
+    "passed_interview": {
+      "type": "boolean"
+    },
+    "enrolled": {
+      "type": "boolean"
+    },
+    "remarks": {
+      "type": "text"
+    },
+    "extras": {
+      "type": "json"
+    },
+    "user_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "information_id": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::info.info",
+      "inversedBy": "applicationNew_id"
+    },
+    "program_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::program.program"
+    }
+  }
+}

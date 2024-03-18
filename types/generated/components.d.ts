@@ -19,13 +19,14 @@ export interface EducationEducation extends Schema.Component {
   info: {
     displayName: 'education';
     icon: 'window-maximize';
+    description: '';
   };
   attributes: {
-    degree_type: Attribute.String;
-    semesters_left: Attribute.String;
-    institution: Attribute.String;
-    field_of_study: Attribute.String;
-    major_title: Attribute.String;
+    degree_type: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    semesters_left: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    institution: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    field_of_study: Attribute.String & Attribute.DefaultTo<'N/A'>;
+    major_title: Attribute.String & Attribute.DefaultTo<'N/A'>;
   };
 }
 
