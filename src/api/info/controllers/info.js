@@ -112,15 +112,16 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
                 isDateValid = createdAtDateOnly <= toDate;
             }
 
-            let isProgramIdValid = false;
-              // if (programId && info.applicationNew_id && info.applicationNew_id.length > 0 && info.applicationNew_id[0].program_id && info.applicationNew_id[0].program_id.id) {
-                if (info.applicationNew_id && info.applicationNew_id.length > 0) {
-                  if (info.applicationNew_id[0].program_id && String(info.applicationNew_id[0].program_id.id) === String(programId)) {
-                    isProgramIdValid = true;
-                }
-            }
+            // let isProgramIdValid = false;
+            //   // if (programId && info.applicationNew_id && info.applicationNew_id.length > 0 && info.applicationNew_id[0].program_id && info.applicationNew_id[0].program_id.id) {
+            //     if (info.applicationNew_id && info.applicationNew_id.length > 0) {
+            //       if (info.applicationNew_id[0].program_id && String(info.applicationNew_id[0].program_id.id) === String(programId)) {
+            //         isProgramIdValid = true;
+            //     }
+            // }
 
-            return isDateValid && isProgramIdValid;
+            // return isDateValid && isProgramIdValid;
+            return isDateValid;
         });
 
         infos = infos.flatMap(info => {
