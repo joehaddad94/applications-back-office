@@ -2,8 +2,8 @@ module.exports = {
     routes: [
         {
             method: "GET",
-            path: "/information/findSelf",
-            handler: "info.findSelf"
+            path: "/applicant/findAll",
+            handler: "applicant.findAll"
         }
     ]
 }

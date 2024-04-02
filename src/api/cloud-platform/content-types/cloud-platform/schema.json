@@ -1,0 +1,26 @@
+{
+  "kind": "collectionType",
+  "collectionName": "cloud_platforms",
+  "info": {
+    "singularName": "cloud-platform",
+    "pluralName": "cloud-platforms",
+    "displayName": "CloudPlatform",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "cloud_platform": {
+      "type": "string",
+      "required": false
+    },
+    "student_graduations": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::student-graduation.student-graduation",
+      "mappedBy": "cloud_platform"
+    }
+  }
+}

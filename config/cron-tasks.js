@@ -1,55 +1,55 @@
-const { exec } = require('child_process');
-const AWS = require('aws-sdk');
-const fs = require('fs');
-const path = require('path');
+// const { exec } = require('child_process');
+// const AWS = require('aws-sdk');
+// const fs = require('fs');
+// const path = require('path');
 
-AWS.config.update({
-    accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-    secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-    region: process.env.AWS_REGION
-});
+// AWS.config.update({
+//     accessKeyId: process.env.AWS_ACCESS_KEY_ID,
+//     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
+//     region: process.env.AWS_REGION
+// });
 
-console.log(process.env.AWS_ACCESS_KEY_ID, process.env.AWS_SECRET_ACCESS_KEY, process.env.AWS_REGION);
+// console.log(process.env.AWS_ACCESS_KEY_ID, process.env.AWS_SECRET_ACCESS_KEY, process.env.AWS_REGION);
 
 
-const s3 = new AWS.S3();
-const rootDir = path.join(__dirname, '..');
-const backupFilePath = path.join(rootDir, 'system-backup.tar.gz');
+// const s3 = new AWS.S3();
+// const rootDir = path.join(__dirname, '..');
+// const backupFilePath = path.join(rootDir, 'system-backup.tar.gz');
 
-const backupCommand = 'npm run strapi export -- --no-encrypt --file system-backup';
+// const backupCommand = 'npm run strapi export -- --no-encrypt --file system-backup';
 
-module.exports = {
-  '0 3 * * *': () => {
-    exec(backupCommand, (error, stdout, stderr) => {
-      if (error) {
-        console.error(`Error executing backup command: ${error}`);
-        return;
-      }
+// module.exports = {
+//   '0 3 * * *': () => {
+//     exec(backupCommand, (error, stdout, stderr) => {
+//       if (error) {
+//         console.error(`Error executing backup command: ${error}`);
+//         return;
+//       }
 
-      console.log(`Backup command output: ${stdout}`);
-      console.error(`Backup command errors: ${stderr}`);
+//       console.log(`Backup command output: ${stdout}`);
+//       console.error(`Backup command errors: ${stderr}`);
 
-      if (fs.existsSync(backupFilePath)) {
-        const fileContent = fs.readFileSync(backupFilePath);
+//       if (fs.existsSync(backupFilePath)) {
+//         const fileContent = fs.readFileSync(backupFilePath);
 
-        const uploadParams = {
-          Bucket: process.env.AWS_BUCKET_NAME,
-          Key: 'backups/system-backup.tar.gz',
-          Body: fileContent,
-        };
+//         const uploadParams = {
+//           Bucket: process.env.AWS_BUCKET_NAME,
+//           Key: 'backups/system-backup.tar.gz',
+//           Body: fileContent,
+//         };
 
-        s3.upload(uploadParams, function(uploadError, data) {
-          if (uploadError) {
-            console.error(`Error uploading file to S3: ${uploadError}`);
-            return;
-          }
-          console.log(`File uploaded successfully at ${data.Location}`);
-        });
-      } else {
-        console.error(`Backup file not found at path: ${backupFilePath}`);
-      }
-    });
-  }
-};
+//         s3.upload(uploadParams, function(uploadError, data) {
+//           if (uploadError) {
+//             console.error(`Error uploading file to S3: ${uploadError}`);
+//             return;
+//           }
+//           console.log(`File uploaded successfully at ${data.Location}`);
+//         });
+//       } else {
+//         console.error(`Backup file not found at path: ${backupFilePath}`);
+//       }
+//     });
+//   }
+// };
 
 

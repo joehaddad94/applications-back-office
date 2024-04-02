@@ -39,5 +39,12 @@ module.exports = createCoreController('api::applicant.applicant', ({ strapi }) =
             sef_id: encrypt(applicant.sef_id),
             information: { ...applicant.information, sef_id: encrypt(applicant.information.sef_id) }
         });
+    },
+    findAll: async (ctx) => {
+        const applications = await strapi.db.query("api::applicant.applicant").findMany({
+            populate: ['information']
+        })
+
+        ctx.send (applications);
     }
 }));
