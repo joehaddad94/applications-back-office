@@ -86,7 +86,8 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
        },
        async report(ctx) {
         try {
-          const { fromDate, toDate, programId } = ctx.request.body;
+
+          const { fromDate, toDate } = ctx.request.body;
       
           let infos = await strapi.db.query('api::info.info').findMany({
             populate: {
@@ -98,7 +99,8 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
               }
             }
           });
-      
+        
+          console.log(infos);
           infos = infos.filter(info => {
             const createdAtDateOnly = info.createdAt ? info.createdAt.split('T')[0] : null;
 
@@ -112,23 +114,15 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
                 isDateValid = createdAtDateOnly <= toDate;
             }
 
-            let isProgramIdValid = false;
-              // if (programId && info.applicationNew_id && info.applicationNew_id.length > 0 && info.applicationNew_id[0].program_id && info.applicationNew_id[0].program_id.id) {
-                if (info.applicationNew_id && info.applicationNew_id.length > 0) {
-                  if (info.applicationNew_id[0].program_id && String(info.applicationNew_id[0].program_id.id) === String(programId)) {
-                    isProgramIdValid = true;
-                }
-            }
-
-            return isDateValid && isProgramIdValid;
+            return isDateValid;
         });
 
-        infos = infos.flatMap(info => {
+        const filteredInfos = infos.flatMap(info => {
           if (info.applicationNew_id && info.applicationNew_id.length > 0) {
               return info.applicationNew_id.map(application => ({
-                  sef_id: info.user_id.sef_id,
-                  username: info.user_id.username,
-                  email: info.user_id.email,
+                  sef_id: info.sef_id,
+                  username: info.username,
+                  email: info.email,
                   first_name: info.first_name,
                   middle_name: info.middle_name,
                   last_name: info.last_name,
@@ -169,9 +163,9 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
               }));
           } else {
               return {
-                  sef_id: info.user_id.sef_id,
-                  username: info.user_id.username,
-                  email: info.user_id.email,
+                  sef_id: info.sef_id,
+                  username: info.username,
+                  email: info.email,
                   first_name: info.first_name,
                   middle_name: info.middle_name,
                   last_name: info.last_name,
@@ -212,9 +206,7 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
           }
       }); 
       
-      const filteredResults = infos.filter(info => String(info.program_id) === String(programId));
-
-          ctx.body = filteredResults;
+          ctx.body = filteredInfos;
         } catch (error) {
           console.error(error);
           ctx.throw(500, 'Internal server error');
