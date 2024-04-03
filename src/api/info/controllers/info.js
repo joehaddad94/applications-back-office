@@ -117,6 +117,8 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
             return isDateValid;
         });
 
+        infos.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
         const filteredInfos = infos.flatMap(info => {
           if (info.applicationNew_id && info.applicationNew_id.length > 0) {
               return info.applicationNew_id.map(application => ({
