@@ -15,6 +15,8 @@ module.exports = [
         "http://localhost:3000",
         "https://sefactory.io",
         "https://www.sefactory.io",
+        "https://sef-admin-panel.vercel.app",
+        "https://sef-admin-panel-development.vercel.app"
       ],
     },
   },
