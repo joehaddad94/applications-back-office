@@ -100,7 +100,6 @@ module.exports = createCoreController('api::info.info', ({ strapi }) => ({
             }
           });
         
-          console.log(infos);
           infos = infos.filter(info => {
             const createdAtDateOnly = info.createdAt ? info.createdAt.split('T')[0] : null;
 
