@@ -772,6 +772,37 @@ export interface PluginI18NLocale extends Schema.CollectionType {
   };
 }
 
+export interface ApiAdminGroupAdminGroup extends Schema.CollectionType {
+  collectionName: 'admin_groups';
+  info: {
+    singularName: 'admin-group';
+    pluralName: 'admin-groups';
+    displayName: 'adminGroups';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    name: Attribute.String & Attribute.Required;
+    description: Attribute.Text;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::admin-group.admin-group',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::admin-group.admin-group',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiApplicantApplicant extends Schema.CollectionType {
   collectionName: 'applicants';
   info: {
@@ -1471,6 +1502,7 @@ declare module '@strapi/types' {
       'plugin::users-permissions.role': PluginUsersPermissionsRole;
       'plugin::users-permissions.user': PluginUsersPermissionsUser;
       'plugin::i18n.locale': PluginI18NLocale;
+      'api::admin-group.admin-group': ApiAdminGroupAdminGroup;
       'api::applicant.applicant': ApiApplicantApplicant;
       'api::application-new.application-new': ApiApplicationNewApplicationNew;
       'api::cloud-platform.cloud-platform': ApiCloudPlatformCloudPlatform;
