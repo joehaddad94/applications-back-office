@@ -9,8 +9,7 @@ AWS.config.update({
     region: process.env.AWS_REGION
 });
 
-console.log(process.env.AWS_ACCESS_KEY_ID, process.env.AWS_SECRET_ACCESS_KEY, process.env.AWS_REGION);
-
+// console.log(process.env.AWS_ACCESS_KEY_ID, process.env.AWS_SECRET_ACCESS_KEY, process.env.AWS_REGION);
 
 const s3 = new AWS.S3();
 const rootDir = path.join(__dirname, '..');
