@@ -9,7 +9,7 @@ module.exports = [
       headers: "*",
       origin: [
         // "https://king-prawn-app-hul34.ondigitalocean.app",
-        "https://sea-lion-app-gjf28.ondigitalocean.app",
+        "https://orca-app-ehtnm.ondigitalocean.app",
         "https://sefactory.webflow.io",
         "http://localhost:1337",
         "http://localhost:3000",
