@@ -111,8 +111,8 @@ function getEmailTemplate(programAbbreviation) {
                                   </p>
                                   <br>
                                   <br>
-                                  <b style="color:#fff">Here’s what you need to do to enhance your chances of getting into the course:<br></b>
-                                  <p style="color:#a5a6a9">1- Got to HackerRank: 
+                                  <b style="color:#fff;font-size:12.0pt">Here’s what you need to do to enhance your chances of getting into the course:<br></b>
+                                  <p style="color:#a5a6a9;font-size:12.0pt">1- Go to HackerRank: 
                                       <span style="font-size:12.0pt;font-family:Arial,sans-serif;color:black"><a href="https://www.hackerrank.com/auth/signup" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://www.hackerrank.com/auth/signup&amp;source=gmail&amp;ust=1714475130948000&amp;usg=AOvVaw2MUHwXRAwc1_WTiW5dOBT2"><span style="color:#1155cc">https://www.hackerrank.com/<wbr>auth/signup</span></a> </span>
                                       <span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">and create an account as a developer.</span>
                                   </p>
