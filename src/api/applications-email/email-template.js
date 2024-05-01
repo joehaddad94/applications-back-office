@@ -111,7 +111,6 @@ function getEmailTemplate(programAbbreviation) {
                                       We have successfully received your ${programAbbreviation} application. Thank you for your interest in joining our program. We will review your application and contact you with the next steps.
                                   </p>
                                   <br>
-                                  <br>
                                   <b style="color:#fff;font-size:12.0pt">Here’s what you need to do to enhance your chances of getting into the course:<br></b>
                                   <p style="color:#a5a6a9;font-size:12.0pt">1- Go to HackerRank: 
                                       <span style="font-size:12.0pt;font-family:Arial,sans-serif;color:black"><a href="https://www.hackerrank.com/auth/signup" target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://www.hackerrank.com/auth/signup&amp;source=gmail&amp;ust=1714475130948000&amp;usg=AOvVaw2MUHwXRAwc1_WTiW5dOBT2"><span style="color:#1155cc">https://www.hackerrank.com/<wbr>auth/signup</span></a> </span>
@@ -120,7 +119,7 @@ function getEmailTemplate(programAbbreviation) {
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">2- Once you do so, choose “Python” as a topic.</span></p>
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">3- Now you have to start solving challenges.</span><u></u><u></u></p>
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">4- The goal is to reach more than 100 points as a score.</span><u></u><u></u></p>
-                                  <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">5- Once the goal is achieved (100+ points), please send us a screenshot of your score and upload it to this form: </span><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:a5a6a9"><a href=${googleForm1} target="_blank" data-saferedirecturl="https://www.google.com/url?q=${googleForm1};source=gmail&amp;ust=1714475130948000&amp;usg=AOvVaw2bdBCsgS8JhDGupgFl1Ykk"><span style="color:#1155cc">Click Here!</span></a></span></p>
+                                  <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">5- Once the goal is achieved (100+ points), please send us a screenshot of your score and upload it to this form: </span><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:a5a6a9"><a href=${googleForm1} target="_blank" data-saferedirecturl="https://www.google.com/url?q=${googleForm1};source=gmail&amp;ust=1714475130948000&amp;usg=AOvVaw2bdBCsgS8JhDGupgFl1Ykk"><span style="color:#1155cc">Click Here</span></a></span></p>
                                   <p style="margin:0cm">
                                     <span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">6 - If you were not able to get 100+ points, please make sure to fill out this form:</span>
                                     <span style="font-size:12.0pt;font-family:Arial,sans-serif;color:a5a6a9">
@@ -133,9 +132,9 @@ function getEmailTemplate(programAbbreviation) {
                                        to share with us your HackerRank username so we can check your progress.
                                     </span>
                                  </p>
-                                 <br>
+                                 
                                   <p style="font-size:12.0pt;font-family:Arial,sans-serif;color:#ea3223"><strong>Deadline to submit HackerRank Score ${deadline}</strong></p>
-                                  <br>
+                                  
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">If you are among the qualified candidates, you will receive an email from our team. In both cases (rejected or accepted), we will keep you posted on the status of your application or we will put you on the waiting list.<br><br>Our team is currently reviewing all applications and we will be getting back to you </span><b><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#ea3223">AFTER</span></b><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9"> the applications close.<br><br></span></p>
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">Thank you, again, for taking the time to apply,<br>SEF Team</span></p>
                               </td>
