@@ -1,5 +1,5 @@
 function getEmailTemplate(programAbbreviation) {
-   let deadline = "January 31st, 2024";
+   let deadline = "May 2nd, 2024";
    let googleForm1 = "https://forms.gle/aKDdTEXAgSaTyEhT9"
    let googleForm2 = "https://forms.gle/BB5DcCCzeNFM6yBy6"
 
