@@ -1,6 +1,7 @@
 function getEmailTemplate(programAbbreviation) {
    let deadline = "January 31st, 2024";
-   let googleDriveUrl = "https://forms.gle/BB5DcCCzeNFM6yBy6"
+   let googleForm1 = "https://forms.gle/aKDdTEXAgSaTyEhT9"
+   let googleForm2 = "https://forms.gle/BB5DcCCzeNFM6yBy6"
 
    if (programAbbreviation !== 'FCS') {
       return `<div id=":y8" class="ii gt" jslog="20277; u014N:xr6bB; 1:WyIjdGhyZWFkLWY6MTc2OTc0NTg1MDA3MTA2MDYyOSJd; 4:WyIjbXNnLWY6MTc2OTc0NTg1MDA3MTA2MDYyOSJd"><div id=":y7" class="a3s aiL "><div marginheight="0" marginwidth="0" style="margin:0px"><div class="adM">
@@ -119,7 +120,21 @@ function getEmailTemplate(programAbbreviation) {
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">2- Once you do so, choose “Python” as a topic.</span></p>
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">3- Now you have to start solving challenges.</span><u></u><u></u></p>
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">4- The goal is to reach more than 100 points as a score.</span><u></u><u></u></p>
-                                  <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">5- If you were able to do so, please make sure to fill out this form: </span><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:a5a6a9"><a href=${googleDriveUrl} target="_blank" data-saferedirecturl="https://www.google.com/url?q=https://forms.gle/BB5DcCCzeNFM6yBy6&amp;source=gmail&amp;ust=1714475130948000&amp;usg=AOvVaw2bdBCsgS8JhDGupgFl1Ykk"><span style="color:#1155cc">https://forms.gle/<wbr>aEUAsyrYAjimFvi87</span></a></span><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9"> to share with us your HackerRank username to be able to check your progress. <br><br></span><strong><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#ea3223">Deadline to submit HackerRank Score ${deadline}</span></strong></p>
+                                  <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">5- Once the goal is achieved (100+ points), please send us a screenshot of your score and upload it to this form: </span><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:a5a6a9"><a href=${googleForm1} target="_blank" data-saferedirecturl="https://www.google.com/url?q=${googleForm1};source=gmail&amp;ust=1714475130948000&amp;usg=AOvVaw2bdBCsgS8JhDGupgFl1Ykk"><span style="color:#1155cc">Click Here!</span></a></span></p>
+                                  <p style="margin:0cm">
+                                    <span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">6 - If you were not able to get 100+ points, please make sure to fill out this form:</span>
+                                    <span style="font-size:12.0pt;font-family:Arial,sans-serif;color:a5a6a9">
+                                       <a href=${googleForm2} target="_blank" data-saferedirecturl="https://www.google.com/url?q=${googleForm2};source=gmail&amp;ust=1714475130948000&amp;usg=AOvVaw2bdBCsgS8JhDGupgFl1Ykk">
+                                          <span style="color:#1155cc">here
+                                          </span>
+                                       </a>
+                                    </span>
+                                    <span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">
+                                       to share with us your HackerRank username so we can check your progress.
+                                    </span>
+                                 </p>
+                                 <br>
+                                  <p style="font-size:12.0pt;font-family:Arial,sans-serif;color:#ea3223"><strong>Deadline to submit HackerRank Score ${deadline}</strong></p>
                                   <br>
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">If you are among the qualified candidates, you will receive an email from our team. In both cases (rejected or accepted), we will keep you posted on the status of your application or we will put you on the waiting list.<br><br>Our team is currently reviewing all applications and we will be getting back to you </span><b><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#ea3223">AFTER</span></b><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9"> the applications close.<br><br></span></p>
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">Thank you, again, for taking the time to apply,<br>SEF Team</span></p>
@@ -138,7 +153,12 @@ function getEmailTemplate(programAbbreviation) {
             </td>
          </tr>
       </tbody></table>
-      </div><img src="https://ci3.googleusercontent.com/meips/ADKq_NYx2zpm6bhZ-kBW3P8q3ZhmcMzP-IWbCatBS_TbKHDxp7fYPRLwr2Fg1xtjbN0W8GalkvrqtaX7ZDQDPxR1U2VzjvQwwzMtyzmU3XTxLQ3XfFjGLafSfYvMwhMltrYbMHuOvs05BwGRbwGgfZ3bZEbOl83SAJsO9s0dPMRtnbxcDdVd2wrQvdS4OqCAHfQeOIUoIGKWVbOJMRpL_YsRzKuDnenLWPgqfSSbqhjNxH8OkCjvpQTxHdjv3HUwIX3C2JrLiZRfPUyfA7TjJ7wQA6IC2HOiLOXDF0CQEmgqtvqlvACBzCo8EEbJfxpelNAXZmHFvSmF3PncMmp2XyXXtKN-Ek2qIcyuvPxay3bc9JzNeCN3S-RNSwE0SmNT-UNjxzS2KOSYXBTjZLWhu3ZxtpdUIX9hdL4G8i9aaCdc=s0-d-e1-ft#https://u31757777.ct.sendgrid.net/wf/open?upn=-2F5hb40pPEzgWOS64fxxWHBOzZy0-2FtgG6s-2BfOMgVM-2BdEABa4drjmZZqHwo5oel0BNOU8St23z9HOxbRH0p6Nrl6wBaBHup2CtCazAAJqfFCsfqBflinOmMlwUAiqaORpUjz0qJPz0i93SaLfsx-2FKsD9yJh2F8gcn1FKTyGuA9GQXKa16fkzHDKZOWBEGQG6ulQH0CXKF8vVaGN3docNXp8JvXQ8zHTobaK8uL9DbzLIc-3D" alt="" width="1" height="1" border="0" style="height:1px!important;width:1px!important;border-width:0!important;margin-top:0!important;margin-bottom:0!important;margin-right:0!important;margin-left:0!important;padding-top:0!important;padding-bottom:0!important;padding-right:0!important;padding-left:0!important" class="CToWUd" data-bit="iit"></div><div class="yj6qo"></div></div>`;
+      </div>
+      <img src="https://ci3.googleusercontent.com/meips/ADKq_NYx2zpm6bhZ-kBW3P8q3ZhmcMzP-IWbCatBS_TbKHDxp7fYPRLwr2Fg1xtjbN0W8GalkvrqtaX7ZDQDPxR1U2VzjvQwwzMtyzmU3XTxLQ3XfFjGLafSfYvMwhMltrYbMHuOvs05BwGRbwGgfZ3bZEbOl83SAJsO9s0dPMRtnbxcDdVd2wrQvdS4OqCAHfQeOIUoIGKWVbOJMRpL_YsRzKuDnenLWPgqfSSbqhjNxH8OkCjvpQTxHdjv3HUwIX3C2JrLiZRfPUyfA7TjJ7wQA6IC2HOiLOXDF0CQEmgqtvqlvACBzCo8EEbJfxpelNAXZmHFvSmF3PncMmp2XyXXtKN-Ek2qIcyuvPxay3bc9JzNeCN3S-RNSwE0SmNT-UNjxzS2KOSYXBTjZLWhu3ZxtpdUIX9hdL4G8i9aaCdc=s0-d-e1-ft#https://u31757777.ct.sendgrid.net/wf/open?upn=-2F5hb40pPEzgWOS64fxxWHBOzZy0-2FtgG6s-2BfOMgVM-2BdEABa4drjmZZqHwo5oel0BNOU8St23z9HOxbRH0p6Nrl6wBaBHup2CtCazAAJqfFCsfqBflinOmMlwUAiqaORpUjz0qJPz0i93SaLfsx-2FKsD9yJh2F8gcn1FKTyGuA9GQXKa16fkzHDKZOWBEGQG6ulQH0CXKF8vVaGN3docNXp8JvXQ8zHTobaK8uL9DbzLIc-3D" alt="" width="1" height="1" border="0" style="height:1px!important;width:1px!important;border-width:0!important;margin-top:0!important;margin-bottom:0!important;margin-right:0!important;margin-left:0!important;padding-top:0!important;padding-bottom:0!important;padding-right:0!important;padding-left:0!important" class="CToWUd" data-bit="iit">
+      </div>
+      <div class="yj6qo">
+      </div>
+   </div>`;
    }
   }
   
