@@ -1,5 +1,5 @@
 function getEmailTemplate(programAbbreviation) {
-   let deadline = "May 2nd, 2024";
+   let FCSdeadline = "August 15th, 2024";
    let googleForm1 = "https://forms.gle/aKDdTEXAgSaTyEhT9"
    let googleForm2 = "https://forms.gle/BB5DcCCzeNFM6yBy6"
 
@@ -133,7 +133,7 @@ function getEmailTemplate(programAbbreviation) {
                                     </span>
                                  </p>
                                  
-                                  <p style="font-size:12.0pt;font-family:Arial,sans-serif;color:#ea3223"><strong>Deadline to submit HackerRank Score ${deadline}</strong></p>
+                                  <p style="font-size:12.0pt;font-family:Arial,sans-serif;color:#ea3223"><strong>Deadline to submit HackerRank Score ${FCSdeadline}</strong></p>
                                   
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">If you are among the qualified candidates, you will receive an email from our team. In both cases (rejected or accepted), we will keep you posted on the status of your application or we will put you on the waiting list.<br><br>Our team is currently reviewing all applications and we will be getting back to you </span><b><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#ea3223">AFTER</span></b><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9"> the applications close.<br><br></span></p>
                                   <p style="margin:0cm"><span style="font-size:12.0pt;font-family:Arial,sans-serif;color:#a5a6a9">Thank you, again, for taking the time to apply,<br>SEF Team</span></p>
