@@ -8,15 +8,15 @@ module.exports = [
     config: {
       headers: "*",
       origin: [
-        "https://king-prawn-app-hul34.ondigitalocean.app",
-        // "https://orca-app-ehtnm.ondigitalocean.app",
+        // "https://king-prawn-app-hul34.ondigitalocean.app",
+        "https://orca-app-ehtnm.ondigitalocean.app",
         "https://sefactory.webflow.io",
         "http://localhost:1337",
         "http://localhost:3000",
         "https://sefactory.io",
         "https://www.sefactory.io",
         "https://sef-admin-panel.vercel.app",
-        "https://sef-admin-panel-development.vercel.app"
+        "https://sef-admin-panel-development.vercel.app",
       ],
     },
   },
