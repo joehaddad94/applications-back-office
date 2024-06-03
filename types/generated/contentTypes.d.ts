@@ -1259,6 +1259,36 @@ export interface ApiLeadLead extends Schema.CollectionType {
   };
 }
 
+export interface ApiPhpEmailPhpEmail extends Schema.CollectionType {
+  collectionName: 'php_emails';
+  info: {
+    singularName: 'php-email';
+    pluralName: 'php-emails';
+    displayName: 'phpEmails';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    email: Attribute.Email & Attribute.Required;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::php-email.php-email',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::php-email.php-email',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiProgramProgram extends Schema.CollectionType {
   collectionName: 'programs';
   info: {
@@ -1481,6 +1511,7 @@ declare module '@strapi/types' {
       'api::info.info': ApiInfoInfo;
       'api::language.language': ApiLanguageLanguage;
       'api::lead.lead': ApiLeadLead;
+      'api::php-email.php-email': ApiPhpEmailPhpEmail;
       'api::program.program': ApiProgramProgram;
       'api::project-type.project-type': ApiProjectTypeProjectType;
       'api::setting.setting': ApiSettingSetting;
