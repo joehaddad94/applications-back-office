@@ -17,6 +17,8 @@ module.exports = [
         "https://www.sefactory.io",
         "https://sef-admin-panel.vercel.app",
         "https://sef-admin-panel-development.vercel.app",
+        "https://demo-hiring.sefactory.io",
+        "https://public-hiring-portal-git-development-sefact0rys-projects.vercel.app",
       ],
     },
   },
