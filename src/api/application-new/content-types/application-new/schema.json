@@ -30,9 +30,6 @@
     "passed_interview": {
       "type": "boolean"
     },
-    "enrolled": {
-      "type": "boolean"
-    },
     "remarks": {
       "type": "text"
     },
@@ -54,6 +51,32 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::program.program"
+    },
+    "is_elligible": {
+      "type": "boolean"
+    },
+    "exam_score": {
+      "type": "biginteger"
+    },
+    "tech_interview_score": {
+      "type": "biginteger"
+    },
+    "soft_interview_score": {
+      "type": "biginteger"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "Enrolled",
+        "Rejected",
+        "Waiting List",
+        "Deferred"
+      ]
+    },
+    "cycle": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::cycle.cycle"
     }
   }
 }

@@ -12,7 +12,7 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "cycle_name": {
+    "name": {
       "type": "string"
     },
     "from_date": {
