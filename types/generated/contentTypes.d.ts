@@ -855,7 +855,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
       'oneToOne',
       'api::program.program'
     >;
-    is_elligible: Attribute.Boolean;
+    is_eligible: Attribute.Boolean;
     exam_score: Attribute.BigInteger;
     tech_interview_score: Attribute.BigInteger;
     soft_interview_score: Attribute.BigInteger;

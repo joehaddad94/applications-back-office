@@ -32,10 +32,75 @@ module.exports = createCoreController(
         ctx.badRequest("An error occurred while fetching records.");
       }
     },
+    // async apply(ctx, next) {
+    //   try {
+    //     const response = await super.create(ctx);
+
+    //     const { information_id } = ctx.request.body.data;
+
+    //     if (!information_id) {
+    //       throw new Error("information_id is missing from the request body");
+    //     }
+
+    //     const info = await strapi.db.query("api::info.info").findOne({
+    //       where: {
+    //         id: information_id,
+    //       },
+    //       populate: ["user_id"],
+    //     });
+
+    //     if (!info || !info.user_id) {
+    //       throw new Error(
+    //         `No valid info found for the provided information_id: ${information_id}`
+    //       );
+    //     }
+
+    //     let is_eligible;
+    //     let eligibilityReason = "Eligibility check failed or an error occurred";
+
+    //     try {
+    //       const eligibility = await strapi
+    //         .service("api::application-new.application-new")
+    //         .checkIseligible(info);
+
+    //       console.log("eligibility", eligibility);
+
+    //       is_eligible = eligibility.eligible;
+    //       if (!eligibility.eligible) {
+    //         eligibilityReason = eligibility.reason;
+    //       }
+    //     } catch (eligibilityError) {
+    //       console.error("Error in eligibility check:", eligibilityError);
+    //     }
+
+    //     await strapi.db.query("api::application-new.application-new").update({
+    //       where: {
+    //         id: response.data.id,
+    //       },
+    //       data: {
+    //         user_id: info.user_id.id,
+    //         is_eligible,
+    //       },
+    //     });
+
+    //     // ctx.body = response;
+
+    //     ctx.body = {
+    //       ...response,
+    //       is_eligible,
+    //       eligibilityReason,
+    //     };
+    //   } catch (error) {
+    //     console.error("Error in apply method:", error);
+    //     ctx.status = 500;
+    //     ctx.body = {
+    //       message: "An error occurred during the operation.",
+    //       details: error.message,
+    //     };
+    //   }
+    // },
     async apply(ctx, next) {
       try {
-        const response = await super.create(ctx);
-
         const { information_id } = ctx.request.body.data;
 
         if (!information_id) {
@@ -55,25 +120,42 @@ module.exports = createCoreController(
           );
         }
 
-        const eligibility = await strapi
-          .service("api::application-new.application-new")
-          .checkIsElligible(info);
+        let is_eligible = null;
+        let eligibilityReason = "Eligibility check failed or an error occurred";
 
-        if (!eligibility.eligible) {
-          return ctx.badRequest(eligibility.reason);
+        try {
+          console.log("entered");
+          const eligibility = await strapi
+            .service("api::application-new.application-new")
+            .checkIsEligible(info);
+
+          console.log("eligibility", eligibility);
+
+          is_eligible = eligibility.eligible;
+          if (!eligibility.eligible) {
+            eligibilityReason = eligibility.reason;
+          }
+        } catch (eligibilityError) {
+          console.error("Error in eligibility check:", eligibilityError);
         }
 
-        console.log("eligibility", eligibility);
+        // Get next cycle id based on application date
+        const applicationDate = new Date(); // Replace with actual application date
+        const nextCycleId = await strapi
+          .service("api::application-new.application-new")
+          .getNextCycleId(applicationDate);
+        console.log("🚀 ~ apply ~ nextCycleId-apply:", nextCycleId);
 
-        await strapi.db.query("api::application-new.application-new").update({
-          where: {
-            id: response.data.id,
-          },
-          data: {
-            user_id: info.user_id.id,
-            is_eligible: eligibility.eligible,
-          },
-        });
+        const createData = {
+          ...ctx.request.body.data,
+          user_id: info.user_id.id,
+          is_eligible: is_eligible,
+          cycle: nextCycleId,
+        };
+
+        ctx.request.body.data = createData;
+
+        const response = await super.create(ctx);
 
         ctx.body = response;
       } catch (error) {
@@ -85,6 +167,7 @@ module.exports = createCoreController(
         };
       }
     },
+
     async report(ctx, next) {
       try {
         const { fromDate, toDate, programId } = ctx.request.body;

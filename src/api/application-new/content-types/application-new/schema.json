@@ -52,7 +52,7 @@
       "relation": "oneToOne",
       "target": "api::program.program"
     },
-    "is_elligible": {
+    "is_eligible": {
       "type": "boolean"
     },
     "exam_score": {
