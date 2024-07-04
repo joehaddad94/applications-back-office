@@ -73,7 +73,7 @@
         "Deferred"
       ]
     },
-    "cycle": {
+    "cycle_id": {
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::cycle.cycle"

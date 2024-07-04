@@ -150,7 +150,7 @@ module.exports = createCoreController(
           ...ctx.request.body.data,
           user_id: info.user_id.id,
           is_eligible: is_eligible,
-          cycle: nextCycleId,
+          cycle_id: nextCycleId,
         };
 
         ctx.request.body.data = createData;

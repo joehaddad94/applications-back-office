@@ -862,7 +862,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     status: Attribute.Enumeration<
       ['Enrolled', 'Rejected', 'Waiting List', 'Deferred']
     >;
-    cycle: Attribute.Relation<
+    cycle_id: Attribute.Relation<
       'api::application-new.application-new',
       'oneToOne',
       'api::cycle.cycle'
