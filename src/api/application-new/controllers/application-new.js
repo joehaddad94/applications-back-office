@@ -101,7 +101,7 @@ module.exports = createCoreController(
     // },
     async apply(ctx, next) {
       try {
-        const { information_id } = ctx.request.body.data;
+        const { information_id, program_id } = ctx.request.body.data;
 
         if (!information_id) {
           throw new Error("information_id is missing from the request body");
@@ -143,7 +143,7 @@ module.exports = createCoreController(
         const applicationDate = new Date(); // Replace with actual application date
         const nextCycleId = await strapi
           .service("api::application-new.application-new")
-          .getNextCycleId(applicationDate);
+          .getNextCycleId(applicationDate, program_id);
         console.log("🚀 ~ apply ~ nextCycleId-apply:", nextCycleId);
 
         const createData = {

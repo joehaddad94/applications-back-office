@@ -77,20 +77,34 @@ module.exports = createCoreService(
         throw new Error("Error checking eligibility");
       }
     },
-    async getNextCycleId(applicationDate) {
+    async getNextCycleId(applicationDate, programId) {
       console.log("🚀 ~ getNextCycleId ~ applicationDate:", applicationDate);
-      const cycles = await strapi.query("api::cycle.cycle").findMany();
+      const cycles = await strapi.query("api::cycle.cycle").findMany({
+        populate: { program: true },
+      });
       console.log("🚀 ~ getNextCycleId ~ cycles:", cycles);
 
+      const filteredCycles = cycles.filter(
+        (cycle) => cycle.program.id === programId
+      );
+      console.log("🚀 ~ getNextCycleId ~ filteredCycles:", filteredCycles);
+
+      if (filteredCycles.length === 0) {
+        console.log("No cycles found for the given programId");
+        return null;
+      }
+
       // Sort cycles by fromDate in ascending order
-      cycles.sort((a, b) => new Date(a.fromDate) - new Date(b.fromDate));
-      console.log("🚀 ~ getNextCycleId ~ cyclesAfterSorting:", cycles);
+      filteredCycles.sort(
+        (a, b) => new Date(a.fromDate) - new Date(b.fromDate)
+      );
+      console.log("🚀 ~ getNextCycleId ~ cyclesAfterSorting:", filteredCycles);
 
       let currentIndex = -1;
 
       // Find the index of the cycle where applicationDate falls
       for (let i = 0; i < cycles.length; i++) {
-        const cycle = cycles[i];
+        const cycle = filteredCycles[i];
         const fromDate = new Date(cycle.from_date);
         const toDate = new Date(cycle.to_date);
         const applicationDateTime = new Date(applicationDate);
