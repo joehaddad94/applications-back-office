@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "panel_admins",
+  "info": {
+    "singularName": "panel-admin",
+    "pluralName": "panel-admins",
+    "displayName": "PanelAdmin"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "unique": true,
+      "required": true
+    },
+    "password": {
+      "type": "password",
+      "required": true
+    },
+    "isActive": {
+      "type": "boolean"
+    },
+    "reset_token": {
+      "type": "string"
+    },
+    "reset_token_expiry": {
+      "type": "datetime"
+    },
+    "login_attempts": {
+      "required": false,
+      "default": 5,
+      "type": "integer"
+    }
+  }
+}

@@ -1127,6 +1127,42 @@ export interface ApiLeadLead extends Schema.CollectionType {
   };
 }
 
+export interface ApiPanelAdminPanelAdmin extends Schema.CollectionType {
+  collectionName: 'panel_admins';
+  info: {
+    singularName: 'panel-admin';
+    pluralName: 'panel-admins';
+    displayName: 'PanelAdmin';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    name: Attribute.String & Attribute.Required;
+    email: Attribute.Email & Attribute.Required & Attribute.Unique;
+    password: Attribute.Password & Attribute.Required;
+    isActive: Attribute.Boolean;
+    reset_token: Attribute.String;
+    reset_token_expiry: Attribute.DateTime;
+    login_attempts: Attribute.Integer & Attribute.DefaultTo<5>;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::panel-admin.panel-admin',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::panel-admin.panel-admin',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiPhpEmailPhpEmail extends Schema.CollectionType {
   collectionName: 'php_emails';
   info: {
@@ -1279,6 +1315,7 @@ declare module '@strapi/types' {
       'api::enrolled-application.enrolled-application': ApiEnrolledApplicationEnrolledApplication;
       'api::info.info': ApiInfoInfo;
       'api::lead.lead': ApiLeadLead;
+      'api::panel-admin.panel-admin': ApiPanelAdminPanelAdmin;
       'api::php-email.php-email': ApiPhpEmailPhpEmail;
       'api::program.program': ApiProgramProgram;
       'api::setting.setting': ApiSettingSetting;
