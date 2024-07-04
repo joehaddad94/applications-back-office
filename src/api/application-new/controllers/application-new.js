@@ -63,6 +63,8 @@ module.exports = createCoreController(
           return ctx.badRequest(eligibility.reason);
         }
 
+        console.log("eligibility", eligibility);
+
         await strapi.db.query("api::application-new.application-new").update({
           where: {
             id: response.data.id,
