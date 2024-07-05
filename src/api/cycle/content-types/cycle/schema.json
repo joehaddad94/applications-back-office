@@ -13,7 +13,9 @@
   "pluginOptions": {},
   "attributes": {
     "name": {
-      "type": "string"
+      "type": "string",
+      "unique": true,
+      "required": false
     },
     "from_date": {
       "type": "date"
@@ -21,7 +23,7 @@
     "to_date": {
       "type": "date"
     },
-    "program": {
+    "program_id": {
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::program.program"

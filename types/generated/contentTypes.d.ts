@@ -897,10 +897,10 @@ export interface ApiCycleCycle extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
-    name: Attribute.String;
+    name: Attribute.String & Attribute.Unique;
     from_date: Attribute.Date;
     to_date: Attribute.Date;
-    program: Attribute.Relation<
+    program_id: Attribute.Relation<
       'api::cycle.cycle',
       'oneToOne',
       'api::program.program'
