@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "decision_dates",
+  "info": {
+    "singularName": "decision-date",
+    "pluralName": "decision-dates",
+    "displayName": "DecisionDate"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "exam_date": {
+      "type": "date"
+    },
+    "cycle_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::cycle.cycle"
+    }
+  }
+}

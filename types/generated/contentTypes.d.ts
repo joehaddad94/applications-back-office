@@ -923,6 +923,41 @@ export interface ApiCycleCycle extends Schema.CollectionType {
   };
 }
 
+export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
+  collectionName: 'decision_dates';
+  info: {
+    singularName: 'decision-date';
+    pluralName: 'decision-dates';
+    displayName: 'DecisionDate';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    exam_date: Attribute.Date;
+    cycle_id: Attribute.Relation<
+      'api::decision-date.decision-date',
+      'oneToOne',
+      'api::cycle.cycle'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::decision-date.decision-date',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::decision-date.decision-date',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiEnrolledApplicationEnrolledApplication
   extends Schema.CollectionType {
   collectionName: 'enrolled_applications';
@@ -1312,6 +1347,7 @@ declare module '@strapi/types' {
       'api::applicant.applicant': ApiApplicantApplicant;
       'api::application-new.application-new': ApiApplicationNewApplicationNew;
       'api::cycle.cycle': ApiCycleCycle;
+      'api::decision-date.decision-date': ApiDecisionDateDecisionDate;
       'api::enrolled-application.enrolled-application': ApiEnrolledApplicationEnrolledApplication;
       'api::info.info': ApiInfoInfo;
       'api::lead.lead': ApiLeadLead;
