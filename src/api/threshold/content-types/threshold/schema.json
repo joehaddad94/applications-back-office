@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "thresholds",
+  "info": {
+    "singularName": "threshold",
+    "pluralName": "thresholds",
+    "displayName": "threshold",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "weight_tech": {
+      "type": "integer"
+    },
+    "weight_soft": {
+      "type": "integer"
+    },
+    "primary_passing_grade": {
+      "type": "integer"
+    },
+    "secondary_passing_grade": {
+      "type": "integer"
+    },
+    "cycle_id": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::cycle.cycle"
+    }
+  }
+}
