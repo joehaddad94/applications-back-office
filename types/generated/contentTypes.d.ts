@@ -929,6 +929,7 @@ export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
     singularName: 'decision-date';
     pluralName: 'decision-dates';
     displayName: 'DecisionDate';
+    description: '';
   };
   options: {
     draftAndPublish: true;
@@ -940,6 +941,7 @@ export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
       'oneToOne',
       'api::cycle.cycle'
     >;
+    interview_meet_link: Attribute.String;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -1326,6 +1328,45 @@ export interface ApiSubmissionSubmission extends Schema.CollectionType {
   };
 }
 
+export interface ApiThresholdThreshold extends Schema.CollectionType {
+  collectionName: 'thresholds';
+  info: {
+    singularName: 'threshold';
+    pluralName: 'thresholds';
+    displayName: 'threshold';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    weight_tech: Attribute.Integer;
+    weight_soft: Attribute.Integer;
+    primary_passing_grade: Attribute.Integer;
+    secondary_passing_grade: Attribute.Integer;
+    cycle_id: Attribute.Relation<
+      'api::threshold.threshold',
+      'oneToOne',
+      'api::cycle.cycle'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::threshold.threshold',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::threshold.threshold',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 declare module '@strapi/types' {
   export module Shared {
     export interface ContentTypes {
@@ -1356,6 +1397,7 @@ declare module '@strapi/types' {
       'api::program.program': ApiProgramProgram;
       'api::setting.setting': ApiSettingSetting;
       'api::submission.submission': ApiSubmissionSubmission;
+      'api::threshold.threshold': ApiThresholdThreshold;
     }
   }
 }
