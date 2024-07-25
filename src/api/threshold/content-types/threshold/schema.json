@@ -13,10 +13,10 @@
   "pluginOptions": {},
   "attributes": {
     "weight_tech": {
-      "type": "integer"
+      "type": "decimal"
     },
     "weight_soft": {
-      "type": "integer"
+      "type": "decimal"
     },
     "primary_passing_grade": {
       "type": "integer"
@@ -28,6 +28,9 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::cycle.cycle"
+    },
+    "exam_passing_grade": {
+      "type": "integer"
     }
   }
 }

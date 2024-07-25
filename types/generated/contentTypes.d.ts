@@ -1340,8 +1340,8 @@ export interface ApiThresholdThreshold extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
-    weight_tech: Attribute.Integer;
-    weight_soft: Attribute.Integer;
+    weight_tech: Attribute.Decimal;
+    weight_soft: Attribute.Decimal;
     primary_passing_grade: Attribute.Integer;
     secondary_passing_grade: Attribute.Integer;
     cycle_id: Attribute.Relation<
@@ -1349,6 +1349,7 @@ export interface ApiThresholdThreshold extends Schema.CollectionType {
       'oneToOne',
       'api::cycle.cycle'
     >;
+    exam_passing_grade: Attribute.Integer;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
