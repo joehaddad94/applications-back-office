@@ -122,8 +122,8 @@ module.exports = createCoreService(
 
       // Get the ID of the next cycle
       const nextCycleId =
-        currentIndex !== -1 && currentIndex + 1 < cycles.length
-          ? cycles[currentIndex + 1].id
+        currentIndex !== -1 && currentIndex + 1 < filteredCycles.length
+          ? filteredCycles[currentIndex + 1].id
           : null;
 
       console.log("🚀 ~ getNextCycleId ~ nextCycleId:", nextCycleId);
