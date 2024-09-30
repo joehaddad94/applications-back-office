@@ -12,8 +12,10 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "cycle_name": {
-      "type": "string"
+    "name": {
+      "type": "string",
+      "unique": true,
+      "required": false
     },
     "from_date": {
       "type": "date"

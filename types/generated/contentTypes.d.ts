@@ -838,7 +838,6 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     passed_exam_date: Attribute.Date;
     passed_interview_date: Attribute.Date;
     passed_interview: Attribute.Boolean;
-    enrolled: Attribute.Boolean;
     remarks: Attribute.Text;
     extras: Attribute.JSON;
     user_id: Attribute.Relation<
@@ -856,53 +855,29 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
       'oneToOne',
       'api::program.program'
     >;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<
+    is_eligible: Attribute.Boolean;
+    exam_score: Attribute.BigInteger;
+    tech_interview_score: Attribute.BigInteger;
+    soft_interview_score: Attribute.BigInteger;
+    status: Attribute.Enumeration<
+      ['Enrolled', 'Rejected', 'Waiting List', 'Deferred']
+    >;
+    cycle_id: Attribute.Relation<
       'api::application-new.application-new',
       'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<
-      'api::application-new.application-new',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-  };
-}
-
-export interface ApiCloudPlatformCloudPlatform extends Schema.CollectionType {
-  collectionName: 'cloud_platforms';
-  info: {
-    singularName: 'cloud-platform';
-    pluralName: 'cloud-platforms';
-    displayName: 'CloudPlatform';
-    description: '';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    cloud_platform: Attribute.String;
-    student_graduations: Attribute.Relation<
-      'api::cloud-platform.cloud-platform',
-      'oneToMany',
-      'api::student-graduation.student-graduation'
+      'api::cycle.cycle'
     >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
-      'api::cloud-platform.cloud-platform',
+      'api::application-new.application-new',
       'oneToOne',
       'admin::user'
     > &
       Attribute.Private;
     updatedBy: Attribute.Relation<
-      'api::cloud-platform.cloud-platform',
+      'api::application-new.application-new',
       'oneToOne',
       'admin::user'
     > &
@@ -922,7 +897,7 @@ export interface ApiCycleCycle extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
-    cycle_name: Attribute.String;
+    name: Attribute.String & Attribute.Unique;
     from_date: Attribute.Date;
     to_date: Attribute.Date;
     program: Attribute.Relation<
@@ -948,71 +923,36 @@ export interface ApiCycleCycle extends Schema.CollectionType {
   };
 }
 
-export interface ApiDataVisualizationToolDataVisualizationTool
-  extends Schema.CollectionType {
-  collectionName: 'data_visualization_tools';
+export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
+  collectionName: 'decision_dates';
   info: {
-    singularName: 'data-visualization-tool';
-    pluralName: 'data-visualization-tools';
-    displayName: 'DataVisualizationTool';
+    singularName: 'decision-date';
+    pluralName: 'decision-dates';
+    displayName: 'DecisionDate';
+    description: '';
   };
   options: {
     draftAndPublish: true;
   };
   attributes: {
-    data_visualization_tool: Attribute.String;
-    student_graduations: Attribute.Relation<
-      'api::data-visualization-tool.data-visualization-tool',
-      'oneToMany',
-      'api::student-graduation.student-graduation'
+    exam_date: Attribute.Date;
+    cycle_id: Attribute.Relation<
+      'api::decision-date.decision-date',
+      'oneToOne',
+      'api::cycle.cycle'
     >;
+    interview_meet_link: Attribute.String;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
-      'api::data-visualization-tool.data-visualization-tool',
+      'api::decision-date.decision-date',
       'oneToOne',
       'admin::user'
     > &
       Attribute.Private;
     updatedBy: Attribute.Relation<
-      'api::data-visualization-tool.data-visualization-tool',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-  };
-}
-
-export interface ApiDatabaseTechnologyDatabaseTechnology
-  extends Schema.CollectionType {
-  collectionName: 'database_technologies';
-  info: {
-    singularName: 'database-technology';
-    pluralName: 'database-technologies';
-    displayName: 'DatabaseTechnology';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    database_technology: Attribute.String;
-    student_graduations: Attribute.Relation<
-      'api::database-technology.database-technology',
-      'oneToMany',
-      'api::student-graduation.student-graduation'
-    >;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<
-      'api::database-technology.database-technology',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<
-      'api::database-technology.database-technology',
+      'api::decision-date.decision-date',
       'oneToOne',
       'admin::user'
     > &
@@ -1183,41 +1123,6 @@ export interface ApiInfoInfo extends Schema.CollectionType {
   };
 }
 
-export interface ApiLanguageLanguage extends Schema.CollectionType {
-  collectionName: 'languages';
-  info: {
-    singularName: 'language';
-    pluralName: 'languages';
-    displayName: 'Language';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    language: Attribute.String;
-    student_graduations: Attribute.Relation<
-      'api::language.language',
-      'oneToMany',
-      'api::student-graduation.student-graduation'
-    >;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<
-      'api::language.language',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<
-      'api::language.language',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-  };
-}
-
 export interface ApiLeadLead extends Schema.CollectionType {
   collectionName: 'leads';
   info: {
@@ -1259,6 +1164,72 @@ export interface ApiLeadLead extends Schema.CollectionType {
   };
 }
 
+export interface ApiPanelAdminPanelAdmin extends Schema.CollectionType {
+  collectionName: 'panel_admins';
+  info: {
+    singularName: 'panel-admin';
+    pluralName: 'panel-admins';
+    displayName: 'PanelAdmin';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    name: Attribute.String & Attribute.Required;
+    email: Attribute.Email & Attribute.Required & Attribute.Unique;
+    password: Attribute.Password & Attribute.Required;
+    isActive: Attribute.Boolean;
+    reset_token: Attribute.String;
+    reset_token_expiry: Attribute.DateTime;
+    login_attempts: Attribute.Integer & Attribute.DefaultTo<5>;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::panel-admin.panel-admin',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::panel-admin.panel-admin',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiPhpEmailPhpEmail extends Schema.CollectionType {
+  collectionName: 'php_emails';
+  info: {
+    singularName: 'php-email';
+    pluralName: 'php-emails';
+    displayName: 'phpEmails';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    email: Attribute.Email & Attribute.Required;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::php-email.php-email',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::php-email.php-email',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiProgramProgram extends Schema.CollectionType {
   collectionName: 'programs';
   info: {
@@ -1293,41 +1264,6 @@ export interface ApiProgramProgram extends Schema.CollectionType {
   };
 }
 
-export interface ApiProjectTypeProjectType extends Schema.CollectionType {
-  collectionName: 'project_types';
-  info: {
-    singularName: 'project-type';
-    pluralName: 'project-types';
-    displayName: 'ProjectType';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    project_type: Attribute.String;
-    student_graduations: Attribute.Relation<
-      'api::project-type.project-type',
-      'oneToMany',
-      'api::student-graduation.student-graduation'
-    >;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<
-      'api::project-type.project-type',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<
-      'api::project-type.project-type',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-  };
-}
-
 export interface ApiSettingSetting extends Schema.SingleType {
   collectionName: 'settings';
   info: {
@@ -1351,67 +1287,6 @@ export interface ApiSettingSetting extends Schema.SingleType {
       Attribute.Private;
     updatedBy: Attribute.Relation<
       'api::setting.setting',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-  };
-}
-
-export interface ApiStudentGraduationStudentGraduation
-  extends Schema.CollectionType {
-  collectionName: 'student_graduations';
-  info: {
-    singularName: 'student-graduation';
-    pluralName: 'student-graduations';
-    displayName: 'StudentGraduation';
-    description: '';
-  };
-  options: {
-    draftAndPublish: true;
-  };
-  attributes: {
-    cycle_id: Attribute.Relation<
-      'api::student-graduation.student-graduation',
-      'oneToOne',
-      'api::cycle.cycle'
-    >;
-    cloud_platform: Attribute.Relation<
-      'api::student-graduation.student-graduation',
-      'manyToOne',
-      'api::cloud-platform.cloud-platform'
-    >;
-    database_technology: Attribute.Relation<
-      'api::student-graduation.student-graduation',
-      'manyToOne',
-      'api::database-technology.database-technology'
-    >;
-    data_visualization_tool: Attribute.Relation<
-      'api::student-graduation.student-graduation',
-      'manyToOne',
-      'api::data-visualization-tool.data-visualization-tool'
-    >;
-    language: Attribute.Relation<
-      'api::student-graduation.student-graduation',
-      'manyToOne',
-      'api::language.language'
-    >;
-    project_type: Attribute.Relation<
-      'api::student-graduation.student-graduation',
-      'manyToOne',
-      'api::project-type.project-type'
-    >;
-    createdAt: Attribute.DateTime;
-    updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
-    createdBy: Attribute.Relation<
-      'api::student-graduation.student-graduation',
-      'oneToOne',
-      'admin::user'
-    > &
-      Attribute.Private;
-    updatedBy: Attribute.Relation<
-      'api::student-graduation.student-graduation',
       'oneToOne',
       'admin::user'
     > &
@@ -1453,6 +1328,46 @@ export interface ApiSubmissionSubmission extends Schema.CollectionType {
   };
 }
 
+export interface ApiThresholdThreshold extends Schema.CollectionType {
+  collectionName: 'thresholds';
+  info: {
+    singularName: 'threshold';
+    pluralName: 'thresholds';
+    displayName: 'threshold';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    weight_tech: Attribute.Decimal;
+    weight_soft: Attribute.Decimal;
+    primary_passing_grade: Attribute.Integer;
+    secondary_passing_grade: Attribute.Integer;
+    cycle_id: Attribute.Relation<
+      'api::threshold.threshold',
+      'oneToOne',
+      'api::cycle.cycle'
+    >;
+    exam_passing_grade: Attribute.Integer;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::threshold.threshold',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::threshold.threshold',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 declare module '@strapi/types' {
   export module Shared {
     export interface ContentTypes {
@@ -1473,19 +1388,17 @@ declare module '@strapi/types' {
       'plugin::i18n.locale': PluginI18NLocale;
       'api::applicant.applicant': ApiApplicantApplicant;
       'api::application-new.application-new': ApiApplicationNewApplicationNew;
-      'api::cloud-platform.cloud-platform': ApiCloudPlatformCloudPlatform;
       'api::cycle.cycle': ApiCycleCycle;
-      'api::data-visualization-tool.data-visualization-tool': ApiDataVisualizationToolDataVisualizationTool;
-      'api::database-technology.database-technology': ApiDatabaseTechnologyDatabaseTechnology;
+      'api::decision-date.decision-date': ApiDecisionDateDecisionDate;
       'api::enrolled-application.enrolled-application': ApiEnrolledApplicationEnrolledApplication;
       'api::info.info': ApiInfoInfo;
-      'api::language.language': ApiLanguageLanguage;
       'api::lead.lead': ApiLeadLead;
+      'api::panel-admin.panel-admin': ApiPanelAdminPanelAdmin;
+      'api::php-email.php-email': ApiPhpEmailPhpEmail;
       'api::program.program': ApiProgramProgram;
-      'api::project-type.project-type': ApiProjectTypeProjectType;
       'api::setting.setting': ApiSettingSetting;
-      'api::student-graduation.student-graduation': ApiStudentGraduationStudentGraduation;
       'api::submission.submission': ApiSubmissionSubmission;
+      'api::threshold.threshold': ApiThresholdThreshold;
     }
   }
 }

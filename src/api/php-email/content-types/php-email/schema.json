@@ -1,0 +1,19 @@
+{
+  "kind": "collectionType",
+  "collectionName": "php_emails",
+  "info": {
+    "singularName": "php-email",
+    "pluralName": "php-emails",
+    "displayName": "phpEmails"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true
+    }
+  }
+}
