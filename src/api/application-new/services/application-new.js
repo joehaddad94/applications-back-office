@@ -92,9 +92,12 @@ module.exports = createCoreService(
         return null;
       }
 
-      filteredCycles.sort(
-        (a, b) => new Date(a.fromDate) - new Date(b.fromDate)
-      );
+      // Sort by full date (year, month, day)
+      filteredCycles.sort((a, b) => {
+        const dateA = new Date(a.from_date);
+        const dateB = new Date(b.from_date);
+        return dateA.getTime() - dateB.getTime();
+      });
       console.log("🚀 ~ getNextCycleId ~ filteredCycles:", filteredCycles);
 
       let currentIndex = -1;
