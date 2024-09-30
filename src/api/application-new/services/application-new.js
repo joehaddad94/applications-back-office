@@ -81,6 +81,7 @@ module.exports = createCoreService(
       const cycles = await strapi.query("api::cycle.cycle").findMany({
         populate: { program: true },
       });
+      console.log("🚀 ~ cycles ~ cycles:", cycles);
 
       const filteredCycles = cycles.filter(
         (cycle) => cycle.program.id === programId
@@ -94,6 +95,7 @@ module.exports = createCoreService(
       filteredCycles.sort(
         (a, b) => new Date(a.fromDate) - new Date(b.fromDate)
       );
+      console.log("🚀 ~ getNextCycleId ~ filteredCycles:", filteredCycles);
 
       let currentIndex = -1;
 
@@ -115,6 +117,7 @@ module.exports = createCoreService(
           ? filteredCycles[currentIndex + 1].id
           : null;
 
+      console.log("🚀 ~ getNextCycleId ~ nextCycleId:", nextCycleId);
       return nextCycleId;
     },
   })

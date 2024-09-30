@@ -124,12 +124,9 @@ module.exports = createCoreController(
         let eligibilityReason = "Eligibility check failed or an error occurred";
 
         try {
-          console.log("entered");
           const eligibility = await strapi
             .service("api::application-new.application-new")
             .checkIsEligible(info);
-
-          console.log("eligibility", eligibility);
 
           is_eligible = eligibility.eligible;
           if (!eligibility.eligible) {
@@ -141,6 +138,7 @@ module.exports = createCoreController(
 
         // Get next cycle id based on application date
         const applicationDate = new Date(); // Replace with actual application date
+        console.log("🚀 ~ apply ~ applicationDate:", applicationDate);
         const nextCycleId = await strapi
           .service("api::application-new.application-new")
           .getNextCycleId(applicationDate, program_id);
