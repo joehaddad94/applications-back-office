@@ -10,6 +10,7 @@
   "scripts": {
     "build": "strapi build",
     "develop": "strapi develop",
+    "export": "strapi export --no-encrypt --file system-backup",
     "start": "strapi start",
     "strapi": "strapi"
   },
