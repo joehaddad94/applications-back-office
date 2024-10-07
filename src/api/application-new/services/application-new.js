@@ -78,6 +78,7 @@ module.exports = createCoreService(
       }
     },
     async getNextCycleId(applicationDate, programId) {
+      console.log("🚀 ~ getNextCycleId ~ programId:", programId);
       const cycles = await strapi.query("api::cycle.cycle").findMany({
         populate: { program: true },
       });
@@ -104,9 +105,16 @@ module.exports = createCoreService(
 
       for (let i = 0; i < cycles.length; i++) {
         const cycle = filteredCycles[i];
+        console.log("🚀 ~ getNextCycleId ~ cycle:", cycle);
         const fromDate = new Date(cycle.from_date);
+        console.log("🚀 ~ getNextCycleId ~ fromDate:", fromDate);
         const toDate = new Date(cycle.to_date);
+        console.log("🚀 ~ getNextCycleId ~ toDate:", toDate);
         const applicationDateTime = new Date(applicationDate);
+        console.log(
+          "🚀 ~ getNextCycleId ~ applicationDateTime:",
+          applicationDateTime
+        );
 
         if (applicationDateTime >= fromDate && applicationDateTime <= toDate) {
           console.log(`ApplicationDate falls within cycle ${cycle.id}`);

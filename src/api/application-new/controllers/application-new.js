@@ -46,6 +46,7 @@ module.exports = createCoreController(
           },
           populate: ["user_id"],
         });
+        console.log("🚀 ~ info ~ info:", info);
 
         if (!info || !info.user_id) {
           throw new Error(
@@ -60,8 +61,10 @@ module.exports = createCoreController(
           const eligibility = await strapi
             .service("api::application-new.application-new")
             .checkIsEligible(info);
+          console.log("🚀 ~ apply ~ eligibility:", eligibility);
 
           is_eligible = eligibility.eligible;
+          console.log("🚀 ~ apply ~ is_eligible:", is_eligible);
           if (!eligibility.eligible) {
             eligibilityReason = eligibility.reason;
           }
@@ -70,7 +73,7 @@ module.exports = createCoreController(
         }
 
         // Get next cycle id based on application date
-        const applicationDate = new Date(); // Replace with actual application date
+        const applicationDate = new Date();
         console.log("🚀 ~ apply ~ applicationDate:", applicationDate);
         const nextCycleId = await strapi
           .service("api::application-new.application-new")
