@@ -8,8 +8,8 @@ module.exports = [
     config: {
       headers: "*",
       origin: [
-        // "https://king-prawn-app-hul34.ondigitalocean.app",
-        "https://orca-app-ehtnm.ondigitalocean.app",
+        "https://king-prawn-app-hul34.ondigitalocean.app",
+        //"https://orca-app-ehtnm.ondigitalocean.app",
         "https://sefactory.webflow.io",
         "http://localhost:1337",
         "http://localhost:3000",
