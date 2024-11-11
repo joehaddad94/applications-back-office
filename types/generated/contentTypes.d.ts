@@ -867,6 +867,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
       'oneToOne',
       'api::cycle.cycle'
     >;
+    screening_email_sent: Attribute.Boolean;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
