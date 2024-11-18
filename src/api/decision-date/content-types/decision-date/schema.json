@@ -22,6 +22,15 @@
     },
     "interview_meet_link": {
       "type": "string"
+    },
+    "info_session_recorded_link": {
+      "type": "string"
+    },
+    "exam_registration_form": {
+      "type": "string"
+    },
+    "exam_link": {
+      "type": "string"
     }
   }
 }

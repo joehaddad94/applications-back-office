@@ -943,6 +943,9 @@ export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
       'api::cycle.cycle'
     >;
     interview_meet_link: Attribute.String;
+    info_session_recorded_link: Attribute.String;
+    exam_registration_form: Attribute.String;
+    exam_link: Attribute.String;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
