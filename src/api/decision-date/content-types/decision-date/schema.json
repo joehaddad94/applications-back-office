@@ -13,7 +13,7 @@
   "pluginOptions": {},
   "attributes": {
     "exam_date": {
-      "type": "date"
+      "type": "datetime"
     },
     "cycle_id": {
       "type": "relation",
@@ -21,15 +21,6 @@
       "target": "api::cycle.cycle"
     },
     "interview_meet_link": {
-      "type": "string"
-    },
-    "info_session_recorded_link": {
-      "type": "string"
-    },
-    "exam_registration_form": {
-      "type": "string"
-    },
-    "exam_link": {
       "type": "string"
     }
   }
