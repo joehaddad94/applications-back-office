@@ -867,6 +867,8 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
       'oneToOne',
       'api::cycle.cycle'
     >;
+    screening_email_sent: Attribute.Boolean;
+    passed_exam_email_sent: Attribute.Boolean;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -935,13 +937,16 @@ export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
-    exam_date: Attribute.Date;
+    exam_date: Attribute.DateTime;
     cycle_id: Attribute.Relation<
       'api::decision-date.decision-date',
       'oneToOne',
       'api::cycle.cycle'
     >;
     interview_meet_link: Attribute.String;
+    info_session_recorded_link: Attribute.String;
+    exam_registration_form: Attribute.String;
+    exam_link: Attribute.String;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
