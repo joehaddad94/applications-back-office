@@ -80,6 +80,9 @@
     },
     "screening_email_sent": {
       "type": "boolean"
+    },
+    "passed_exam_email_sent": {
+      "type": "boolean"
     }
   }
 }

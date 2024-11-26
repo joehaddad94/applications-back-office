@@ -868,6 +868,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
       'api::cycle.cycle'
     >;
     screening_email_sent: Attribute.Boolean;
+    passed_exam_email_sent: Attribute.Boolean;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
