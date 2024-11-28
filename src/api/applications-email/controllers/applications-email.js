@@ -1,22 +1,21 @@
-'use strict';
+"use strict";
 
-const sgMail = require('@sendgrid/mail');
-const getEmailTemplate = require('../email-template');
+const sgMail = require("@sendgrid/mail");
+const getEmailTemplate = require("../email-template");
 
 module.exports = {
   send: async (ctx) => {
-
     const user = ctx.state.user;
-    
+
     if (user) {
       try {
         const { program_id, email } = ctx.request.body;
 
         const programMap = {
-          '1': 'FSW',
-          '2': 'FSD',
-          '3': 'FCS',
-          '4': 'UIX',
+          1: "FSE",
+          2: "FSD",
+          3: "FCS",
+          4: "UIX",
         };
 
         if (!program_id || !email) {
@@ -34,20 +33,20 @@ module.exports = {
 
         const msg = {
           to: email,
-          from: 'tech@sefactory.io',
-          subject: 'SE Factory Tech Department',
+          from: "tech@sefactory.io",
+          subject: "SE Factory Tech Department",
           text: `We have successfully received your ${programAbbreviation} application.`,
           html: emailContent,
         };
 
         await sgMail.send(msg);
-        ctx.send({ success: true, message: 'Email sent successfully' });
+        ctx.send({ success: true, message: "Email sent successfully" });
       } catch (err) {
-        console.error('Failed to send email', err);
-        return ctx.throw(500, 'Internal Server Error');
+        console.error("Failed to send email", err);
+        return ctx.throw(500, "Internal Server Error");
       }
     } else {
       return ctx.unauthorized(`You're not authorized`);
     }
-  }
+  },
 };
