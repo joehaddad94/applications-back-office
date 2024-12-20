@@ -29,14 +29,9 @@ module.exports = createCoreService(
           console.log("country residence okay");
 
           const currentDate = new Date();
-          console.log("🚀 ~ checkIsElligible ~ currentDate:", currentDate);
           const birthDate = new Date(dob);
-          console.log("🚀 ~ checkIsElligible ~ dob:", dob);
-          console.log("🚀 ~ checkIsElligible ~ birthDate:", birthDate);
           let age = currentDate.getFullYear() - birthDate.getFullYear();
-          console.log("🚀 ~ checkIsElligible ~ age:", age);
           const monthDiff = currentDate.getMonth() - birthDate.getMonth();
-          console.log("🚀 ~ checkIsElligible ~ monthDiff:", monthDiff);
 
           if (
             monthDiff < 0 ||
@@ -44,7 +39,6 @@ module.exports = createCoreService(
           ) {
             age--;
           }
-          console.log("🚀 ~ checkIsElligible ~ age:", age);
 
           if (age < 18) {
             eligibilityResult = {
@@ -58,6 +52,7 @@ module.exports = createCoreService(
               "Completed",
               "1 Semester Left",
               "2 Semesters Left",
+              "Studies On Hold",
             ];
             if (!validStatuses.includes(status)) {
               eligibilityResult = {
