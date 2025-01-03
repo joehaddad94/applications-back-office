@@ -26,7 +26,7 @@
     "info_session_recorded_link": {
       "type": "string"
     },
-    "status_confiramtion_form": {
+    "status_confirmation_form": {
       "type": "string"
     },
     "exam_link": {

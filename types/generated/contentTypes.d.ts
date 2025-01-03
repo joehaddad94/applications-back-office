@@ -946,7 +946,7 @@ export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
     >;
     interview_meet_link: Attribute.String;
     info_session_recorded_link: Attribute.String;
-    status_confiramtion_form: Attribute.String;
+    status_confirmation_form: Attribute.String;
     exam_link: Attribute.String;
     orientation_date: Attribute.Date;
     class_debut_date: Attribute.Date;
