@@ -83,6 +83,9 @@
     },
     "passed_exam_email_sent": {
       "type": "boolean"
+    },
+    "status_email_sent": {
+      "type": "boolean"
     }
   }
 }
