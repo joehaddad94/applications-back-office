@@ -869,6 +869,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     >;
     screening_email_sent: Attribute.Boolean;
     passed_exam_email_sent: Attribute.Boolean;
+    status_email_sent: Attribute.Boolean;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -945,8 +946,10 @@ export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
     >;
     interview_meet_link: Attribute.String;
     info_session_recorded_link: Attribute.String;
-    exam_registration_form: Attribute.String;
+    status_confirmation_form: Attribute.String;
     exam_link: Attribute.String;
+    orientation_date: Attribute.Date;
+    class_debut_date: Attribute.Date;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;

@@ -26,11 +26,17 @@
     "info_session_recorded_link": {
       "type": "string"
     },
-    "exam_registration_form": {
+    "status_confirmation_form": {
       "type": "string"
     },
     "exam_link": {
       "type": "string"
+    },
+    "orientation_date": {
+      "type": "date"
+    },
+    "class_debut_date": {
+      "type": "date"
     }
   }
 }

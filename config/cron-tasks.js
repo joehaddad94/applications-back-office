@@ -9,8 +9,6 @@ AWS.config.update({
   region: process.env.AWS_REGION,
 });
 
-// console.log(process.env.AWS_ACCESS_KEY_ID, process.env.AWS_SECRET_ACCESS_KEY, process.env.AWS_REGION);
-
 const s3 = new AWS.S3();
 const rootDir = path.join(__dirname, "..");
 const backupFilePath = path.join(rootDir, "system-backup.tar.gz");
@@ -20,6 +18,12 @@ const backupCommand =
 
 module.exports = {
   "0 3 * * *": () => {
+    if (process.env.NODE_ENV !== "production") {
+      console.log("Skipping backup task: NODE_ENV is not 'production'.");
+      return;
+    }
+
+    console.log("Starting backup task...");
     exec(backupCommand, (error, stdout, stderr) => {
       if (error) {
         console.error(`Error executing backup command: ${error}`);
