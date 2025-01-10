@@ -67,7 +67,7 @@
     "status": {
       "type": "enumeration",
       "enum": [
-        "Enrolled",
+        "Accepted",
         "Rejected",
         "Waiting List",
         "Deferred"
