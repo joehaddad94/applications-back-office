@@ -860,7 +860,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     tech_interview_score: Attribute.BigInteger;
     soft_interview_score: Attribute.BigInteger;
     status: Attribute.Enumeration<
-      ['Enrolled', 'Rejected', 'Waiting List', 'Deferred']
+      ['Accepted', 'Rejected', 'Waiting List', 'Deferred']
     >;
     cycle_id: Attribute.Relation<
       'api::application-new.application-new',

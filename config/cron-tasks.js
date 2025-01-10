@@ -18,8 +18,8 @@ const backupCommand =
 
 module.exports = {
   "0 3 * * *": () => {
-    if (process.env.NODE_ENV !== "production") {
-      console.log("Skipping backup task: NODE_ENV is not 'production'.");
+    if (process.env.CRON_ENV === "development") {
+      console.log("Skipping backup task: CRON_ENV is 'development'.");
       return;
     }
 
