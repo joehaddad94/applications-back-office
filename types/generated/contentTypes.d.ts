@@ -908,6 +908,7 @@ export interface ApiCycleCycle extends Schema.CollectionType {
       'oneToOne',
       'api::program.program'
     >;
+    code: Attribute.String;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
