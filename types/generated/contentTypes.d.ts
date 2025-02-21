@@ -870,6 +870,11 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     screening_email_sent: Attribute.Boolean;
     passed_exam_email_sent: Attribute.Boolean;
     status_email_sent: Attribute.Boolean;
+    section_id: Attribute.Relation<
+      'api::application-new.application-new',
+      'oneToOne',
+      'api::section.section'
+    >;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -1273,6 +1278,42 @@ export interface ApiProgramProgram extends Schema.CollectionType {
   };
 }
 
+export interface ApiSectionSection extends Schema.CollectionType {
+  collectionName: 'sections';
+  info: {
+    singularName: 'section';
+    pluralName: 'sections';
+    displayName: 'Section';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    name: Attribute.String;
+    cycle_id: Attribute.Relation<
+      'api::section.section',
+      'oneToOne',
+      'api::cycle.cycle'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::section.section',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::section.section',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiSettingSetting extends Schema.SingleType {
   collectionName: 'settings';
   info: {
@@ -1405,6 +1446,7 @@ declare module '@strapi/types' {
       'api::panel-admin.panel-admin': ApiPanelAdminPanelAdmin;
       'api::php-email.php-email': ApiPhpEmailPhpEmail;
       'api::program.program': ApiProgramProgram;
+      'api::section.section': ApiSectionSection;
       'api::setting.setting': ApiSettingSetting;
       'api::submission.submission': ApiSubmissionSubmission;
       'api::threshold.threshold': ApiThresholdThreshold;
