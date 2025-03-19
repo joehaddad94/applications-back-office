@@ -24,6 +24,7 @@ module.exports = {
         "hire@sefactory.io",
         "microcamps@sefactory.io",
         "lama@sefactory.io",
+        "rhr@sefactory.io",
       ];
 
       if (!allowedEmails.includes(to))
