@@ -21,6 +21,7 @@ module.exports = [
         "https://public-hiring-portal-git-development-sefact0rys-projects.vercel.app",
         "https://hr-factory.webflow.io",
         "https://hrfactory.io",
+        "https://www.hrfactory.io",
       ],
     },
   },
