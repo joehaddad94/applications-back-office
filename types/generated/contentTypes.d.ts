@@ -1173,6 +1173,101 @@ export interface ApiLeadLead extends Schema.CollectionType {
   };
 }
 
+export interface ApiMicrocampMicrocamp extends Schema.CollectionType {
+  collectionName: 'microcamps';
+  info: {
+    singularName: 'microcamp';
+    pluralName: 'microcamps';
+    displayName: 'microcamp';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    code: Attribute.String;
+    name: Attribute.String;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::microcamp.microcamp',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::microcamp.microcamp',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
+export interface ApiMicrocampApplicationMicrocampApplication
+  extends Schema.CollectionType {
+  collectionName: 'microcamp_applications';
+  info: {
+    singularName: 'microcamp-application';
+    pluralName: 'microcamp-applications';
+    displayName: 'MicrocampApplication';
+    description: '';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    email: Attribute.Email & Attribute.Required;
+    full_name: Attribute.String &
+      Attribute.Required &
+      Attribute.SetMinMaxLength<{
+        minLength: 4;
+        maxLength: 50;
+      }>;
+    phone_number: Attribute.BigInteger & Attribute.Required;
+    country_residence: Attribute.String &
+      Attribute.Required &
+      Attribute.SetMinMaxLength<{
+        minLength: 3;
+        maxLength: 50;
+      }>;
+    age_range: Attribute.Enumeration<
+      ['age_18_23', 'age_24_29', 'age_30_35', 'age_36_41', 'age_42_plus']
+    >;
+    referral_source: Attribute.Enumeration<
+      [
+        'Instagram',
+        'Facebook',
+        'LinkedIn',
+        'Email',
+        'Personal Referral',
+        'SEF Alumni'
+      ]
+    > &
+      Attribute.Required;
+    microcamp: Attribute.Relation<
+      'api::microcamp-application.microcamp-application',
+      'oneToOne',
+      'api::microcamp.microcamp'
+    >;
+    createdAt: Attribute.DateTime;
+    updatedAt: Attribute.DateTime;
+    publishedAt: Attribute.DateTime;
+    createdBy: Attribute.Relation<
+      'api::microcamp-application.microcamp-application',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+    updatedBy: Attribute.Relation<
+      'api::microcamp-application.microcamp-application',
+      'oneToOne',
+      'admin::user'
+    > &
+      Attribute.Private;
+  };
+}
+
 export interface ApiPanelAdminPanelAdmin extends Schema.CollectionType {
   collectionName: 'panel_admins';
   info: {
@@ -1402,6 +1497,8 @@ declare module '@strapi/types' {
       'api::enrolled-application.enrolled-application': ApiEnrolledApplicationEnrolledApplication;
       'api::info.info': ApiInfoInfo;
       'api::lead.lead': ApiLeadLead;
+      'api::microcamp.microcamp': ApiMicrocampMicrocamp;
+      'api::microcamp-application.microcamp-application': ApiMicrocampApplicationMicrocampApplication;
       'api::panel-admin.panel-admin': ApiPanelAdminPanelAdmin;
       'api::php-email.php-email': ApiPhpEmailPhpEmail;
       'api::program.program': ApiProgramProgram;

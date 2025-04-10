@@ -1,0 +1,21 @@
+{
+  "kind": "collectionType",
+  "collectionName": "microcamps",
+  "info": {
+    "singularName": "microcamp",
+    "pluralName": "microcamps",
+    "displayName": "microcamp"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "code": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string"
+    }
+  }
+}
