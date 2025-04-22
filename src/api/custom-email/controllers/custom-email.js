@@ -57,21 +57,22 @@ module.exports = {
         throw new Error("Recipient email (to) is required");
       }
 
+      let microcampName;
+
       if (microcamp) {
         console.log('Entered microcamp')
-      const microcampEntry = await strapi.db.query("api::microcamp.microcamp").findOne({
-        where: { code: microcamp }
-      });
-      console.log("🚀 ~ microcampEntry ~ microcampEntry:", microcampEntry)
+        const microcampEntry = await strapi.db.query("api::microcamp.microcamp").findOne({
+          where: { code: microcamp }
+        });
+        console.log("🚀 ~ microcampEntry ~ microcampEntry:", microcampEntry)
 
-      if (!microcampEntry) {
-        throw new Error("Microcamp not found");
+        if (!microcampEntry) {
+          throw new Error("Microcamp not found");
+        }
+        
+        microcampName = microcampEntry.name;
+        console.log("🚀 ~ sendTemplateEmail: ~ microcampName:", microcampName)
       }
-    }
-
-      const microcampName = microcampEntry.name;
-      console.log("🚀 ~ sendTemplateEmail: ~ microcampEntry:", microcampEntry)
-      console.log("🚀 ~ sendTemplateEmail: ~ microcampName:", microcampName)
 
       sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
