@@ -50,24 +50,36 @@ module.exports = {
   },
   sendTemplateEmail: async (ctx) => {
     try {
-      const { to } = ctx.request.body;
+      const { to, microcamp } = ctx.request.body;
 
       if (!to) {
         throw new Error("Recipient email (to) is required");
       }
 
+      if (microcamp) {
+      const microcampEntry = await strapi.db.query("api::microcamp.microcamp").findOne({
+        where: { code: microcamp }
+      });
+
+      if (!microcampEntry) {
+        throw new Error("Microcamp not found");
+      }
+    }
+
+      const microcampName = microcampEntry.name;
+
       sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
-      const filePath = path.resolve(__dirname, "../templates/microcamp-enrollement.hbs");
+      const filePath = path.resolve(__dirname, "../templates/course-update.hbs");
       const source = fs.readFileSync(filePath, "utf8");
       const template = handlebars.compile(source);
 
-      const htmlContent = template({});
+      const htmlContent = template({ microcampName });
 
       const msg = {
         from: "info@sefactory.io",
         to,
-        subject: "Complete Your Enrollment",
+        subject: "Course Update",
         html: htmlContent,
       };
 
