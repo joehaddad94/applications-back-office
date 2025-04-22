@@ -81,7 +81,7 @@ module.exports = {
       const msg = {
         from: "info@sefactory.io",
         to,
-        subject: "Course Update",
+        subject: "Microcamp Update",
         html: htmlContent,
       };
 
