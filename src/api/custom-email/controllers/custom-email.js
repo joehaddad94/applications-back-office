@@ -51,7 +51,6 @@ module.exports = {
   sendTemplateEmail: async (ctx) => {
     try {
       const { to, microcamp } = ctx.request.body;
-      console.log("🚀 ~ sendTemplateEmail: ~ microcamp:", microcamp)
 
       if (!to) {
         throw new Error("Recipient email (to) is required");
@@ -60,18 +59,15 @@ module.exports = {
       let microcampName;
 
       if (microcamp) {
-        console.log('Entered microcamp')
         const microcampEntry = await strapi.db.query("api::microcamp.microcamp").findOne({
           where: { code: microcamp }
         });
-        console.log("🚀 ~ microcampEntry ~ microcampEntry:", microcampEntry)
 
         if (!microcampEntry) {
           throw new Error("Microcamp not found");
         }
         
         microcampName = microcampEntry.name;
-        console.log("🚀 ~ sendTemplateEmail: ~ microcampName:", microcampName)
       }
 
       sgMail.setApiKey(process.env.SENDGRID_API_KEY);
