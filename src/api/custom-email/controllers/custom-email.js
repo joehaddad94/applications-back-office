@@ -5,6 +5,9 @@
  */
 
 const sgMail = require("@sendgrid/mail");
+const fs = require("fs");
+const path = require("path");
+const handlebars = require("handlebars");
 
 module.exports = {
   send: async (ctx, next) => {
@@ -43,6 +46,50 @@ module.exports = {
       console.log("Email sent successfully");
     } catch (err) {
       ctx.body = err;
+    }
+  },
+  sendTemplateEmail: async (ctx) => {
+    try {
+      const { to, microcamp } = ctx.request.body;
+
+      if (!to) {
+        throw new Error("Recipient email (to) is required");
+      }
+
+      let microcampName;
+
+      if (microcamp) {
+        const microcampEntry = await strapi.db.query("api::microcamp.microcamp").findOne({
+          where: { code: microcamp }
+        });
+
+        if (!microcampEntry) {
+          throw new Error("Microcamp not found");
+        }
+        
+        microcampName = microcampEntry.name;
+      }
+
+      sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+
+      const filePath = path.resolve(__dirname, "../templates/course-update.hbs");
+      const source = fs.readFileSync(filePath, "utf8");
+      const template = handlebars.compile(source);
+
+      const htmlContent = template({ microcampName });
+
+      const msg = {
+        from: "info@sefactory.io",
+        to,
+        subject: "Microcamp Update",
+        html: htmlContent,
+      };
+
+      await sgMail.send(msg);
+      ctx.send({ success: true });
+    } catch (err) {
+      console.error("Email sending error:", err);
+      ctx.body = { error: err.message || "Failed to send email" };
     }
   },
 };
