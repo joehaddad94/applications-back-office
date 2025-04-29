@@ -939,18 +939,18 @@ export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
-    exam_date: Attribute.DateTime;
+    date_time1: Attribute.DateTime;
     cycle_id: Attribute.Relation<
       'api::decision-date.decision-date',
       'oneToOne',
       'api::cycle.cycle'
     >;
-    interview_meet_link: Attribute.String;
-    info_session_recorded_link: Attribute.String;
-    status_confirmation_form: Attribute.String;
-    exam_link: Attribute.String;
-    orientation_date: Attribute.Date;
-    class_debut_date: Attribute.Date;
+    link1: Attribute.String;
+    link2: Attribute.String;
+    link3: Attribute.String;
+    link4: Attribute.String;
+    date1: Attribute.Date;
+    date2: Attribute.Date;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
