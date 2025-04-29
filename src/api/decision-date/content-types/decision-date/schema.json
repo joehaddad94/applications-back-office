@@ -12,7 +12,7 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "exam_date": {
+    "date_time1": {
       "type": "datetime"
     },
     "cycle_id": {
@@ -20,22 +20,22 @@
       "relation": "oneToOne",
       "target": "api::cycle.cycle"
     },
-    "interview_meet_link": {
+    "link1": {
       "type": "string"
     },
-    "info_session_recorded_link": {
+    "link2": {
       "type": "string"
     },
-    "status_confirmation_form": {
+    "link3": {
       "type": "string"
     },
-    "exam_link": {
+    "link4": {
       "type": "string"
     },
-    "orientation_date": {
+    "date1": {
       "type": "date"
     },
-    "class_debut_date": {
+    "date2": {
       "type": "date"
     }
   }
