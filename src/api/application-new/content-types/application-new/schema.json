@@ -87,10 +87,8 @@
     "status_email_sent": {
       "type": "boolean"
     },
-    "section_id": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::section.section"
+    "paid": {
+      "type": "boolean"
     }
   }
 }
