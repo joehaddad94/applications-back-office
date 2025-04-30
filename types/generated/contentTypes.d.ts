@@ -870,11 +870,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     screening_email_sent: Attribute.Boolean;
     passed_exam_email_sent: Attribute.Boolean;
     status_email_sent: Attribute.Boolean;
-    section_id: Attribute.Relation<
-      'api::application-new.application-new',
-      'oneToOne',
-      'api::section.section'
-    >;
+    paid: Attribute.Boolean;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
