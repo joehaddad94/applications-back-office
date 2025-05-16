@@ -1392,6 +1392,9 @@ export interface ApiSectionSection extends Schema.CollectionType {
       'oneToOne',
       'api::cycle.cycle'
     >;
+    days: Attribute.Enumeration<['MWF', 'TTH', 'SS']>;
+    course_time_start: Attribute.Time;
+    course_time_end: Attribute.Time;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
