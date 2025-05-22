@@ -903,7 +903,7 @@ export interface ApiCycleCycle extends Schema.CollectionType {
     description: '';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     name: Attribute.String & Attribute.Unique;
@@ -917,7 +917,6 @@ export interface ApiCycleCycle extends Schema.CollectionType {
     code: Attribute.String;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::cycle.cycle',
       'oneToOne',
@@ -1383,7 +1382,7 @@ export interface ApiSectionSection extends Schema.CollectionType {
     description: '';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     name: Attribute.String;
@@ -1397,7 +1396,6 @@ export interface ApiSectionSection extends Schema.CollectionType {
     course_time_end: Attribute.Time;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::section.section',
       'oneToOne',
