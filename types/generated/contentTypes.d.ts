@@ -829,7 +829,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     description: '';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     passed_screening: Attribute.Boolean;
@@ -879,7 +879,6 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     fcs_graduate: Attribute.Boolean & Attribute.DefaultTo<false>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::application-new.application-new',
       'oneToOne',
