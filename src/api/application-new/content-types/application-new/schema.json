@@ -94,6 +94,10 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::section.section"
+    },
+    "fcs_graduate": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

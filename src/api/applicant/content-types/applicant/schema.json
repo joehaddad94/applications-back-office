@@ -61,10 +61,6 @@
     },
     "course_month": {
       "type": "string"
-    },
-    "fcs_graduate": {
-      "type": "boolean",
-      "default": false
     }
   }
 }

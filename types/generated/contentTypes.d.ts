@@ -802,7 +802,6 @@ export interface ApiApplicantApplicant extends Schema.CollectionType {
     status: Attribute.Enumeration<['graduated', 'terminated', 'withdrawn']>;
     email: Attribute.Email;
     course_month: Attribute.String;
-    fcs_graduate: Attribute.Boolean & Attribute.DefaultTo<false>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -877,6 +876,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
       'oneToOne',
       'api::section.section'
     >;
+    fcs_graduate: Attribute.Boolean & Attribute.DefaultTo<false>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
