@@ -829,7 +829,7 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     description: '';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     passed_screening: Attribute.Boolean;
@@ -870,14 +870,15 @@ export interface ApiApplicationNewApplicationNew extends Schema.CollectionType {
     screening_email_sent: Attribute.Boolean;
     passed_exam_email_sent: Attribute.Boolean;
     status_email_sent: Attribute.Boolean;
+    paid: Attribute.Boolean;
     section_id: Attribute.Relation<
       'api::application-new.application-new',
       'oneToOne',
       'api::section.section'
     >;
+    fcs_graduate: Attribute.Boolean & Attribute.DefaultTo<false>;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::application-new.application-new',
       'oneToOne',
@@ -902,7 +903,7 @@ export interface ApiCycleCycle extends Schema.CollectionType {
     description: '';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     name: Attribute.String & Attribute.Unique;
@@ -916,7 +917,6 @@ export interface ApiCycleCycle extends Schema.CollectionType {
     code: Attribute.String;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::cycle.cycle',
       'oneToOne',
@@ -944,18 +944,18 @@ export interface ApiDecisionDateDecisionDate extends Schema.CollectionType {
     draftAndPublish: true;
   };
   attributes: {
-    exam_date: Attribute.DateTime;
+    date_time1: Attribute.DateTime;
     cycle_id: Attribute.Relation<
       'api::decision-date.decision-date',
       'oneToOne',
       'api::cycle.cycle'
     >;
-    interview_meet_link: Attribute.String;
-    info_session_recorded_link: Attribute.String;
-    status_confirmation_form: Attribute.String;
-    exam_link: Attribute.String;
-    orientation_date: Attribute.Date;
-    class_debut_date: Attribute.Date;
+    link1: Attribute.String;
+    link2: Attribute.String;
+    link3: Attribute.String;
+    link4: Attribute.String;
+    date1: Attribute.Date;
+    date2: Attribute.Date;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
     publishedAt: Attribute.DateTime;
@@ -1382,7 +1382,7 @@ export interface ApiSectionSection extends Schema.CollectionType {
     description: '';
   };
   options: {
-    draftAndPublish: true;
+    draftAndPublish: false;
   };
   attributes: {
     name: Attribute.String;
@@ -1391,9 +1391,11 @@ export interface ApiSectionSection extends Schema.CollectionType {
       'oneToOne',
       'api::cycle.cycle'
     >;
+    days: Attribute.Enumeration<['MWF', 'TTH', 'SS']>;
+    course_time_start: Attribute.Time;
+    course_time_end: Attribute.Time;
     createdAt: Attribute.DateTime;
     updatedAt: Attribute.DateTime;
-    publishedAt: Attribute.DateTime;
     createdBy: Attribute.Relation<
       'api::section.section',
       'oneToOne',

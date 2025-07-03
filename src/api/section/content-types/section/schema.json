@@ -8,7 +8,7 @@
     "description": ""
   },
   "options": {
-    "draftAndPublish": true
+    "draftAndPublish": false
   },
   "pluginOptions": {},
   "attributes": {
@@ -19,6 +19,20 @@
       "type": "relation",
       "relation": "oneToOne",
       "target": "api::cycle.cycle"
+    },
+    "days": {
+      "type": "enumeration",
+      "enum": [
+        "MWF",
+        "TTH",
+        "SS"
+      ]
+    },
+    "course_time_start": {
+      "type": "time"
+    },
+    "course_time_end": {
+      "type": "time"
     }
   }
 }
