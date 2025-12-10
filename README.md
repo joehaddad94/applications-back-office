@@ -1,57 +1,56 @@
-# 🚀 Getting started with Strapi
+# SEF Platform (Strapi)
 
-Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/developer-docs/latest/developer-resources/cli/CLI.html) (CLI) which lets you scaffold and manage your project in seconds.
+Strapi back-office for SE Factory programs, applications, microcamps, and Google Classroom integrations. This app ships opinionated content-types, eligibility logic, email flows, and admin tools tailored to SEF admissions and training operations.
 
-### `develop`
+## Requirements
+- Node 12–16 and npm 6+ (see `package.json` engines)
+- PostgreSQL database (see `config/database.js`)
+- Env vars: `DATABASE_*`, `JWT_SECRET`, `SENDGRID_API_KEY`, `AWS_ACCESS_KEY_ID`, `AWS_ACCESS_SECRET`, `AWS_REGION`, `AWS_BUCKET_NAME`
 
-Start your Strapi application with autoReload enabled. [Learn more](https://docs.strapi.io/developer-docs/latest/developer-resources/cli/CLI.html#strapi-develop)
+## How to run
+- Install deps: `npm install`
+- Dev server with auto-reload: `npm run develop`
+- Build admin: `npm run build`
+- Production start: `npm run start`
 
-```
-npm run develop
-# or
-yarn develop
-```
+## Data model (key content-types)
+- `info`: personal profile + demographics, residency, education components, referral and disability details; links to Users and applications.
+- `applicant`: application submissions tied to `info`; tracks form type, willingness to join/commit, invited courses, acceptance status, and SEF IDs.
+- `application-new`: admission pipeline record per user/program/cycle; stores screening/exam/interview flags & dates, eligibility, scores, status, paid flag, and section assignment.
+- `program`, `cycle`, `section`, `decision-date`, `threshold`: program catalog, cycle windows, section schedules, decision slots, and scoring weights/passing grades.
+- `enrolled-application`: enrollment tracking (join date, absences, drops/deferrals/termination, scores, certificate URL).
+- `microcamp` + `microcamp-application`: microcamp definitions and applicant submissions with referral source and contact data.
+- `submission`: Google Classroom submission metadata with repeatable `grades` component.
+- `panel-admin`: lightweight admin credentials + reset tokens; `php-email`, `lead`, `setting` single type counter, and misc helper collections.
+- Components: address residence, education history, grade entries, hobbies/skills/etc. used inside the core forms.
 
-### `start`
+## Custom logic & APIs
+- Applicant controller encrypts/decrypts `sef_id` and auto-links `info`; exposes `findSelf` and `findAll` helpers.
+- ApplicationNew service enforces eligibility (Lebanon residency, age >= 18, limited semesters remaining) and picks the next cycle window; controller offers `apply`, `findSelf`, and date/program-filtered `report`.
+- Populate controller serves reference data (countries, governates, districts, fields of study, institutions) for authenticated users.
+- Reports controller filters Users by creation date for simple reporting.
+- Decision/threshold/section/cycle content-types drive scheduling and score thresholds for admissions.
+- Enrolled applications store attendance, drop/deferral/termination reasons, and certificate links once admitted.
 
-Start your Strapi application with autoReload disabled. [Learn more](https://docs.strapi.io/developer-docs/latest/developer-resources/cli/CLI.html#strapi-start)
+## Email flows (SendGrid)
+- `applications-email` controller sends program-specific acknowledgment emails (`program_id` → FSE/FSD/FCS/UIX) from `tech@sefactory.io`.
+- `custom-email` controller allows whitelisted recipients and handlebars template sending (e.g., microcamp updates via `course-update.hbs`).
+- Provider config lives in `config/plugins.js` (requires `SENDGRID_API_KEY`).
 
-```
-npm run start
-# or
-yarn start
-```
+## Google Classroom plugin
+- Local plugin at `src/plugins/google-classroom` with routes for:
+  - `GET /google-classroom/nonInvitedApplicants/:courseId` – applicants accepted but not yet invited to a course.
+  - `PUT /google-classroom/updateInvitedApplicantStatus/:sefId` – update invited course list for an applicant.
+- Uses core applicant data; intended to sync invitations/rosters with Google Classroom.
 
-### `build`
+## Storage & uploads
+- AWS S3 upload provider configured in `config/plugins.js` (`AWS_*` envs).
 
-Build your admin panel. [Learn more](https://docs.strapi.io/developer-docs/latest/developer-resources/cli/CLI.html#strapi-build)
+## Utilities & tools
+- Import/export entries plugin enabled.
+- `export` script (`npm run export`) creates an unencrypted Strapi system backup.
 
-```
-npm run build
-# or
-yarn build
-```
-
-## ⚙️ Deployment
-
-Strapi gives you many possible deployment options for your project. Find the one that suits you on the [deployment section of the documentation](https://docs.strapi.io/developer-docs/latest/setup-deployment-guides/deployment.html).
-
-## 📚 Learn more
-
-- [Resource center](https://strapi.io/resource-center) - Strapi resource center.
-- [Strapi documentation](https://docs.strapi.io) - Official Strapi documentation.
-- [Strapi tutorials](https://strapi.io/tutorials) - List of tutorials made by the core team and the community.
-- [Strapi blog](https://docs.strapi.io) - Official Strapi blog containing articles made by the Strapi team and the community.
-- [Changelog](https://strapi.io/changelog) - Find out about the Strapi product updates, new features and general improvements.
-
-Feel free to check out the [Strapi GitHub repository](https://github.com/strapi/strapi). Your feedback and contributions are welcome!
-
-## ✨ Community
-
-- [Discord](https://discord.strapi.io) - Come chat with the Strapi community including the core team.
-- [Forum](https://forum.strapi.io/) - Place to discuss, ask questions and find answers, show your Strapi project and get feedback or just talk with other Community members.
-- [Awesome Strapi](https://github.com/strapi/awesome-strapi) - A curated list of awesome things related to Strapi.
-
----
-
-<sub>🤫 Psst! [Strapi is hiring](https://strapi.io/careers).</sub>
+## Notes
+- Default DB config targets Postgres; adjust `config/database.js` or env vars for your environment.
+- Ensure JWT secret is set in production (`JWT_SECRET`).
+- Admin UI build artifacts are not committed; run `npm run build` before production start.
